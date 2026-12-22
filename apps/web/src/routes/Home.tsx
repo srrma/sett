@@ -268,14 +268,14 @@ export function Home() {
                       <div className="sett-fact-value">{formatPercent(sample?.cpu.pct)}</div>
                       <div className="sett-fact-sub">
                         {sample?.cpu.cores ? `${sample.cpu.cores} cores` : 'no reading'}
-                        {sample?.cpu.load1 !== undefined ? ` · load ${sample.cpu.load1.toFixed(2)}` : ''}
+                        {sample?.cpu.load1 !== undefined
+                          ? ` · load ${sample.cpu.load1.toFixed(2)}`
+                          : ''}
                       </div>
                     </div>
                     <div>
                       <div className="sett-fact-label">Network</div>
-                      <div className="sett-fact-value">
-                        ↓ {formatRate(sample?.net.rxBps)}
-                      </div>
+                      <div className="sett-fact-value">↓ {formatRate(sample?.net.rxBps)}</div>
                       <div className="sett-fact-sub">↑ {formatRate(sample?.net.txBps)}</div>
                     </div>
                     <div>
@@ -297,7 +297,6 @@ export function Home() {
                   </div>
                 </div>
               </div>
-
             </Stack>
           </Grid.Col>
 
@@ -311,7 +310,9 @@ export function Home() {
                       {alertCount} firing
                     </span>
                   ) : (
-                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--sett-ok)' }}>clear</span>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--sett-ok)' }}>
+                      clear
+                    </span>
                   )}
                 </div>
                 {alertCount === 0 && downMonitors === 0 && updateCount === 0 ? (
@@ -320,21 +321,30 @@ export function Home() {
                   <>
                     {(alerts.data ?? []).slice(0, 3).map((alert) => (
                       <div key={`${alert.ruleId}:${alert.hostId}`} className="sett-row">
-                        <span className="sett-dot" data-state={alert.status === 'firing' ? 'down' : 'pending'} />
+                        <span
+                          className="sett-dot"
+                          data-state={alert.status === 'firing' ? 'down' : 'pending'}
+                        />
                         <span className="sett-row-main">
                           <span className="sett-row-title">
                             {alert.metric.replace('_pct', '').replace('_', ' ')} ·{' '}
                             {hosts.find((host) => host.id === alert.hostId)?.name ?? alert.hostId}
                           </span>
                           <span className="sett-row-sub">
-                            {alert.value === null ? 'no reading' : `${Math.round(alert.value * 10) / 10}`} (limit{' '}
-                            {alert.threshold})
+                            {alert.value === null
+                              ? 'no reading'
+                              : `${Math.round(alert.value * 10) / 10}`}{' '}
+                            (limit {alert.threshold})
                           </span>
                         </span>
                       </div>
                     ))}
                     {downMonitors > 0 ? (
-                      <Link to="/monitors" className="sett-row" style={{ textDecoration: 'none', color: 'inherit' }}>
+                      <Link
+                        to="/monitors"
+                        className="sett-row"
+                        style={{ textDecoration: 'none', color: 'inherit' }}
+                      >
                         <span className="sett-dot" data-state="down" />
                         <span className="sett-row-main">
                           <span className="sett-row-title">
@@ -351,14 +361,21 @@ export function Home() {
                       </Link>
                     ) : null}
                     {updateCount > 0 ? (
-                      <Link to="/apps" className="sett-row" style={{ textDecoration: 'none', color: 'inherit' }}>
+                      <Link
+                        to="/apps"
+                        className="sett-row"
+                        style={{ textDecoration: 'none', color: 'inherit' }}
+                      >
                         <span className="sett-dot" data-state="pending" />
                         <span className="sett-row-main">
                           <span className="sett-row-title">
                             {updateCount} image update{updateCount === 1 ? '' : 's'}
                           </span>
                           <span className="sett-row-sub">
-                            {(updates.data?.images ?? []).slice(0, 2).map((image) => image.image).join(', ')}
+                            {(updates.data?.images ?? [])
+                              .slice(0, 2)
+                              .map((image) => image.image)
+                              .join(', ')}
                           </span>
                         </span>
                       </Link>
@@ -422,7 +439,9 @@ export function Home() {
                             : `Last seen ${formatWhen(host.lastSeenAt ?? undefined)}`}
                         </span>
                       </span>
-                      <span style={{ fontSize: 12, color: 'var(--sett-ink-dim)' }}>{host.status}</span>
+                      <span style={{ fontSize: 12, color: 'var(--sett-ink-dim)' }}>
+                        {host.status}
+                      </span>
                     </Link>
                   ))
                 )}

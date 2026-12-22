@@ -1107,8 +1107,7 @@ function GameFiles({ gameId, readOnly }: { gameId: string; readOnly: boolean }) 
           open.binary ? (
             <Stack gap="sm">
               <Text size="sm">
-                This is a binary file ({formatBytes(open.size)}), so Sett will not show it as
-                text.
+                This is a binary file ({formatBytes(open.size)}), so Sett will not show it as text.
               </Text>
               <Group justify="flex-end">
                 <Button variant="default" onClick={() => setOpen(null)}>

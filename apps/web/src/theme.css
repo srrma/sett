@@ -22,8 +22,7 @@
   --sett-font:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
-  --sett-mono: ui-monospace, 'SF Mono', SFMono-Regular, 'Cascadia Mono', Menlo, Consolas,
-    monospace;
+  --sett-mono: ui-monospace, 'SF Mono', SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace;
 }
 
 :root[data-mantine-color-scheme='light'] {
@@ -140,7 +139,9 @@ body {
 }
 
 .sett-nav-link {
-  transition: background-color 120ms ease-out, color 120ms ease-out;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -203,7 +204,9 @@ body {
 }
 
 .sett-host-button {
-  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+  transition:
+    border-color 120ms ease-out,
+    background-color 120ms ease-out;
 }
 
 .sett-host-button:hover {
@@ -530,9 +533,15 @@ body {
   white-space: nowrap;
 }
 
-.sett-strip-value[data-tone='ok'] { color: var(--sett-ok); }
-.sett-strip-value[data-tone='warn'] { color: var(--sett-warn); }
-.sett-strip-value[data-tone='bad'] { color: var(--sett-bad); }
+.sett-strip-value[data-tone='ok'] {
+  color: var(--sett-ok);
+}
+.sett-strip-value[data-tone='warn'] {
+  color: var(--sett-warn);
+}
+.sett-strip-value[data-tone='bad'] {
+  color: var(--sett-bad);
+}
 
 /* ---- inline facts (a metric without a card around it) ------------------- */
 

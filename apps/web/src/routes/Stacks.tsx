@@ -195,7 +195,10 @@ export function Stacks() {
           </Table.ScrollContainer>
         ) : null}
 
-        {!stacks.isLoading && !stacks.isError && (stacks.data?.length ?? 0) > 0 && visibleStacks.length === 0 ? (
+        {!stacks.isLoading &&
+        !stacks.isError &&
+        (stacks.data?.length ?? 0) > 0 &&
+        visibleStacks.length === 0 ? (
           <Text size="sm" c="dimmed">
             No stack matches "{search.trim()}".
           </Text>

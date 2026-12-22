@@ -185,8 +185,8 @@ export function NewGame() {
                   First start can take about {template?.firstStartSeconds ?? 60} seconds
                 </Text>
                 <Text size="sm" c="dimmed" mb="sm">
-                  Sett is downloading the game and creating the world. Keep this page open to
-                  watch it, or come back to the server page in a minute.
+                  Sett is downloading the game and creating the world. Keep this page open to watch
+                  it, or come back to the server page in a minute.
                 </Text>
                 <JobProgress jobId={created.jobId} />
               </>

@@ -109,7 +109,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { colorScheme, setColorScheme } = useMantineColorScheme();
   const isDark = colorScheme === 'dark';
-  const isCurrent = (to: string): boolean => (to === '/' ? pathname === '/' : pathname.startsWith(to));
+  const isCurrent = (to: string): boolean =>
+    to === '/' ? pathname === '/' : pathname.startsWith(to);
   const alertCount = alerts.data?.length ?? 0;
 
   useEffect(() => {
@@ -156,11 +157,20 @@ export function Shell({ children }: { children: ReactNode }) {
             }
           />
           <span style={{ minWidth: 0, flex: 1 }}>
-            <span className="sett-host-name" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span
+              className="sett-host-name"
+              style={{
+                display: 'block',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
               {selected?.name ?? 'This machine'}
             </span>
             <span className="sett-host-kind" style={{ display: 'block' }}>
-              {selected?.kind === 'agent' ? 'Remote machine' : 'This machine'} · {selected?.status ?? 'unknown'}
+              {selected?.kind === 'agent' ? 'Remote machine' : 'This machine'} ·{' '}
+              {selected?.status ?? 'unknown'}
             </span>
           </span>
           <IconChevronDown size={14} style={{ flex: 'none', opacity: 0.6 }} />
@@ -243,9 +253,14 @@ export function Shell({ children }: { children: ReactNode }) {
           (alerts.data ?? []).slice(0, 6).map((alert) => (
             <Menu.Item
               key={`${alert.ruleId}:${alert.hostId}`}
-              onClick={() => void navigate({ to: '/machines/$machineId', params: { machineId: alert.hostId } })}
+              onClick={() =>
+                void navigate({ to: '/machines/$machineId', params: { machineId: alert.hostId } })
+              }
               leftSection={
-                <span className="sett-dot" data-state={alert.status === 'firing' ? 'down' : 'pending'} />
+                <span
+                  className="sett-dot"
+                  data-state={alert.status === 'firing' ? 'down' : 'pending'}
+                />
               }
             >
               <Text size="sm">
@@ -340,9 +355,20 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
           <Menu position="top-start" width={220} withArrow>
             <Menu.Target>
-              <UnstyledButton className="sett-nav-link" style={{ width: '100%' }} aria-label="Account">
+              <UnstyledButton
+                className="sett-nav-link"
+                style={{ width: '100%' }}
+                aria-label="Account"
+              >
                 <IconUser size={17} />
-                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span
+                  style={{
+                    flex: 1,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
                   {me.data?.user.name ?? 'Account'}
                 </span>
                 <IconDots size={15} style={{ opacity: 0.5 }} />
@@ -350,7 +376,10 @@ export function Shell({ children }: { children: ReactNode }) {
             </Menu.Target>
             <Menu.Dropdown>
               <Menu.Label>{me.data?.user.email ?? 'Signed in'}</Menu.Label>
-              <Menu.Item leftSection={<IconKeyboard size={14} />} onClick={() => setShortcuts(true)}>
+              <Menu.Item
+                leftSection={<IconKeyboard size={14} />}
+                onClick={() => setShortcuts(true)}
+              >
                 Keyboard shortcuts
               </Menu.Item>
               <Menu.Item
@@ -373,9 +402,20 @@ export function Shell({ children }: { children: ReactNode }) {
         aria-label="Top bar"
         style={{ background: 'var(--sett-surface)' }}
       >
-        <Group h="100%" px={{ base: 'sm', sm: 'md' }} gap="sm" wrap="nowrap" justify="space-between">
+        <Group
+          h="100%"
+          px={{ base: 'sm', sm: 'md' }}
+          gap="sm"
+          wrap="nowrap"
+          justify="space-between"
+        >
           <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
-            <span className="sett-dot" data-state={selected?.status === 'online' ? 'online' : selected?.status ?? 'unknown'} />
+            <span
+              className="sett-dot"
+              data-state={
+                selected?.status === 'online' ? 'online' : (selected?.status ?? 'unknown')
+              }
+            />
             <Text size="sm" fw={600} style={{ whiteSpace: 'nowrap' }}>
               {sectionFor(pathname)}
             </Text>
@@ -385,7 +425,11 @@ export function Shell({ children }: { children: ReactNode }) {
               variant="default"
               size="compact-sm"
               leftSection={<IconSearch size={14} />}
-              rightSection={<Kbd visibleFrom="sm" size="xs">⌘K</Kbd>}
+              rightSection={
+                <Kbd visibleFrom="sm" size="xs">
+                  ⌘K
+                </Kbd>
+              }
               onClick={() => setPalette(true)}
             >
               Search
@@ -437,8 +481,13 @@ export function Shell({ children }: { children: ReactNode }) {
             <UnstyledButton
               aria-label="More pages"
               style={{
-                display: 'flex', flexDirection: 'column', alignItems: 'center',
-                justifyContent: 'center', gap: 2, minHeight: 44, flex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 2,
+                minHeight: 44,
+                flex: 1,
               }}
             >
               <IconDots size={20} />

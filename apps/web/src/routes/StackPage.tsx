@@ -187,9 +187,7 @@ export function StackPage() {
         setActiveJob(result.jobId);
       }
     } catch (failure) {
-      setError(
-        failure instanceof Error ? failure.message : 'Sett could not save that stack file.',
-      );
+      setError(failure instanceof Error ? failure.message : 'Sett could not save that stack file.');
     }
   }
 
@@ -640,8 +638,8 @@ export function StackPage() {
         title="Adopt this stack?"
       >
         <Text size="sm">
-          Sett records the existing folder {stack.path} as managed. Nothing is moved or copied,
-          and the files become editable here.
+          Sett records the existing folder {stack.path} as managed. Nothing is moved or copied, and
+          the files become editable here.
         </Text>
         <Group justify="flex-end" mt="lg">
           <Button variant="default" onClick={() => setConfirmKind(null)}>
@@ -661,8 +659,8 @@ export function StackPage() {
       >
         <Stack gap="sm">
           <Text size="sm">
-            The services in {stack.name} are stopped and the stack is removed from Sett. Stored
-            data volumes are never deleted.
+            The services in {stack.name} are stopped and the stack is removed from Sett. Stored data
+            volumes are never deleted.
           </Text>
           <Checkbox
             checked={deleteFiles}

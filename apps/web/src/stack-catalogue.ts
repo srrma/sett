@@ -900,7 +900,8 @@ volumes:
     description: 'A reverse proxy that routes by hostname and labels.',
     about:
       'Puts every app behind one address: add a label to a container and Traefik sends the right hostname to it, with certificates from Let’s Encrypt when you give it a domain. The dashboard is on 8082 here (port 80 is the entry point).',
-    requires: 'Port 80 free, the Docker socket (read-only here) and a domain pointing at this machine for HTTPS.',
+    requires:
+      'Port 80 free, the Docker socket (read-only here) and a domain pointing at this machine for HTTPS.',
     name: 'traefik',
     compose: `services:
   traefik:
@@ -928,7 +929,8 @@ volumes:
     description: 'Your two-factor codes in one page instead of one phone.',
     about:
       'A self-hosted authenticator: add the same QR codes you would scan into an app and read the six-digit codes from any browser. The database is one SQLite file in the data folder, so a backup of that folder is a backup of your codes.',
-    requires: 'Reachable at the address in APP_URL (localhost:8010 here); change it if you open it by IP.',
+    requires:
+      'Reachable at the address in APP_URL (localhost:8010 here); change it if you open it by IP.',
     name: '2fauth',
     compose: `services:
   twofauth:

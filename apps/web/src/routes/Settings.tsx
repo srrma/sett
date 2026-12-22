@@ -302,7 +302,9 @@ export function Settings() {
               <Button
                 onClick={savePassword}
                 loading={changePassword.isPending}
-                disabled={!currentPassword || newPassword.length < 10 || newPassword !== againPassword}
+                disabled={
+                  !currentPassword || newPassword.length < 10 || newPassword !== againPassword
+                }
               >
                 Change password
               </Button>

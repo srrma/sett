@@ -371,7 +371,12 @@ function Gauge({ value, label }: { value?: number | null; label: string }) {
         <Text size="sm" style={{ fontVariantNumeric: 'tabular-nums' }}>
           {formatPercent(value)}
         </Text>
-        <Progress value={pct} size={4} color={color} aria-label={`${label}: ${formatPercent(value)}`} />
+        <Progress
+          value={pct}
+          size={4}
+          color={color}
+          aria-label={`${label}: ${formatPercent(value)}`}
+        />
       </div>
     </Tooltip>
   );

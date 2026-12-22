@@ -44,9 +44,7 @@ export function Login() {
       await queryClient.invalidateQueries({ queryKey: ['me'] });
       void navigate({ to: '/' });
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : 'Sett could not sign you in. Try again.',
-      );
+      setMessage(error instanceof Error ? error.message : 'Sett could not sign you in. Try again.');
     } finally {
       setBusy(false);
     }

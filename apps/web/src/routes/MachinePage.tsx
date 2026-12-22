@@ -36,7 +36,14 @@ import { TimeChart } from '../components/TimeChart';
 import { useAdvanced } from '../advanced';
 import { StatusDot, type DotState } from '../components/StatusDot';
 import { UsageBar } from '../components/UsageBar';
-import { formatBytes, formatPercent, formatRate, formatUptime, formatWhen, temperatureText } from '../format';
+import {
+  formatBytes,
+  formatPercent,
+  formatRate,
+  formatUptime,
+  formatWhen,
+  temperatureText,
+} from '../format';
 import { useEventBus } from '../hooks/useEventBus';
 
 function dotState(status: string): DotState {
@@ -278,7 +285,12 @@ export function MachinePage() {
                   </summary>
                   <Stack gap={6} mt={8}>
                     {disks.slice(1).map((disk) => (
-                      <UsageBar key={disk.mount} label={disk.mount} used={disk.used} total={disk.total} />
+                      <UsageBar
+                        key={disk.mount}
+                        label={disk.mount}
+                        used={disk.used}
+                        total={disk.total}
+                      />
                     ))}
                   </Stack>
                 </details>
@@ -592,8 +604,8 @@ export function MachinePage() {
         >
           <Stack gap="md">
             <Text size="sm">
-              Sett stops managing this machine and forgets its connection. Containers on the
-              machine are not touched.
+              Sett stops managing this machine and forgets its connection. Containers on the machine
+              are not touched.
             </Text>
             <Group justify="flex-end">
               <Button variant="default" onClick={() => setConfirmRemove(false)}>
