@@ -138,7 +138,7 @@ export function StackPage() {
             ? 'It may have been removed. Open the stack list to see what is running now.'
             : detail.error instanceof Error
               ? detail.error.message
-              : 'Hearth could not read that stack. Try again.'}
+              : 'Sett could not read that stack. Try again.'}
         </Alert>
         <Button component={Link} to="/stacks" variant="default" mt="md">
           Back to stacks
@@ -159,7 +159,7 @@ export function StackPage() {
       setActiveJob(result.jobId);
       setConfirmKind(null);
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Hearth could not reach that stack.');
+      setError(failure instanceof Error ? failure.message : 'Sett could not reach that stack.');
       setConfirmKind(null);
     }
   }
@@ -188,7 +188,7 @@ export function StackPage() {
       }
     } catch (failure) {
       setError(
-        failure instanceof Error ? failure.message : 'Hearth could not save that stack file.',
+        failure instanceof Error ? failure.message : 'Sett could not save that stack file.',
       );
     }
   }
@@ -204,7 +204,7 @@ export function StackPage() {
       setEnv(next.env ?? '');
       setConfirmKind(null);
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Hearth could not adopt that stack.');
+      setError(failure instanceof Error ? failure.message : 'Sett could not adopt that stack.');
       setConfirmKind(null);
     }
   }
@@ -215,7 +215,7 @@ export function StackPage() {
       await remove.mutateAsync({ stackId, deleteFiles });
       void navigate({ to: '/stacks' });
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Hearth could not remove that stack.');
+      setError(failure instanceof Error ? failure.message : 'Sett could not remove that stack.');
       setConfirmKind(null);
     }
   }
@@ -338,8 +338,8 @@ export function StackPage() {
         ) : null}
 
         {!stack.editable ? (
-          <Alert color="yellow" title="This stack lives outside Hearth">
-            It was created somewhere else, so Hearth shows it and can run its actions, but will not
+          <Alert color="yellow" title="This stack lives outside Sett">
+            It was created somewhere else, so Sett shows it and can run its actions, but will not
             change its files until an administrator adopts it.
           </Alert>
         ) : null}
@@ -620,7 +620,7 @@ export function StackPage() {
         title="Update this stack?"
       >
         <Text size="sm">
-          Hearth downloads the newest images and recreates the services. Your files and stored data
+          Sett downloads the newest images and recreates the services. Your files and stored data
           are kept.
         </Text>
         <Group justify="flex-end" mt="lg">
@@ -640,7 +640,7 @@ export function StackPage() {
         title="Adopt this stack?"
       >
         <Text size="sm">
-          Hearth records the existing folder {stack.path} as managed. Nothing is moved or copied,
+          Sett records the existing folder {stack.path} as managed. Nothing is moved or copied,
           and the files become editable here.
         </Text>
         <Group justify="flex-end" mt="lg">
@@ -661,13 +661,13 @@ export function StackPage() {
       >
         <Stack gap="sm">
           <Text size="sm">
-            The services in {stack.name} are stopped and the stack is removed from Hearth. Stored
+            The services in {stack.name} are stopped and the stack is removed from Sett. Stored
             data volumes are never deleted.
           </Text>
           <Checkbox
             checked={deleteFiles}
             onChange={(event) => setDeleteFiles(event.currentTarget.checked)}
-            label="Also delete the compose and env files Hearth manages"
+            label="Also delete the compose and env files Sett manages"
             description="Other files and data folders in the stack folder are kept."
           />
         </Stack>

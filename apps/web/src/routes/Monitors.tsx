@@ -186,7 +186,7 @@ export function Monitors() {
     notifications.show({
       color: 'red',
       title,
-      message: error instanceof Error ? error.message : 'Hearth could not finish that.',
+      message: error instanceof Error ? error.message : 'Sett could not finish that.',
     });
   };
 

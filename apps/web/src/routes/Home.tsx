@@ -76,7 +76,7 @@ export function Home() {
     return (
       <Shell>
         <Group justify="center" py="xl">
-          <Loader role="status" aria-label="Loading Hearth" />
+          <Loader role="status" aria-label="Loading Sett" />
         </Group>
       </Shell>
     );
@@ -123,13 +123,13 @@ export function Home() {
 
       <Stack gap="sm">
         {hosts.length === 0 || localHost === null ? (
-          <Alert color="yellow" title="Hearth is starting">
+          <Alert color="yellow" title="Sett is starting">
             The first reading from this machine appears within a few seconds.
           </Alert>
         ) : null}
         {now.isError && !sample ? (
           <Alert color="yellow" title="The numbers stopped coming in">
-            Hearth could not read this machine just now. Reload the page to try again.
+            Sett could not read this machine just now. Reload the page to try again.
           </Alert>
         ) : null}
         {busState === 'disconnected' ? (

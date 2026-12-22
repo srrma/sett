@@ -131,7 +131,7 @@ export function GamePage() {
             ? 'It may have been removed. Open the game list to see what exists now.'
             : detail.error instanceof Error
               ? detail.error.message
-              : 'Hearth could not read that game. Try again.'}
+              : 'Sett could not read that game. Try again.'}
         </Alert>
         <Button component={Link} to="/games" variant="default" mt="md">
           Back to games
@@ -153,7 +153,7 @@ export function GamePage() {
       setActiveJob(result.jobId);
       setConfirmStop(false);
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Hearth could not reach that game.');
+      setError(failure instanceof Error ? failure.message : 'Sett could not reach that game.');
       setConfirmStop(false);
     }
   }
@@ -169,7 +169,7 @@ export function GamePage() {
       setActiveJob(result.jobId);
       setConfirmLimits(false);
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Hearth could not change the limits.');
+      setError(failure instanceof Error ? failure.message : 'Sett could not change the limits.');
       setConfirmLimits(false);
     }
   }
@@ -183,7 +183,7 @@ export function GamePage() {
       });
       void navigate({ to: '/games' });
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Hearth could not remove that game.');
+      setError(failure instanceof Error ? failure.message : 'Sett could not remove that game.');
       setConfirmDelete(false);
     }
   }
@@ -448,7 +448,7 @@ export function GamePage() {
         title={`Stop ${game.name}?`}
       >
         <Text size="sm">
-          Hearth asks the server to save the world and only then stops it. Players are disconnected.
+          Sett asks the server to save the world and only then stops it. Players are disconnected.
         </Text>
         <Group justify="flex-end" mt="lg">
           <Button variant="default" onClick={() => setConfirmStop(false)}>
@@ -614,13 +614,13 @@ function GameSettings({ gameId, readOnly }: { gameId: string; readOnly: boolean 
       </Alert>
       {error ? <Alert color="red">{error}</Alert> : null}
       {saved ? (
-        <Alert color="green">Saved. Comments and keys Hearth does not know are kept.</Alert>
+        <Alert color="green">Saved. Comments and keys Sett does not know are kept.</Alert>
       ) : null}
       <Card withBorder radius="md" padding="md">
         <Stack gap="xs">
           {entries.length === 0 ? (
             <Text size="sm" c="dimmed">
-              This file has no settings Hearth can show as fields yet.
+              This file has no settings Sett can show as fields yet.
             </Text>
           ) : (
             entries.map(({ key, value }) => (
@@ -1107,7 +1107,7 @@ function GameFiles({ gameId, readOnly }: { gameId: string; readOnly: boolean }) 
           open.binary ? (
             <Stack gap="sm">
               <Text size="sm">
-                This is a binary file ({formatBytes(open.size)}), so Hearth will not show it as
+                This is a binary file ({formatBytes(open.size)}), so Sett will not show it as
                 text.
               </Text>
               <Group justify="flex-end">
@@ -1127,7 +1127,7 @@ function GameFiles({ gameId, readOnly }: { gameId: string; readOnly: boolean }) 
             <Stack gap="sm">
               {open.truncated ? (
                 <Alert color="yellow" title="Only the first part of this file is shown">
-                  Hearth stopped reading at {formatBytes(open.content.length)} of{' '}
+                  Sett stopped reading at {formatBytes(open.content.length)} of{' '}
                   {formatBytes(open.size)}. Saving now would replace the whole file with the part
                   shown, so saving is turned off for this file.
                 </Alert>

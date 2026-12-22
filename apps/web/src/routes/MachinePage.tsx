@@ -136,7 +136,7 @@ export function MachinePage() {
             ? 'It may have been removed. Open Machines to see what is connected now.'
             : host.error instanceof Error
               ? host.error.message
-              : 'Hearth could not read that machine. Try again.'}
+              : 'Sett could not read that machine. Try again.'}
         </Alert>
         <Button component={Link} to="/machines" variant="default" mt="md">
           Back to machines
@@ -220,14 +220,14 @@ export function MachinePage() {
             title="This machine is not answering"
           >
             {detail.status === 'degraded'
-              ? 'The readings are old. Hearth is still waiting for the machine to answer.'
+              ? 'The readings are old. Sett is still waiting for the machine to answer.'
               : `Last seen ${formatWhen(detail.lastSeenAt)}. Nothing was deleted.`}
           </Alert>
         ) : null}
 
         {now.isError && !sample ? (
           <Alert color="yellow" title="The numbers stopped coming in">
-            Hearth could not read this machine just now. Reload the page to try again.
+            Sett could not read this machine just now. Reload the page to try again.
           </Alert>
         ) : null}
 
@@ -467,7 +467,7 @@ export function MachinePage() {
           </SimpleGrid>
 
           <Text size="xs" fw={600} tt="uppercase" c="dimmed" mt="md" mb={6}>
-            Hearth’s record
+            Sett’s record
           </Text>
           <SimpleGrid cols={{ base: 1, xs: 2, md: 3 }}>
             <Detail label="Status" value={detail.status} />
@@ -592,7 +592,7 @@ export function MachinePage() {
         >
           <Stack gap="md">
             <Text size="sm">
-              Hearth stops managing this machine and forgets its connection. Containers on the
+              Sett stops managing this machine and forgets its connection. Containers on the
               machine are not touched.
             </Text>
             <Group justify="flex-end">

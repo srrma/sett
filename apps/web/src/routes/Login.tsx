@@ -45,7 +45,7 @@ export function Login() {
       void navigate({ to: '/' });
     } catch (error) {
       setMessage(
-        error instanceof Error ? error.message : 'Hearth could not sign you in. Try again.',
+        error instanceof Error ? error.message : 'Sett could not sign you in. Try again.',
       );
     } finally {
       setBusy(false);
@@ -58,10 +58,10 @@ export function Login() {
         <form onSubmit={submit}>
           <Stack gap="sm">
             <Title order={1} size="h3">
-              Sign in to Hearth
+              Sign in to Sett
             </Title>
             <Text size="sm" c="dimmed">
-              Use the account you created when you set Hearth up.
+              Use the account you created when you set Sett up.
             </Text>
 
             {message ? (

@@ -75,7 +75,7 @@ export function Apps() {
       notifications.show({
         color: 'red',
         title: 'That update did not start',
-        message: error instanceof Error ? error.message : 'Hearth could not update that app.',
+        message: error instanceof Error ? error.message : 'Sett could not update that app.',
       });
     }
   }
@@ -91,7 +91,7 @@ export function Apps() {
       notifications.show({
         color: 'red',
         title: 'That did not happen',
-        message: error instanceof Error ? error.message : 'Hearth could not reach that app.',
+        message: error instanceof Error ? error.message : 'Sett could not reach that app.',
       });
     }
   }

@@ -242,7 +242,7 @@ function AddMachineModal({
       setFailure(
         error instanceof Error
           ? error.message
-          : 'Hearth could not make a pairing command. Try again in a moment.',
+          : 'Sett could not make a pairing command. Try again in a moment.',
       );
     }
   }
@@ -264,7 +264,7 @@ function AddMachineModal({
         {connectedName ? (
           <>
             <Alert color="green" title={`${connectedName} is connected`}>
-              Its metrics and apps now appear in Hearth.
+              Its metrics and apps now appear in Sett.
             </Alert>
             <Group justify="flex-end">
               <Button onClick={onClose}>Done</Button>
@@ -304,7 +304,7 @@ function AddMachineModal({
         ) : (
           <>
             <Text size="sm">
-              Give the machine a name you will recognise. Hearth will show a one-line command to run
+              Give the machine a name you will recognise. Sett will show a one-line command to run
               on it.
             </Text>
             <TextInput

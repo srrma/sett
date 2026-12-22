@@ -13,7 +13,7 @@ export class ApiError extends Error {
 }
 
 /**
- * One place that knows how to talk to Hearth. The CSRF header is sent on every
+ * One place that knows how to talk to Sett. The CSRF header is sent on every
  * call; it is only meaningful on changes.
  */
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -32,7 +32,7 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
       },
     });
   } catch {
-    throw new ApiError(0, 'UNREACHABLE', 'Hearth took too long to answer. Try again.');
+    throw new ApiError(0, 'UNREACHABLE', 'Sett took too long to answer. Try again.');
   }
 
   if (response.status === 204) return undefined as T;
@@ -43,7 +43,7 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     throw new ApiError(
       response.status,
       error?.code ?? 'UNKNOWN',
-      error?.message ?? 'Hearth could not finish that. Try again in a moment.',
+      error?.message ?? 'Sett could not finish that. Try again in a moment.',
     );
   }
   return body as T;

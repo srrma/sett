@@ -23,7 +23,6 @@ import {
   IconDots,
   IconEye,
   IconEyeOff,
-  IconFlame,
   IconHome,
   IconKeyboard,
   IconLogout,
@@ -44,6 +43,7 @@ import { apiPost } from '../api/client';
 import { useAdvanced } from '../advanced';
 import { useSelectedHost } from '../host-context';
 import { CommandPalette } from './CommandPalette';
+import { Logo } from './Logo';
 
 /**
  * The frame every page shares. A persistent sidebar on a wide screen (the
@@ -95,7 +95,7 @@ function sectionFor(pathname: string): string {
   const found = NAV.flatMap((group) => group.items).find(
     (item) => item.to !== '/' && (root === item.to || pathname.startsWith(item.to + '/')),
   );
-  return found?.label ?? 'Hearth';
+  return found?.label ?? 'Sett';
 }
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -296,12 +296,10 @@ export function Shell({ children }: { children: ReactNode }) {
       <AppShell.Navbar p="sm" style={{ background: 'var(--hearth-surface)' }}>
         <AppShell.Section>
           <Link to="/" className="hearth-brand">
-            <span className="hearth-brand-mark">
-              <IconFlame size={18} stroke={2.2} />
-            </span>
+            <Logo size={30} />
             <span>
               <span className="hearth-brand-name" style={{ display: 'block' }}>
-                Hearth
+                Sett
               </span>
               <span className="hearth-brand-sub" style={{ display: 'block' }}>
                 Homelab console

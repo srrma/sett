@@ -221,7 +221,7 @@ export function Settings() {
       notifications.show({
         color: 'red',
         title: 'That channel was not saved',
-        message: error instanceof Error ? error.message : 'Hearth could not save it.',
+        message: error instanceof Error ? error.message : 'Sett could not save it.',
       });
     };
     if (editing) {
@@ -252,7 +252,7 @@ export function Settings() {
       notifications.show({
         color: 'red',
         title: 'The test could not run',
-        message: error instanceof Error ? error.message : 'Hearth could not reach it.',
+        message: error instanceof Error ? error.message : 'Sett could not reach it.',
       });
     } finally {
       setTesting(null);
@@ -414,7 +414,7 @@ export function Settings() {
             </Table.ScrollContainer>
           ) : (
             <Alert color="blue" title="No channels yet">
-              Add ntfy, Discord, Slack, email, a webhook or Apprise, and Hearth will tell you when
+              Add ntfy, Discord, Slack, email, a webhook or Apprise, and Sett will tell you when
               something needs attention.
             </Alert>
           )}
@@ -494,7 +494,7 @@ export function Settings() {
         size="sm"
       >
         <Stack gap="sm">
-          <Text size="sm">Hearth stops sending to this channel. Nothing else changes.</Text>
+          <Text size="sm">Sett stops sending to this channel. Nothing else changes.</Text>
           <Group justify="flex-end">
             <Button variant="default" onClick={() => setPendingDelete(null)}>
               Keep it

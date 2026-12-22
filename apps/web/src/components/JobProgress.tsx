@@ -64,7 +64,7 @@ export function JobProgress({ jobId, onDone }: { jobId: string; onDone?: (job: J
       <Alert color="yellow" title="The job status could not be loaded">
         {job.error instanceof Error
           ? job.error.message
-          : 'It may have finished before Hearth restarted. The stack page shows the current state.'}
+          : 'It may have finished before Sett restarted. The stack page shows the current state.'}
       </Alert>
     );
   }

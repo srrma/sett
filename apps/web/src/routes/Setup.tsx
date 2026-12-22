@@ -23,7 +23,7 @@ import { useSetupStatus } from '../api/queries';
 type Check = { id: string; label: string; ok: boolean; detail: string; fix?: string };
 
 /**
- * First run: what Hearth is, whether this machine can run it, and the account
+ * First run: what Sett is, whether this machine can run it, and the account
  * that owns it. No telemetry prompt, no newsletter, no cloud.
  */
 export function Setup() {
@@ -56,7 +56,7 @@ export function Setup() {
           id: 'unreachable',
           label: 'This machine could not be checked',
           ok: false,
-          detail: error instanceof Error ? error.message : 'Hearth did not answer.',
+          detail: error instanceof Error ? error.message : 'Sett did not answer.',
           fix: 'You can still continue; most problems show up on the dashboard.',
         },
       ]);
@@ -84,7 +84,7 @@ export function Setup() {
       await queryClient.invalidateQueries({ queryKey: ['setup-status'] });
       void navigate({ to: '/' });
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Hearth could not create your account.');
+      setMessage(error instanceof Error ? error.message : 'Sett could not create your account.');
     } finally {
       setBusy(false);
     }
@@ -97,10 +97,10 @@ export function Setup() {
           <Stepper.Step label="Welcome" description="What this is">
             <Stack gap="sm" mt="md">
               <Title order={1} size="h3">
-                Welcome to Hearth
+                Welcome to Sett
               </Title>
               <Text size="sm">
-                Hearth gives you one page for this homelab: the health of every machine, the Docker
+                Sett gives you one page for this homelab: the health of every machine, the Docker
                 apps and game servers on them, and their logs and consoles.
               </Text>
               <Text size="sm">
@@ -153,7 +153,7 @@ export function Setup() {
                 </Stack>
               )}
               <Text size="xs" c="dimmed">
-                A warning does not block you: Hearth starts, and the dashboard says what is missing.
+                A warning does not block you: Sett starts, and the dashboard says what is missing.
               </Text>
               <Group justify="space-between">
                 <Button variant="default" onClick={() => setStep(0)}>

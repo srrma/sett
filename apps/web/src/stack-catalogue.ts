@@ -3,7 +3,7 @@
  * shape the New stack page already used. This is not a second gallery: it is
  * the existing "From a template" list, extended.
  *
- * Tags are pinned on purpose, because Hearth checks them for updates. A
+ * Tags are pinned on purpose, because Sett checks them for updates. A
  * template that needs a fresh secret (a database password) generates one so
  * two installs never share it.
  */
@@ -62,7 +62,7 @@ export type StackTemplate = {
   icon: IconName;
   homepage: string;
   tags: string[];
-  /** Another tool Hearth already covers; the user may still prefer it. */
+  /** Another tool Sett already covers; the user may still prefer it. */
   overlap?: string;
   /** Something the machine must provide (a free port, a domain, a GPU). */
   requires?: string;
@@ -218,7 +218,7 @@ export const STACK_TEMPLATES: StackTemplate[] = [
     tags: ['torrent', 'downloads'],
     description: 'A BitTorrent client with a web page on port 8081.',
     about:
-      'The familiar open-source torrent client, with its own web interface. Hearth keeps port 8080, so this one is published on 8081.',
+      'The familiar open-source torrent client, with its own web interface. Sett keeps port 8080, so this one is published on 8081.',
     name: 'qbittorrent',
     compose: linuxserver(
       'lscr.io/linuxserver/qbittorrent:5.3.1',
@@ -236,7 +236,7 @@ export const STACK_TEMPLATES: StackTemplate[] = [
     tags: ['usenet', 'downloads'],
     description: 'A Usenet downloader, if you use one.',
     about:
-      'Downloads from Usenet servers, checks and repairs the files, and unpacks them. Its web page is on port 8085 so Hearth keeps 8080.',
+      'Downloads from Usenet servers, checks and repairs the files, and unpacks them. Its web page is on port 8085 so Sett keeps 8080.',
     name: 'sabnzbd',
     compose: linuxserver(
       'lscr.io/linuxserver/sabnzbd:5.2.0',
@@ -303,7 +303,7 @@ export const STACK_TEMPLATES: StackTemplate[] = [
     tags: ['smart home', 'automation'],
     description: 'One page for smart-home devices, automations and history.',
     about:
-      'Talks to thousands of devices and services, keeps their history, and runs automations. Port 8123. It finds devices on the local network best when it runs on the host network, which Hearth does not set for you.',
+      'Talks to thousands of devices and services, keeps their history, and runs automations. Port 8123. It finds devices on the local network best when it runs on the host network, which Sett does not set for you.',
     name: 'home-assistant',
     compose: `services:
   homeassistant:
@@ -376,7 +376,7 @@ export const STACK_TEMPLATES: StackTemplate[] = [
     tags: ['web server', 'static'],
     description: 'Serves a small web page on port 8088.',
     about:
-      'The standard web server. This entry serves a placeholder page, a starting point for a static site or a proxy you write yourself. Port 8088, because Hearth itself uses 8080.',
+      'The standard web server. This entry serves a placeholder page, a starting point for a static site or a proxy you write yourself. Port 8088, because Sett itself uses 8080.',
     name: 'web-page',
     compose: `services:
   web:
@@ -418,7 +418,7 @@ volumes:
     homepage: 'https://uptime.kuma.pet',
     tags: ['uptime', 'status page'],
     overlap:
-      'Hearth has its own Monitors page and alerts. Install this only if you prefer Uptime Kuma.',
+      'Sett has its own Monitors page and alerts. Install this only if you prefer Uptime Kuma.',
     description: 'A friendly uptime checker with a status page.',
     about:
       'Checks addresses and ports on a schedule and shows a green/red status page you can share. Port 3001.',
@@ -568,9 +568,9 @@ volumes:
     icon: 'bell',
     homepage: 'https://ntfy.sh',
     tags: ['notifications', 'push'],
-    description: 'Your own push server. Hearth can send its alerts to it.',
+    description: 'Your own push server. Sett can send its alerts to it.',
     about:
-      'Publishes messages to a topic and delivers them to phone and desktop apps. Add it in Hearth’s Settings as an ntfy channel to get Hearth’s own alerts. Port 2586.',
+      'Publishes messages to a topic and delivers them to phone and desktop apps. Add it in Sett’s Settings as an ntfy channel to get Sett’s own alerts. Port 2586.',
     name: 'ntfy',
     compose: `services:
   ntfy:
@@ -669,7 +669,7 @@ volumes:
     homepage: 'https://homarr.dev',
     tags: ['dashboard', 'homepage'],
     overlap:
-      'Hearth’s Home page is your dashboard. Install this only if you want a second one for links.',
+      'Sett’s Home page is your dashboard. Install this only if you want a second one for links.',
     description: 'A dashboard of tiles for everything on your network.',
     about:
       'A start page: icons and widgets for each app, with a search and simple integrations. Port 7575. Its encryption key is made fresh for each install.',
@@ -696,7 +696,7 @@ volumes:
     homepage: 'https://www.portainer.io',
     tags: ['docker', 'containers'],
     overlap:
-      'Hearth already manages apps, stacks and containers. Install this only if you want a second tool for it.',
+      'Sett already manages apps, stacks and containers. Install this only if you want a second tool for it.',
     description: 'A well-known container manager. Its page is on 9443 (https).',
     about:
       'Lists and edits containers, images, volumes and networks from a web page. It needs the Docker socket, which is root-equivalent, so keep it on your own network.',
@@ -721,7 +721,7 @@ volumes:
     homepage: 'https://containrrr.dev/watchtower',
     tags: ['updates', 'docker'],
     overlap:
-      'Hearth checks for new images and updates only when you ask. Watchtower updates on its own, which is the opposite choice.',
+      'Sett checks for new images and updates only when you ask. Watchtower updates on its own, which is the opposite choice.',
     description: 'Recreates containers when a newer image appears.',
     about:
       'Polls the registry and restarts containers with new images at 04:00 each day, removing the old ones. Convenient, and exactly how a homelab ends up debugging a broken update on a Saturday.',
@@ -794,7 +794,7 @@ volumes:
     tags: ['push', 'notifications', 'android'],
     description: 'Send yourself a push notification from anything.',
     about:
-      'A small push server: create an app token, POST a message to it, and the Gotify app on your phone shows it. Hearth can use it as a notification channel, and so can any script or container that can make an HTTP call.',
+      'A small push server: create an app token, POST a message to it, and the Gotify app on your phone shows it. Sett can use it as a notification channel, and so can any script or container that can make an HTTP call.',
     name: 'gotify',
     compose: `services:
   gotify:
@@ -819,7 +819,7 @@ volumes:
     homepage: 'https://github.com/louislam/dockge',
     tags: ['compose', 'docker', 'stacks'],
     overlap:
-      'Hearth already creates, deploys and edits Compose stacks. Install Dockge only if you want a second, simpler editor on the side.',
+      'Sett already creates, deploys and edits Compose stacks. Install Dockge only if you want a second, simpler editor on the side.',
     description: 'A tidy Compose stack editor with a file view.',
     about:
       'Lists your Compose projects, lets you start and stop them and edits their files in place. It mounts the Docker socket, which is root-equivalent, so keep it on your own network.',
@@ -871,10 +871,10 @@ volumes:
     icon: 'chart',
     homepage: 'https://nicolargo.github.io/glances/',
     tags: ['monitoring', 'processes', 'docker'],
-    overlap: 'Hearth already shows CPU, memory, disk and network for every machine.',
+    overlap: 'Sett already shows CPU, memory, disk and network for every machine.',
     description: 'A live process and resource view in the browser.',
     about:
-      'Shows what is using the processor, memory and disk right now, as a web page. It reads the host process list, so it can see more than Hearth’s per-container numbers; useful when you are hunting one runaway process.',
+      'Shows what is using the processor, memory and disk right now, as a web page. It reads the host process list, so it can see more than Sett’s per-container numbers; useful when you are hunting one runaway process.',
     requires: 'Read access to the host process list (pid: host).',
     name: 'glances',
     compose: `services:
@@ -896,7 +896,7 @@ volumes:
     icon: 'proxy',
     homepage: 'https://traefik.io',
     tags: ['reverse proxy', 'https', 'load balancer'],
-    overlap: 'Hearth is meant to sit behind your proxy, not replace it. This installs one.',
+    overlap: 'Sett is meant to sit behind your proxy, not replace it. This installs one.',
     description: 'A reverse proxy that routes by hostname and labels.',
     about:
       'Puts every app behind one address: add a label to a container and Traefik sends the right hostname to it, with certificates from Let’s Encrypt when you give it a domain. The dashboard is on 8082 here (port 80 is the entry point).',

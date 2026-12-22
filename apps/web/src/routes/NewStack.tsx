@@ -102,7 +102,7 @@ export function NewStack() {
       setError(
         failure instanceof Error
           ? failure.message
-          : 'Hearth could not create that stack. Check the compose file and try again.',
+          : 'Sett could not create that stack. Check the compose file and try again.',
       );
     }
   }
@@ -178,7 +178,7 @@ export function NewStack() {
         <Title order={2}>New stack</Title>
         <Text size="sm" c="dimmed">
           A stack is a group of containers described by a Compose file. Pick a starting point, check
-          the file, and Hearth validates it before saving.
+          the file, and Sett validates it before saving.
         </Text>
 
         {error ? (
@@ -220,7 +220,7 @@ export function NewStack() {
                       </Button>
                     </Group>
                     {template?.overlap ? (
-                      <Alert color="yellow" title="Hearth already does this" mt="sm">
+                      <Alert color="yellow" title="Sett already does this" mt="sm">
                         {template.overlap}
                       </Alert>
                     ) : null}
@@ -247,7 +247,7 @@ export function NewStack() {
               />
               {source === 'empty' ? (
                 <Text size="xs" c="dimmed" mt="xs">
-                  Paste a Compose file here, or write one. Hearth checks it with Compose before
+                  Paste a Compose file here, or write one. Sett checks it with Compose before
                   keeping it.
                 </Text>
               ) : null}

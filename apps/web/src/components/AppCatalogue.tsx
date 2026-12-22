@@ -99,7 +99,7 @@ export function AppCatalogue({
             </Alert>
           ) : null}
           {detail.overlap ? (
-            <Alert color="yellow" title="Hearth already does this">
+            <Alert color="yellow" title="Sett already does this">
               {detail.overlap}
             </Alert>
           ) : null}
@@ -203,7 +203,7 @@ export function AppCatalogue({
                             </Badge>
                             {template.overlap ? (
                               <Badge size="xs" variant="light" color="yellow">
-                                Hearth does this
+                                Sett does this
                               </Badge>
                             ) : null}
                           </Group>

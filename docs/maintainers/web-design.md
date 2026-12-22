@@ -17,6 +17,19 @@ Warm neutrals (`#f7f5f2` canvas, white surfaces, ink `#1f1b16`) rather than
 pure grey, and orange as the only accent (`#d9480f` light, `#ff922b` dark).
 Dark mode mirrors the same roles; it is not a second design.
 
+## The mark
+
+The product is **Sett** - a badger's underground home with many ways in, which
+is the same picture as one hub over many machines. The mark is a mound with
+three tunnel entrances of different sizes: no letters, nothing that stops
+reading at 16px. It lives in three places and they must stay the same drawing:
+
+- `apps/web/public/sett-mark.svg` - favicon and the source for exports
+- `apps/web/public/sett-mark-192.png`, `sett-mark-512.png` - app icons
+- `apps/web/src/components/Logo.tsx` - the inline version the shell renders
+
+Palette: ink tile `#211b15`, ember gradient `#ffa94d` to `#e8590c`.
+
 ## Where it lives
 
 - `apps/web/src/theme.css` - the design tokens, the shell classes and the

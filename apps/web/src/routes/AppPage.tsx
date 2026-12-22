@@ -76,7 +76,7 @@ export function AppPage() {
             ? 'It may have been removed. Open the app list to see what is running now.'
             : detail.error instanceof Error
               ? detail.error.message
-              : 'Hearth could not read that app. Try again.'}
+              : 'Sett could not read that app. Try again.'}
         </Alert>
         <Button component={Link} to="/apps" variant="default" mt="md">
           Back to apps
@@ -104,7 +104,7 @@ export function AppPage() {
       notifications.show({
         color: 'red',
         title: 'That update did not start',
-        message: error instanceof Error ? error.message : 'Hearth could not update that app.',
+        message: error instanceof Error ? error.message : 'Sett could not update that app.',
       });
     }
   }
@@ -116,7 +116,7 @@ export function AppPage() {
       notifications.show({
         color: 'red',
         title: 'That did not happen',
-        message: error instanceof Error ? error.message : 'Hearth could not reach that app.',
+        message: error instanceof Error ? error.message : 'Sett could not reach that app.',
       });
     }
   }
@@ -129,7 +129,7 @@ export function AppPage() {
       notifications.show({
         color: 'red',
         title: 'The app was not removed',
-        message: error instanceof Error ? error.message : 'Hearth could not remove that app.',
+        message: error instanceof Error ? error.message : 'Sett could not remove that app.',
       });
     } finally {
       setConfirmRemove(false);

@@ -152,7 +152,7 @@ export function NewGame() {
       setError(
         failure instanceof Error
           ? failure.message
-          : 'Hearth could not create that game server. Check the settings and try again.',
+          : 'Sett could not create that game server. Check the settings and try again.',
       );
     }
   }
@@ -185,7 +185,7 @@ export function NewGame() {
                   First start can take about {template?.firstStartSeconds ?? 60} seconds
                 </Text>
                 <Text size="sm" c="dimmed" mb="sm">
-                  Hearth is downloading the game and creating the world. Keep this page open to
+                  Sett is downloading the game and creating the world. Keep this page open to
                   watch it, or come back to the server page in a minute.
                 </Text>
                 <JobProgress jobId={created.jobId} />
@@ -346,7 +346,7 @@ export function NewGame() {
                 checked={eula}
                 onChange={(event) => setEula(event.currentTarget.checked)}
                 label="I accept the game maker's licence (EULA)"
-                description="Hearth sets the licence flag for you because you agreed here. Without this agreement the server cannot run."
+                description="Sett sets the licence flag for you because you agreed here. Without this agreement the server cannot run."
               />
               <Stack gap={6} mt="md">
                 <Group justify="space-between">
