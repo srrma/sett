@@ -20,7 +20,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Shell } from '../components/Shell';
 import { StatusDot } from '../components/StatusDot';
 import { TimeChart } from '../components/TimeChart';
-import { UsageBar, diskDetail } from '../components/UsageBar';
+import { UsageBar } from '../components/UsageBar';
 import { formatPercent, formatRate, formatUptime, formatWhen, temperatureText } from '../format';
 import { useSelectedHost } from '../host-context';
 import { useEventBus } from '../hooks/useEventBus';
@@ -89,6 +89,10 @@ export function Home() {
   const alertCount = alerts.data?.length ?? 0;
   const updateCount = updates.data?.count ?? 0;
   const unavailable = sample?.unavailable ?? [];
+  // The fullest filesystem first: that is the number a person acts on. The
+  // rest stay one disclosure away instead of filling the page.
+  const disks = [...(sample?.disk ?? [])].sort((a, b) => b.pct - a.pct);
+  const fullest = disks[0] ?? null;
 
   const points = series.data?.points ?? [];
   const chartSeries = [
@@ -222,17 +226,41 @@ export function Home() {
                     )}
                   </SimpleGrid>
 
-                  <Stack gap={6} mt="sm">
-                    {(sample?.disk ?? []).map((disk) => (
-                      <UsageBar
-                        key={disk.mount}
-                        label={disk.mount}
-                        used={disk.used}
-                        total={disk.total}
-                        detail={diskDetail(disk.readBps, disk.writeBps)}
-                      />
-                    ))}
-                  </Stack>
+                  <div style={{ marginTop: 12 }}>
+                    {fullest === null ? (
+                      <Text size="sm" c="dimmed">
+                        No fixed disks are reported on this machine.
+                      </Text>
+                    ) : (
+                      <>
+                        <UsageBar
+                          label="Storage"
+                          used={fullest.used}
+                          total={fullest.total}
+                          detail={`${fullest.mount} · fullest of ${disks.length} ${disks.length === 1 ? 'filesystem' : 'filesystems'}`}
+                        />
+                        {disks.length > 1 ? (
+                          <details style={{ marginTop: 6 }}>
+                            <summary>
+                              <Text component="span" size="xs" c="dimmed">
+                                Show every filesystem
+                              </Text>
+                            </summary>
+                            <Stack gap={6} mt={8}>
+                              {disks.slice(1).map((disk) => (
+                                <UsageBar
+                                  key={disk.mount}
+                                  label={disk.mount}
+                                  used={disk.used}
+                                  total={disk.total}
+                                />
+                              ))}
+                            </Stack>
+                          </details>
+                        ) : null}
+                      </>
+                    )}
+                  </div>
 
                   <div className="hearth-facts" style={{ marginTop: 14 }}>
                     <div>

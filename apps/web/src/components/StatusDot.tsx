@@ -14,7 +14,7 @@ export type DotState =
   | 'crashed';
 
 const APPEARANCE: Record<DotState, { color: string; word: string }> = {
-  online: { color: 'green', word: 'Working' },
+  online: { color: 'green', word: 'Online' },
   running: { color: 'green', word: 'Running' },
   starting: { color: 'blue', word: 'Starting' },
   paused: { color: 'gray', word: 'Paused' },

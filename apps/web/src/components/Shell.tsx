@@ -90,6 +90,7 @@ const SHORTCUTS: { keys: string[]; what: string }[] = [
 
 function sectionFor(pathname: string): string {
   if (pathname === '/') return 'Home';
+  if (pathname.startsWith('/settings')) return 'Settings';
   const root = '/' + pathname.split('/')[1];
   const found = NAV.flatMap((group) => group.items).find(
     (item) => item.to !== '/' && (root === item.to || pathname.startsWith(item.to + '/')),

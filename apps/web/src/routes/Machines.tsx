@@ -5,8 +5,10 @@ import {
   Group,
   Loader,
   Modal,
+  Progress,
   Stack,
   Table,
+  Tooltip,
   Text,
   TextInput,
   VisuallyHidden,
@@ -126,12 +128,18 @@ export function Machines() {
                     <Table.Td>
                       <StatusDot state={dotState(host.status)} />
                     </Table.Td>
-                    <Table.Td>{formatPercent(host.metrics?.cpuPct)}</Table.Td>
-                    <Table.Td>{formatPercent(host.metrics?.memPct)}</Table.Td>
-                    <Table.Td>{formatPercent(host.metrics?.diskPct)}</Table.Td>
+                    <Table.Td>
+                      <Gauge value={host.metrics?.cpuPct} label="CPU, across all cores" />
+                    </Table.Td>
+                    <Table.Td>
+                      <Gauge value={host.metrics?.memPct} label="Memory in use" />
+                    </Table.Td>
+                    <Table.Td>
+                      <Gauge value={host.metrics?.diskPct} label="The fullest filesystem" />
+                    </Table.Td>
                     <Table.Td>
                       <Text size="sm" c="dimmed">
-                        {host.status === 'online' ? 'Now' : formatWhen(host.lastSeenAt)}
+                        {host.status === 'online' ? 'Just now' : formatWhen(host.lastSeenAt)}
                       </Text>
                     </Table.Td>
                     <Table.Td>
@@ -318,5 +326,32 @@ function AddMachineModal({
         )}
       </Stack>
     </Modal>
+  );
+}
+
+/**
+ * A percentage a person can scan: the number, then how full that is. The
+ * colour is the same meaning everywhere - green is room, amber is getting
+ * full, red is act now - and the tooltip says what is being measured.
+ */
+function Gauge({ value, label }: { value?: number | null; label: string }) {
+  if (value === null || value === undefined) {
+    return (
+      <Text size="sm" c="dimmed">
+        –
+      </Text>
+    );
+  }
+  const pct = Math.min(100, Math.max(0, value));
+  const color = pct >= 90 ? 'red' : pct >= 70 ? 'yellow' : 'green';
+  return (
+    <Tooltip label={label} withArrow>
+      <div style={{ minWidth: 64 }} tabIndex={0}>
+        <Text size="sm" style={{ fontVariantNumeric: 'tabular-nums' }}>
+          {formatPercent(value)}
+        </Text>
+        <Progress value={pct} size={4} color={color} aria-label={`${label}: ${formatPercent(value)}`} />
+      </div>
+    </Tooltip>
   );
 }

@@ -9,7 +9,6 @@ import {
   Modal,
   PasswordInput,
   Select,
-  SimpleGrid,
   Stack,
   Switch,
   Table,
@@ -274,7 +273,7 @@ export function Settings() {
           <Text size="xs" c="dimmed" mb="sm">
             Changing it signs out every other session but this one.
           </Text>
-          <SimpleGrid cols={{ base: 1, sm: 3 }}>
+          <Stack gap="sm" maw={440}>
             <PasswordInput
               label="Current password"
               value={currentPassword}
@@ -293,17 +292,22 @@ export function Settings() {
               value={againPassword}
               onChange={(event) => setAgainPassword(event.currentTarget.value)}
               autoComplete="new-password"
+              error={
+                againPassword !== '' && againPassword !== newPassword
+                  ? 'The two passwords are not the same.'
+                  : undefined
+              }
             />
-          </SimpleGrid>
-          <Group justify="flex-end" mt="sm">
-            <Button
-              onClick={savePassword}
-              loading={changePassword.isPending}
-              disabled={!currentPassword || newPassword.length < 10 || !againPassword}
-            >
-              Change password
-            </Button>
-          </Group>
+            <Group>
+              <Button
+                onClick={savePassword}
+                loading={changePassword.isPending}
+                disabled={!currentPassword || newPassword.length < 10 || newPassword !== againPassword}
+              >
+                Change password
+              </Button>
+            </Group>
+          </Stack>
         </Card>
 
         <Card withBorder radius="md" padding="md">
