@@ -54,6 +54,12 @@ import {
 } from 'simple-icons';
 import type { ReactNode } from 'react';
 
+import dockgeLogo from '../catalogue-icons/dockge.svg';
+import dozzleLogo from '../catalogue-icons/dozzle.svg';
+import gotifyLogo from '../catalogue-icons/gotify.png';
+import jellyseerrLogo from '../catalogue-icons/jellyseerr.svg';
+import memosLogo from '../catalogue-icons/memos.svg';
+
 import { ICON_NAMES, type IconName } from '../stack-catalogue';
 
 type BrandIcon = { title: string; hex: string; path: string };
@@ -90,6 +96,18 @@ const BRAND: Record<string, BrandIcon> = {
   traefik: siTraefikproxy,
   portainer: siPortainer,
   watchtower: siWatchtower,
+};
+
+/**
+ * Official logos kept in this repo (`catalogue-icons/`), for apps Simple Icons
+ * does not carry. Each one's source and licence is in that folder's README.
+ */
+const LOCAL_LOGOS: Record<string, string> = {
+  dozzle: dozzleLogo,
+  memos: memosLogo,
+  dockge: dockgeLogo,
+  jellyseerr: jellyseerrLogo,
+  gotify: gotifyLogo,
 };
 
 const DRAWN: Record<IconName, ReactNode> = {
@@ -153,6 +171,19 @@ export function AppIcon({
   size?: number;
 }) {
   const scheme = useComputedColorScheme('light');
+  const local = LOCAL_LOGOS[id];
+  if (local) {
+    // The app's name is written next to the icon, so the image itself is decorative.
+    return (
+      <img
+        src={local}
+        alt=""
+        width={size}
+        height={size}
+        style={{ display: 'block', objectFit: 'contain' }}
+      />
+    );
+  }
   const brand = BRAND[id];
   if (!brand) return <>{DRAWN[fallback]}</>;
   return (
