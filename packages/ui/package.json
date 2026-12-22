@@ -16,5 +16,6 @@
     "dev": "tsc -w -p tsconfig.build.json --preserveWatchOutput",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run"
-  }
+  },
+  "license": "Apache-2.0"
 }

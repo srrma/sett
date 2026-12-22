@@ -4,7 +4,7 @@ One web page for your homelab: every machine, every app, every game server. Runs
 Debian or Ubuntu system you already have.
 
 [![CI](https://github.com/srrma/hearth/actions/workflows/ci.yml/badge.svg)](https://github.com/srrma/hearth/actions/workflows/ci.yml)
-[![Licence: MIT](https://img.shields.io/github/license/srrma/hearth)](LICENSE)
+[![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/srrma/hearth?sort=semver)](https://github.com/srrma/hearth/releases)
 [![Go 1.27](https://img.shields.io/badge/go-1.27-00ADD8?logo=go&logoColor=white)](go.mod)
 [![pnpm 12](https://img.shields.io/badge/pnpm-12-f69220?logo=pnpm&logoColor=white)](package.json)
@@ -105,10 +105,10 @@ If an agent is doing this for you, [docs/ai](docs/ai/README.md) is the same docu
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: the
-project has one gate (`go vet ./... && go test ./...`, the dashboard build, `pnpm docs:check`)
-and a short style contract.
+Hearth does not accept external code contributions: pull requests are closed. Bug reports
+are still welcome as issues - read [CONTRIBUTING.md](CONTRIBUTING.md) first. A security
+problem goes through [SECURITY.md](SECURITY.md), never a public issue.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

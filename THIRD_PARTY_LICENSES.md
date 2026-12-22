@@ -1,6 +1,6 @@
 # Third-party licences
 
-Hearth is released under the MIT licence (see LICENSE). The packages below are
+Hearth is released under the Apache License 2.0 (see LICENSE and NOTICE). The packages below are
 included in this build. Each one is used under the licence shown, and the full
 text of that licence is reproduced once per licence.
 

@@ -13,6 +13,7 @@ Notable changes to Hearth are listed here, newest first.
 
 ## Unreleased
 
+- Relicensed from MIT to the Apache License 2.0, with a NOTICE file. External code contributions are no longer accepted; bug reports still are.
 - A monitor’s first good answer is no longer announced as “back up”, and an alert rule with no delay fires on its first check instead of its second.
 - An image update badge disappears when its service is removed, and two updates in one day leave one “go back” target: the latest.
 - Charts sort their points, so a series sent newest-first still draws and hovers correctly.

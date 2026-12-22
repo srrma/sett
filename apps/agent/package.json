@@ -59,5 +59,6 @@
   "devDependencies": {
     "@types/dockerode": "^4.0.2",
     "@types/ws": "^8.18.2"
-  }
+  },
+  "license": "Apache-2.0"
 }
