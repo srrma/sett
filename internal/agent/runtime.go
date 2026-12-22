@@ -34,6 +34,9 @@ type Runtime struct {
 
 	mu       sync.Mutex
 	metadata *wire.HostInfo
+
+	handlersOnce sync.Once
+	handlers     map[string]rpc.Handler
 }
 
 type RuntimeOptions struct {
@@ -262,6 +265,11 @@ type idParams struct {
 }
 
 func (r *Runtime) Handlers() map[string]rpc.Handler {
+	r.handlersOnce.Do(func() { r.handlers = r.buildHandlers() })
+	return r.handlers
+}
+
+func (r *Runtime) buildHandlers() map[string]rpc.Handler {
 	return map[string]rpc.Handler{
 		"host.info": func(params json.RawMessage, ctx *rpc.Context) (any, error) {
 			return r.Metadata(ctx.Ctx)

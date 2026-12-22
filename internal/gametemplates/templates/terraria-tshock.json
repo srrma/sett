@@ -1,0 +1,80 @@
+{
+  "$schema": "../template.schema.json",
+  "id": "terraria-tshock",
+  "name": "Terraria (TShock)",
+  "blurb": "Side-scrolling building and boss fights, with plugins and server tools.",
+  "vendor": "beardedio/terraria",
+  "docsUrl": "https://github.com/beardedio/terraria",
+  "icon": "terraria",
+  "image": "ghcr.io/beardedio/terraria:tshock-6.2.1",
+  "memory": { "minMb": 1024, "defaultMb": 2048, "recommendedMb": 4096, "heapOverheadMb": 0 },
+  "ports": [
+    { "name": "game", "container": 7777, "protocol": "tcp", "required": true, "label": "Game port" }
+  ],
+  "dataTarget": "/config",
+  "tty": true,
+  "stdinOpen": true,
+  "stopGraceSeconds": 90,
+  "gracefulStop": { "commands": ["save", "exit"], "waitMs": 5000 },
+  "backup": { "before": ["save"], "after": [] },
+  "compose": {
+    "services": { "server": { "image": "${IMAGE}", "restart": "unless-stopped" } }
+  },
+  "command": [
+    "-world",
+    "/config/Worlds/{worldName}.wld",
+    "-autocreate",
+    "{worldSize}",
+    "-worldname",
+    "{worldName}",
+    "-maxplayers",
+    "{maxPlayers}",
+    "-pass",
+    "{serverPass}",
+    "-noupnp",
+    "-port",
+    "7777"
+  ],
+  "console": { "mode": "stdin" },
+  "players": { "method": "log", "joinRegex": "has joined", "leaveRegex": "has left" },
+  "answers": [
+    {
+      "key": "worldName",
+      "type": "text",
+      "label": "World name",
+      "default": "Hearth",
+      "maxLength": 40
+    },
+    {
+      "key": "worldSize",
+      "type": "select",
+      "label": "World size",
+      "options": [
+        { "value": "1", "label": "Small" },
+        { "value": "2", "label": "Medium" },
+        { "value": "3", "label": "Large" }
+      ],
+      "default": "2"
+    },
+    {
+      "key": "maxPlayers",
+      "type": "number",
+      "label": "How many players at once",
+      "default": 8,
+      "min": 1,
+      "max": 200
+    },
+    {
+      "key": "serverPass",
+      "type": "text",
+      "label": "Password (leave empty for none)",
+      "default": "",
+      "maxLength": 40
+    }
+  ],
+  "notes": [
+    "The world is created on the first start, which can take a minute or two.",
+    "Stopping the server saves the world first; wait for “Stopping” to finish."
+  ],
+  "firstStartSeconds": 180
+}

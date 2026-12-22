@@ -1,0 +1,50 @@
+{
+  "$schema": "../template.schema.json",
+  "id": "factorio",
+  "name": "Factorio",
+  "blurb": "Build and automate a factory with friends. The Space Age expansion is optional.",
+  "vendor": "factoriotools/factorio",
+  "docsUrl": "https://github.com/factoriotools/factorio-docker",
+  "icon": "factorio",
+  "image": "factoriotools/factorio:stable",
+  "memory": { "minMb": 1024, "defaultMb": 2048, "recommendedMb": 4096, "heapOverheadMb": 0 },
+  "ports": [
+    {
+      "name": "game",
+      "container": 34197,
+      "protocol": "udp",
+      "required": true,
+      "label": "Game port"
+    }
+  ],
+  "dataTarget": "/factorio",
+  "dataOwner": { "uid": 845, "gid": 845 },
+  "tty": false,
+  "stdinOpen": false,
+  "stopGraceSeconds": 120,
+  "compose": {
+    "services": { "server": { "image": "${IMAGE}", "restart": "unless-stopped" } }
+  },
+  "env": [{ "key": "DLC_SPACE_AGE", "from": "answer:spaceAge" }],
+  "seedFiles": [
+    {
+      "path": "config/server-settings.json",
+      "content": "{\n  \"name\": \"A Hearth server\",\n  \"description\": \"\",\n  \"tags\": [],\n  \"max_players\": 0,\n  \"visibility\": { \"public\": false, \"lan\": true },\n  \"username\": \"\",\n  \"token\": \"\",\n  \"game_password\": \"\",\n  \"require_user_verification\": false,\n  \"autosave_interval\": 10,\n  \"autosave_slots\": 5,\n  \"afk_autokick_interval\": 0,\n  \"auto_pause\": true\n}\n"
+    }
+  ],
+  "console": { "mode": "rcon", "transport": "exec", "exec": ["rcon"] },
+  "players": { "method": "rcon", "command": "/players online count", "regex": "(\\d+)" },
+  "answers": [
+    {
+      "key": "spaceAge",
+      "type": "boolean",
+      "label": "Enable the Space Age expansion",
+      "default": true
+    }
+  ],
+  "notes": [
+    "The Factorio folder belongs to user 845, the user the game runs as. Hearth sets that on create.",
+    "The console talks to the server with the rcon client that ships in the image; the rcon port is never exposed."
+  ],
+  "firstStartSeconds": 120
+}

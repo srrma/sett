@@ -18,6 +18,12 @@ func RandomToken() string {
 	return randomToken(32)
 }
 
+// RandomTokenN is a token of a caller-chosen byte length, for values that are
+// pasted by a person (pairing) rather than stored.
+func RandomTokenN(size int) string {
+	return randomToken(size)
+}
+
 // RandomToken16 is the shorter token the CSRF cookie carries.
 func RandomToken16() string {
 	return randomToken(16)
