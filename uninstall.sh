@@ -33,7 +33,7 @@ esac
 if [ -f "$UNIT_FILE" ]; then
   systemctl disable --now sett >/dev/null 2>&1 || true
   rm -f "$UNIT_FILE"
-  systemctl daemon-reload || true
+  systemctl daemon-reload >/dev/null 2>&1 || true
 fi
 rm -rf "$APP_DIR"
 rm -f "$ENV_FILE"

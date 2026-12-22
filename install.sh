@@ -81,6 +81,12 @@ case "$ARCH" in
   *) fail "This processor ($ARCH) is not supported. Sett runs on x86_64 and arm64." ;;
 esac
 
+# Checked before anything is created: a container or chroot has no systemd, and
+# finding that out after the user and folders exist is a mess to undo.
+if ! command -v systemctl >/dev/null 2>&1; then
+  fail "This machine has no systemd, so Sett cannot be installed as a service here. On a container host, run the Docker image instead (see deploy/docker-compose.yml)."
+fi
+
 MEM_MB="$(awk '/MemTotal/ { printf "%d", $2 / 1024 }' /proc/meminfo 2>/dev/null || echo 0)"
 [ "$MEM_MB" -ge 900 ] || fail "Sett needs at least 1 GB of memory; this machine reports ${MEM_MB} MB."
 
@@ -212,6 +218,12 @@ systemctl enable sett >/dev/null 2>&1 || true
 systemctl restart sett || fail "Sett did not start. Read: journalctl -u sett -n 40"
 
 HOST_IP="$(hostname -I 2>/dev/null | awk '{ print $1 }' || true)"
+# Say where it actually answers: an explicit --listen address wins over the
+# machine's first address.
+OPEN_HOST="${HOST_IP:-localhost}"
+case "$LISTEN" in
+  *:*) EXPLICIT_HOST="${LISTEN%:*}"; [ -n "$EXPLICIT_HOST" ] && OPEN_HOST="$EXPLICIT_HOST" ;;
+esac
 say "Sett $SETT_VERSION is running."
-say "Open http://${HOST_IP:-localhost}:$PORT and create your account."
+say "Open http://${OPEN_HOST}:$PORT and create your account."
 say "There is no default password. The first page asks you to make one."
