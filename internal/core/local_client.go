@@ -38,7 +38,9 @@ func NewLocalClient(collector collect.Collector, dockerClient *docker.Client, ru
 func (c *LocalClient) HostInfo(ctx context.Context) (wire.HostInfo, error) {
 	c.collectMu.Lock()
 	defer c.collectMu.Unlock()
-	return c.collector.Metadata(ctx)
+	// Through the runtime, not the collector: the runtime fills the Docker and
+	// Compose versions that onboarding checks, and caches them per process.
+	return c.runtime.Metadata(ctx)
 }
 
 func (c *LocalClient) StatsOnce(ctx context.Context) (wire.MetricSample, error) {
