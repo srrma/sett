@@ -7,7 +7,7 @@ Notable changes to Sett are listed here, newest first.
 - The container image carries the Docker CLI and the Compose plugin, so a container install can run stack actions and onboarding reports the real Compose version instead of "Not found".
 - The local machine's Docker and Compose versions are detected instead of always being empty.
 - The installer refuses a host without systemd before creating anything, prints the address it actually listens on, and the uninstaller no longer leaks that error.
-- The Go third-party notice is generated for linux/amd64, the platform we ship, so it is the same file on every machine.
+- The Go third-party notice now covers linux/amd64 only, the platform we ship, so it is the same file on every machine.
 
 ## 0.2.0 - 2026-12-22
 
