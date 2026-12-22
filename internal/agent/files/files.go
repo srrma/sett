@@ -32,14 +32,17 @@ const (
 // RPCCode is the JSON-RPC code it travels as; the system's own words never
 // leave the machine.
 type FileOperationError struct {
-	RPCCode int
+	Code    int
 	Message string
 }
 
 func (e *FileOperationError) Error() string { return e.Message }
 
+// RPCCode is the JSON-RPC code this failure travels as.
+func (e *FileOperationError) RPCCode() int { return e.Code }
+
 func opError(rpcCode int, message string) error {
-	return &FileOperationError{RPCCode: rpcCode, Message: message}
+	return &FileOperationError{Code: rpcCode, Message: message}
 }
 
 var binaryExtensions = map[string]bool{

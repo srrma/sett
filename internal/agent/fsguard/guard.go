@@ -32,6 +32,10 @@ func (e *ForbiddenPathError) Error() string {
 	return e.Message
 }
 
+// RPCCode is the JSON-RPC code this failure travels as (wire.RPCForbidden);
+// the rpc package maps it without importing this package.
+func (e *ForbiddenPathError) RPCCode() int { return -32001 }
+
 func forbidden() error { return &ForbiddenPathError{} }
 
 // ValidateRelPath applies the rules every relative path from a request goes

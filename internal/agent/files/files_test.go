@@ -105,7 +105,7 @@ func TestRenameRefusesExisting(t *testing.T) {
 	}
 	err := Rename(scope, "a.txt", "b.txt")
 	var opErr *FileOperationError
-	if !errors.As(err, &opErr) || opErr.RPCCode != -32003 {
+	if !errors.As(err, &opErr) || opErr.Code != -32003 {
 		t.Fatalf("err = %v", err)
 	}
 	if err := Rename(scope, "a.txt", "c.txt"); err != nil {
