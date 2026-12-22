@@ -20,6 +20,19 @@ COPY internal internal
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/sett ./cmd/sett \
  && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/sett-agent ./cmd/sett-agent
 
+# The remote agent on its own: one static binary, no web app, no Docker CLI.
+# Build it with `docker build --target agent -t sett-agent .`. It stays before
+# the server stage because Docker builds the LAST stage by default.
+FROM debian:bookworm-slim AS agent
+COPY --from=build /out/sett-agent /usr/local/bin/sett-agent
+ENV SETT_AGENT_DATA_DIR=/var/lib/sett-agent \
+    SETT_HOST_PROC=/host/proc \
+    SETT_HOST_SYS=/host/sys
+RUN mkdir -p /var/lib/sett-agent
+VOLUME ["/var/lib/sett-agent"]
+ENTRYPOINT ["/usr/local/bin/sett-agent"]
+
+# The server is the default target: `docker build .` makes this image.
 FROM debian:bookworm-slim
 # It runs as root on purpose: it drives the Docker socket, which is
 # root-equivalent already. The deploy file does not mount anything else.
@@ -35,14 +48,3 @@ ENV SETT_DATA_DIR=/var/lib/sett \
 RUN mkdir -p /var/lib/sett /opt/sett/stacks
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/sett"]
-
-# The remote agent on its own: one static binary, no web app, no Docker CLI.
-# Build it with `docker build --target agent -t sett-agent .`.
-FROM debian:bookworm-slim AS agent
-COPY --from=build /out/sett-agent /usr/local/bin/sett-agent
-ENV SETT_AGENT_DATA_DIR=/var/lib/sett-agent \
-    SETT_HOST_PROC=/host/proc \
-    SETT_HOST_SYS=/host/sys
-RUN mkdir -p /var/lib/sett-agent
-VOLUME ["/var/lib/sett-agent"]
-ENTRYPOINT ["/usr/local/bin/sett-agent"]
