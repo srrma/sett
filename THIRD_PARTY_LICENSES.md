@@ -13,16 +13,15 @@ edit this file by hand.
 | --- | --- |
 | (MIT OR CC0-1.0) | 1 |
 | 0BSD | 1 |
-| Apache-2.0 | 25 |
-| BlueOak-1.0.0 | 6 |
+| Apache-2.0 | 17 |
+| BlueOak-1.0.0 | 2 |
 | BSD-2-Clause | 5 |
-| BSD-3-Clause | 18 |
+| BSD-3-Clause | 3 |
 | CC0-1.0 | 1 |
-| ISC | 20 |
-| MIT | 290 |
-| MIT-0 | 1 |
+| ISC | 7 |
+| MIT | 177 |
 | MPL-2.0 | 1 |
-| Unlicense | 2 |
+| Unlicense | 1 |
 
 ## (MIT OR CC0-1.0)
 
@@ -258,14 +257,11 @@ Apache License
 
 Used by:
 
-- @balena/dockerignore 1.0.2 — https://github.com/balena-io-modules/dockerignore#readme
 - @eslint/config-array 0.23.7 — https://github.com/eslint/rewrite/tree/main/packages/config-array#readme
 - @eslint/config-helpers 0.7.0 — https://github.com/eslint/rewrite/tree/main/packages/config-helpers#readme
 - @eslint/core 1.2.1 — https://github.com/eslint/rewrite/tree/main/packages/core#readme
 - @eslint/object-schema 3.0.5 — https://github.com/eslint/rewrite/tree/main/packages/object-schema#readme
 - @eslint/plugin-kit 0.7.3 — https://github.com/eslint/rewrite/tree/main/packages/plugin-kit#readme
-- @grpc/grpc-js 1.14.7 — https://grpc.io/
-- @grpc/proto-loader 0.7.15 — https://grpc.io/
 - @humanfs/core 0.19.2 — https://github.com/humanwhocodes/humanfs#readme
 - @humanfs/node 0.16.8 — https://github.com/humanwhocodes/humanfs#readme
 - @humanfs/types 0.15.0 — https://github.com/humanwhocodes/humanfs#readme
@@ -273,13 +269,8 @@ Used by:
 - @humanwhocodes/retry 0.4.3 — https://github.com/humanwhocodes/retry#readme
 - @playwright/test 1.66.1 — https://playwright.dev
 - detect-libc 2.1.2 — https://github.com/lovell/detect-libc#readme
-- docker-modem 5.0.7 — https://github.com/apocas/docker-modem#readme
-- dockerode 5.0.1 — https://github.com/apocas/dockerode#readme
-- drizzle-orm 0.45.4 — https://orm.drizzle.team
 - eslint-visitor-keys 3.4.3 — https://github.com/eslint/js/blob/main/packages/eslint-visitor-keys/README.md
 - expect-type 1.4.0 — https://github.com/mmkal/expect-type#readme
-- human-signals 8.0.1 — https://www.github.com/ehmicky/human-signals
-- long 5.3.2 — https://github.com/dcodeIO/long.js#readme
 - playwright 1.66.1 — https://playwright.dev
 - playwright-core 1.66.1 — https://playwright.dev
 - typescript 6.0.3 — https://www.typescriptlang.org/
@@ -291,11 +282,7 @@ _The licence text was not found in the installed package._
 Used by:
 
 - @isaacs/nonrecursive-glob-match 1.1.0
-- glob 14.0.9 — https://github.com/isaacs/node-glob#readme
-- lru-cache 11.6.0 — https://github.com/isaacs/node-lru-cache#readme
 - minimatch 11.0.13 — https://github.com/isaacs/minimatch#readme
-- minipass 7.1.3 — https://github.com/isaacs/minipass#readme
-- path-scurry 3.0.3 — https://github.com/isaacs/path-scurry#readme
 
 ## BSD-2-Clause
 
@@ -335,53 +322,42 @@ Used by:
 ## BSD-3-Clause
 
 ```text
-Copyright (c) 2016, Daniel Wirtz  All rights reserved.
+BSD 3-Clause License
+
+Copyright (c) 2018, React Community
+Forked from React (https://github.com/facebook/react) Copyright 2013-present, Facebook, Inc.
+All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
+modification, are permitted provided that the following conditions are met:
 
-* Redistributions of source code must retain the above copyright
-  notice, this list of conditions and the following disclaimer.
-* Redistributions in binary form must reproduce the above copyright
-  notice, this list of conditions and the following disclaimer in the
-  documentation and/or other materials provided with the distribution.
-* Neither the name of its author, nor the names of its contributors
-  may be used to endorse or promote products derived from this software
-  without specific prior written permission.
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 Used by:
 
-- @protobufjs/aspromise 1.1.2 — https://github.com/dcodeIO/protobuf.js#readme
-- @protobufjs/base64 1.1.2 — https://github.com/dcodeIO/protobuf.js#readme
-- @protobufjs/codegen 2.0.5 — https://github.com/dcodeIO/protobuf.js#readme
-- @protobufjs/eventemitter 1.1.1 — https://github.com/dcodeIO/protobuf.js#readme
-- @protobufjs/fetch 1.1.1 — https://github.com/dcodeIO/protobuf.js#readme
-- @protobufjs/float 1.0.2 — https://github.com/dcodeIO/protobuf.js#readme
-- @protobufjs/path 1.1.2 — https://github.com/dcodeIO/protobuf.js#readme
-- @protobufjs/pool 1.1.0 — https://github.com/dcodeIO/protobuf.js#readme
-- @protobufjs/utf8 1.1.2 — https://github.com/protobufjs/protobuf.js#readme
-- bcrypt-pbkdf 1.0.2 — https://github.com/joyent/node-bcrypt-pbkdf#readme
 - esquery 1.7.0 — https://github.com/estools/esquery/
-- fast-uri 3.1.9 — https://github.com/fastify/fast-uri
-- ieee754 1.2.1 — https://github.com/feross/ieee754#readme
-- light-my-request 6.8.4 — https://github.com/fastify/light-my-request#readme
-- protobufjs 7.6.6 — https://protobufjs.github.io/protobuf.js/
 - react-transition-group 4.4.5 — https://github.com/reactjs/react-transition-group#readme
-- secure-json-parse 4.1.1 — https://github.com/fastify/secure-json-parse#readme
 - source-map-js 1.3.0 — https://github.com/7rulnik/source-map-js
 
 ## CC0-1.0
@@ -395,45 +371,32 @@ Used by:
 ## ISC
 
 ```text
-The ISC License
+ISC License
 
-Copyright (c) Isaac Z. Schlueter and Contributors
+Copyright (c) 2018-2020, Andrea Giammarchi, @WebReflection
 
 Permission to use, copy, modify, and/or distribute this software for any
 purpose with or without fee is hereby granted, provided that the above
 copyright notice and this permission notice appear in all copies.
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE
+OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
 ```
 
 Used by:
 
-- chownr 1.1.4 — https://github.com/isaacs/chownr#readme
-- cliui 8.0.1 — https://github.com/yargs/cliui#readme
-- fastq 1.20.5 — https://github.com/mcollina/fastq#readme
 - flatted 3.6.1 — https://github.com/WebReflection/flatted#readme
-- get-caller-file 2.0.5 — https://github.com/stefanpenner/get-caller-file#readme
 - glob-parent 6.0.2 — https://github.com/gulpjs/glob-parent#readme
-- inherits 2.0.4 — https://github.com/isaacs/inherits#readme
 - isexe 2.0.0 — https://github.com/isaacs/isexe#readme
-- once 1.4.0 — https://github.com/isaacs/once#readme
 - picocolors 1.1.1 — https://github.com/alexeyraspopov/picocolors#readme
 - semver 7.8.6 — https://github.com/npm/node-semver#readme
-- setprototypeof 1.2.0 — https://github.com/wesleytodd/setprototypeof
-- signal-exit 4.1.0 — https://github.com/tapjs/signal-exit#readme
-- split-ca 1.0.1 — https://github.com/bushong1/split-ca
-- split2 4.2.0 — https://github.com/mcollina/split2#readme
 - which 2.0.2 — https://github.com/isaacs/node-which#readme
-- wrappy 1.0.2 — https://github.com/npm/wrappy
-- y18n 5.0.8 — https://github.com/yargs/y18n
 - yaml 2.9.1 — https://eemeli.org/yaml/
-- yargs-parser 21.1.1 — https://github.com/yargs/yargs-parser#readme
 
 ## MIT
 
@@ -480,18 +443,6 @@ Used by:
 - @eslint-community/eslint-utils 4.10.1 — https://github.com/eslint-community/eslint-utils#readme
 - @eslint-community/regexpp 4.12.4 — https://github.com/eslint-community/regexpp#readme
 - @eslint/js 10.0.1 — https://eslint.org
-- @fastify/accept-negotiator 2.1.3 — https://github.com/fastify/accept-negotiator#readme
-- @fastify/ajv-compiler 4.0.9 — https://github.com/fastify/ajv-compiler#readme
-- @fastify/cookie 11.1.5 — https://github.com/fastify/fastify-cookie#readme
-- @fastify/deepmerge 3.2.4 — https://github.com/fastify/deepmerge#readme
-- @fastify/error 4.3.0 — https://github.com/fastify/fastify-error#readme
-- @fastify/fast-json-stringify-compiler 5.2.0 — https://github.com/fastify/fast-json-stringify-compiler#readme
-- @fastify/forwarded 3.1.2 — https://github.com/fastify/forwarded#readme
-- @fastify/merge-json-schemas 0.2.2 — https://github.com/fastify/merge-json-schemas#readme
-- @fastify/proxy-addr 5.1.3 — https://github.com/fastify/proxy-addr#readme
-- @fastify/send 4.2.1 — https://github.com/fastify/send#readme
-- @fastify/static 11.0.0 — https://github.com/fastify/fastify-static
-- @fastify/websocket 11.3.8 — https://github.com/fastify/fastify-websocket#readme
 - @floating-ui/core 1.8.0 — https://floating-ui.com
 - @floating-ui/dom 1.8.0 — https://floating-ui.com
 - @floating-ui/react 0.27.20 — https://floating-ui.com/docs/react
@@ -500,25 +451,19 @@ Used by:
 - @jridgewell/resolve-uri 3.1.3 — https://github.com/jridgewell/resolve-uri#readme
 - @jridgewell/sourcemap-codec 1.6.0 — https://github.com/jridgewell/sourcemaps/tree/main/packages/sourcemap-codec
 - @jridgewell/trace-mapping 0.3.31 — https://github.com/jridgewell/sourcemaps/tree/main/packages/trace-mapping
-- @js-sdsl/ordered-map 4.4.2 — https://js-sdsl.org
 - @keyv/bigmap 1.3.1 — https://github.com/jaredwray/keyv
 - @keyv/serialize 1.1.1 — https://github.com/jaredwray/keyv
 - @lezer/common 1.5.7
 - @lezer/highlight 1.2.5
 - @lezer/lr 1.4.14
 - @lezer/yaml 1.1.0
-- @lukeed/ms 2.0.2 — https://github.com/lukeed/ms#readme
 - @mantine/core 8.3.18 — https://mantine.dev/
 - @mantine/hooks 8.3.18 — https://mantine.dev
 - @mantine/notifications 8.3.18 — https://mantine.dev
 - @mantine/store 8.3.18 — https://mantine.dev
 - @marijn/find-cluster-break 1.0.4 — https://code.haverbeke.berlin/marijn/find-cluster-break
-- @node-rs/argon2 2.2.2 — https://github.com/napi-rs/node-rs
 - @oxc-project/types 0.162.0 — https://oxc.rs
-- @pinojs/redact 0.4.0 — https://github.com/pinojs/redact#readme
 - @rolldown/pluginutils 1.1.2 — https://github.com/rolldown/plugins/tree/main/packages/pluginutils#readme
-- @sec-ant/readable-stream 0.4.1 — https://github.com/Sec-ant/readable-stream
-- @sindresorhus/merge-streams 4.0.0 — https://github.com/sindresorhus/merge-streams#readme
 - @tabler/icons 3.60.0 — https://tabler.io/icons
 - @tabler/icons-react 3.60.0 — https://tabler.io/icons
 - @tanstack/history 1.162.5 — https://tanstack.com/router
@@ -528,19 +473,13 @@ Used by:
 - @tanstack/react-store 0.11.4 — https://tanstack.com/store
 - @tanstack/router-core 1.172.0 — https://tanstack.com/router
 - @tanstack/store 0.11.3 — https://tanstack.com/store
-- @types/better-sqlite3 9.6.0 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/better-sqlite3
 - @types/chai 5.2.3 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/chai
 - @types/deep-eql 4.0.2 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/deep-eql
-- @types/docker-modem 3.0.6 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/docker-modem
-- @types/dockerode 4.0.2 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/dockerode
 - @types/estree 1.0.11 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree
 - @types/json-schema 7.0.15 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/json-schema
-- @types/node 18.19.130 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node
-- @types/nodemailer 8.0.2 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/nodemailer
+- @types/node 26.6.12 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node
 - @types/react 19.3.4 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react
 - @types/react-dom 19.3.0 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom
-- @types/ssh2 1.15.6 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/ssh2
-- @types/ws 8.18.2 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/ws
 - @typescript-eslint/eslint-plugin 8.76.0 — https://typescript-eslint.io/packages/eslint-plugin/
 - @typescript-eslint/parser 8.76.0 — https://typescript-eslint.io/packages/parser/
 - @typescript-eslint/project-service 8.76.0 — https://typescript-eslint.io
@@ -557,115 +496,63 @@ Used by:
 - @xterm/addon-fit 0.11.0 — https://github.com/xtermjs/xterm.js/tree/master#readme
 - @xterm/addon-web-links 0.12.0 — https://github.com/xtermjs/xterm.js/tree/master#readme
 - @xterm/xterm 6.0.0 — https://github.com/xtermjs/xterm.js#readme
-- abstract-logging 2.0.1 — https://github.com/jsumners/abstract-logging#readme
 - acorn 8.19.2 — https://github.com/acornjs/acorn
 - acorn-jsx 5.3.2 — https://github.com/acornjs/acorn-jsx
-- ajv 6.15.0 — https://ajv.js.org
-- ajv-formats 3.0.1 — https://github.com/ajv-validator/ajv-formats#readme
-- ansi-regex 5.0.1 — https://github.com/chalk/ansi-regex#readme
-- ansi-styles 4.3.0 — https://github.com/chalk/ansi-styles#readme
-- asn1 0.2.6 — https://github.com/joyent/node-asn1#readme
+- ajv 6.15.0 — https://github.com/ajv-validator/ajv
 - assertion-error 2.0.1 — https://github.com/chaijs/assertion-error#readme
-- atomic-sleep 1.0.0 — https://github.com/davidmarkclements/atomic-sleep#readme
-- avvio 9.3.1 — https://github.com/fastify/avvio#readme
 - balanced-match 4.0.4 — https://github.com/juliangruber/balanced-match#readme
-- base64-js 1.5.1 — https://github.com/beatgammit/base64-js
-- better-sqlite3 13.2.0 — http://github.com/WiseLibs/better-sqlite3
-- bl 4.1.0 — https://github.com/rvagg/bl
 - brace-expansion 5.1.5 — https://github.com/juliangruber/brace-expansion#readme
-- buffer 5.7.1 — https://github.com/feross/buffer
-- buildcheck 0.0.7 — https://github.com/mscdex/buildcheck#readme
 - cacheable 2.5.0 — https://github.com/jaredwray/cacheable#readme
 - camelcase-css 2.0.1 — https://github.com/stevenvachon/camelcase-css#readme
 - chai 6.3.0 — http://chaijs.com
 - clsx 2.1.1 — https://github.com/lukeed/clsx#readme
 - codemirror 6.0.2 — https://github.com/codemirror/basic-setup#readme
-- color-convert 2.0.1 — https://github.com/Qix-/color-convert#readme
-- color-name 1.1.4 — https://github.com/colorjs/color-name
-- content-disposition 3.1.0 — https://github.com/jshttp/content-disposition#readme
-- cookie 2.0.2 — https://github.com/jshttp/cookie#readme
 - cookie-es 3.1.1 — https://github.com/unjs/cookie-es#readme
-- cpu-features 0.0.10 — https://github.com/mscdex/cpu-features#readme
 - crelt 1.0.7 — https://code.haverbeke.berlin/marijn/crelt
 - cross-spawn 7.1.2 — https://github.com/moxystudio/node-cross-spawn
 - csstype 3.2.4 — https://github.com/frenic/csstype#readme
 - debug 4.4.3 — https://github.com/debug-js/debug#readme
 - deep-is 0.1.4 — https://github.com/thlorenz/deep-is#readme
-- depd 2.0.0 — https://github.com/dougwilson/nodejs-depd#readme
-- dequal 2.0.3 — https://github.com/lukeed/dequal#readme
 - detect-node-es 1.1.0 — https://github.com/thekashey/detect-node
 - dom-helpers 5.2.1 — https://github.com/react-bootstrap/dom-helpers#readme
-- duplexify 4.1.3 — https://github.com/mafintosh/duplexify
-- emoji-regex 8.0.0 — https://mths.be/emoji-regex
-- end-of-stream 1.4.5 — https://github.com/mafintosh/end-of-stream
 - es-module-lexer 2.3.2 — https://github.com/guybedford/es-module-lexer#readme
-- escalade 3.2.0 — https://github.com/lukeed/escalade#readme
-- escape-html 1.0.3 — https://github.com/component/escape-html#readme
 - escape-string-regexp 4.0.0 — https://github.com/sindresorhus/escape-string-regexp#readme
 - eslint 10.17.0 — https://eslint.org
 - eslint-config-prettier 10.2.0 — https://github.com/prettier/eslint-config-prettier#readme
 - estree-walker 3.0.3 — https://github.com/Rich-Harris/estree-walker#readme
-- execa 10.2.1 — https://github.com/sindresorhus/execa#readme
-- fast-decode-uri-component 1.0.1 — https://github.com/delvedor/fast-decode-uri-component#readme
 - fast-deep-equal 3.1.3 — https://github.com/epoberezkin/fast-deep-equal#readme
 - fast-json-stable-stringify 2.1.0 — https://github.com/epoberezkin/fast-json-stable-stringify
-- fast-json-stringify 7.4.2 — https://github.com/fastify/fast-json-stringify#readme
 - fast-levenshtein 2.0.6 — https://github.com/hiddentao/fast-levenshtein#readme
-- fast-querystring 1.1.2 — https://github.com/anonrig/fast-querystring#readme
-- fastify 5.12.10 — https://fastify.dev/
-- fastify-plugin 6.0.1 — https://github.com/fastify/fastify-plugin#readme
 - fdir 6.5.0 — https://github.com/thecodrr/fdir#readme
-- figures 6.1.0 — https://github.com/sindresorhus/figures#readme
 - file-entry-cache 11.1.5 — https://github.com/jaredwray/cacheable#readme
-- find-my-way 9.10.2 — https://github.com/delvedor/find-my-way#readme
 - find-up 5.0.0 — https://github.com/sindresorhus/find-up#readme
 - flat-cache 6.1.23 — https://github.com/jaredwray/cacheable#readme
-- fs-constants 1.0.0 — https://github.com/mafintosh/fs-constants
 - get-nonce 1.0.1 — https://github.com/theKashey/get-nonce
-- get-stream 9.0.1 — https://github.com/sindresorhus/get-stream#readme
 - hashery 1.5.1 — https://github.com/jaredwray/hashery#readme
 - hookified 1.15.1 — https://github.com/jaredwray/hookified#readme
-- http-errors 2.0.1 — https://github.com/jshttp/http-errors#readme
 - ignore 5.3.2 — https://github.com/kaelzhang/node-ignore#readme
 - imurmurhash 0.1.4 — https://github.com/jensyt/imurmurhash-js
-- ipaddr.js 2.5.0 — https://github.com/whitequark/ipaddr.js#readme
 - is-extglob 2.1.1 — https://github.com/jonschlinkert/is-extglob
-- is-fullwidth-code-point 3.0.0 — https://github.com/sindresorhus/is-fullwidth-code-point#readme
 - is-glob 4.0.3 — https://github.com/micromatch/is-glob
-- is-plain-obj 4.1.0 — https://github.com/sindresorhus/is-plain-obj#readme
-- is-stream 4.0.1 — https://github.com/sindresorhus/is-stream#readme
-- is-unicode-supported 2.1.0 — https://github.com/sindresorhus/is-unicode-supported#readme
 - js-tokens 4.0.0 — https://github.com/lydell/js-tokens#readme
-- json-schema-ref-resolver 3.0.1 — https://github.com/fastify/json-schema-ref-resolver#readme
 - json-schema-traverse 0.4.1 — https://github.com/epoberezkin/json-schema-traverse#readme
 - json-stable-stringify-without-jsonify 1.0.1 — https://github.com/samn/json-stable-stringify
 - keyv 5.6.0 — https://github.com/jaredwray/keyv
 - levn 0.4.1 — https://github.com/gkz/levn
 - locate-path 6.0.0 — https://github.com/sindresorhus/locate-path#readme
-- lodash.camelcase 4.3.0 — https://lodash.com/
 - loose-envify 1.4.0 — https://github.com/zertosh/loose-envify
 - magic-string 1.5.0 — https://github.com/Rich-Harris/magic-string#readme
-- mime 3.0.0 — https://github.com/broofa/mime#readme
-- mkdirp-classic 0.5.3 — https://github.com/mafintosh/mkdirp-classic
 - ms 2.1.3 — https://github.com/vercel/ms#readme
-- nan 2.30.0 — https://github.com/nodejs/nan#readme
 - nanoid 3.3.20 — https://github.com/ai/nanoid#readme
 - natural-compare 1.4.0 — https://github.com/litejs/natural-compare-lite#readme
-- node-addon-api 8.9.2 — https://github.com/nodejs/node-addon-api
-- npm-run-path 6.0.0 — https://github.com/sindresorhus/npm-run-path#readme
 - object-assign 4.1.1 — https://github.com/sindresorhus/object-assign#readme
 - obug 3.0.0 — https://github.com/sxzz/obug#readme
-- on-exit-leak-free 2.1.2 — https://github.com/mcollina/on-exit-or-gc#readme
 - optionator 0.9.4 — https://github.com/gkz/optionator
 - p-limit 3.1.0 — https://github.com/sindresorhus/p-limit#readme
 - p-locate 5.0.0 — https://github.com/sindresorhus/p-locate#readme
-- parse-ms 4.0.0 — https://github.com/sindresorhus/parse-ms#readme
 - path-exists 4.0.0 — https://github.com/sindresorhus/path-exists#readme
 - path-key 3.1.1 — https://github.com/sindresorhus/path-key#readme
 - picomatch 4.0.7 — https://github.com/micromatch/picomatch
-- pino 10.4.0 — https://getpino.io
-- pino-abstract-transport 3.0.0 — https://github.com/pinojs/pino-abstract-transport#readme
-- pino-std-serializers 7.1.0 — https://github.com/pinojs/pino-std-serializers#readme
 - postcss 8.5.35 — https://postcss.org/
 - postcss-js 4.1.0 — https://github.com/postcss/postcss-js#readme
 - postcss-mixins 12.1.2 — https://github.com/postcss/postcss-mixins#readme
@@ -675,14 +562,9 @@ Used by:
 - postcss-simple-vars 7.0.1 — https://github.com/postcss/postcss-simple-vars#readme
 - prelude-ls 1.2.1 — http://preludels.com
 - prettier 3.10.3 — https://prettier.io
-- pretty-ms 9.3.1 — https://github.com/sindresorhus/pretty-ms#readme
-- process-warning 5.1.1 — https://github.com/fastify/fastify-warning#readme
 - prop-types 15.8.1 — https://facebook.github.io/react/
-- pump 3.0.4 — https://github.com/mafintosh/pump#readme
 - punycode 2.3.1 — https://mths.be/punycode
 - qified 0.10.1 — https://github.com/jaredwray/qified#readme
-- quick-format-unescaped 4.0.4 — https://github.com/davidmarkclements/quick-format#readme
-- rcon-client 5.0.0 — https://github.com/janispritzkau/rcon-client#readme
 - react 19.3.1 — https://react.dev/
 - react-dom 19.3.1 — https://react.dev/
 - react-is 16.13.1 — https://reactjs.org/
@@ -691,50 +573,23 @@ Used by:
 - react-remove-scroll-bar 2.3.9 — https://github.com/theKashey/react-remove-scroll-bar#readme
 - react-style-singleton 2.2.3 — https://github.com/theKashey/react-style-singleton#readme
 - react-textarea-autosize 8.5.9 — https://github.com/Andarist/react-textarea-autosize#readme
-- readable-stream 3.6.2 — https://github.com/nodejs/readable-stream#readme
-- real-require 1.0.0 — https://github.com/pinojs/real-require
-- require-directory 2.1.1 — https://github.com/troygoode/node-require-directory/
-- require-from-string 2.0.2 — https://github.com/floatdrop/require-from-string#readme
-- ret 0.5.1 — https://github.com/fent/ret.js#readme
-- reusify 1.1.0 — https://github.com/mcollina/reusify#readme
-- rfdc 1.4.1 — https://github.com/davidmarkclements/rfdc#readme
 - rolldown 1.5.0 — https://rolldown.rs/
-- safe-buffer 5.2.1 — https://github.com/feross/safe-buffer
-- safe-regex2 5.1.2 — https://github.com/fastify/safe-regex2
-- safe-stable-stringify 2.5.0 — https://github.com/BridgeAR/safe-stable-stringify#readme
-- safer-buffer 2.1.2 — https://github.com/ChALkeR/safer-buffer#readme
 - scheduler 0.28.0 — https://react.dev/
 - seroval 1.9.4 — https://seroval.pages.dev
 - seroval-plugins 1.9.1 — https://seroval.pages.dev/docs/using-plugins
-- set-cookie-parser 4.1.0 — https://github.com/nfriedly/set-cookie-parser
 - shebang-command 2.0.0 — https://github.com/kevva/shebang-command#readme
 - shebang-regex 3.0.0 — https://github.com/sindresorhus/shebang-regex#readme
-- sonic-boom 4.2.1 — https://github.com/pinojs/sonic-boom#readme
-- ssh2 1.17.0 — https://github.com/mscdex/ssh2#readme
-- statuses 2.0.2 — https://github.com/jshttp/statuses#readme
 - std-env 4.3.0 — https://github.com/unjs/std-env#readme
-- stream-shift 1.0.3 — https://github.com/mafintosh/stream-shift
-- string_decoder 1.4.0 — https://github.com/nodejs/string_decoder
-- string-width 4.2.3 — https://github.com/sindresorhus/string-width#readme
-- strip-ansi 6.0.1 — https://github.com/chalk/strip-ansi#readme
-- strip-final-newline 4.0.0 — https://github.com/sindresorhus/strip-final-newline#readme
 - style-mod 4.1.5 — https://code.haverbeke.berlin/marijn/style-mod
 - sugarss 5.0.2 — https://github.com/postcss/sugarss#readme
-- systeminformation 6.0.2 — https://systeminformation.io
 - tabbable 6.5.3 — https://github.com/focus-trap/tabbable#readme
-- tar-fs 2.1.6 — https://github.com/mafintosh/tar-fs
-- tar-stream 2.2.0 — https://github.com/mafintosh/tar-stream
-- thread-stream 4.2.1 — https://github.com/mcollina/thread-stream#readme
 - tinybench 6.2.5 — https://github.com/tinylibs/tinybench#readme
 - tinyexec 1.5.1 — https://github.com/tinylibs/tinyexec#readme
 - tinyglobby 0.2.17 — https://superchupu.dev/tinyglobby
-- toad-cache 3.7.4 — https://github.com/kibertoad/toad-cache
-- toidentifier 1.0.1 — https://github.com/component/toidentifier#readme
 - ts-api-utils 2.5.0 — https://github.com/JoshuaKGoldberg/ts-api-utils#readme
 - type-check 0.4.0 — https://github.com/gkz/type-check
 - typescript-eslint 8.76.0 — https://typescript-eslint.io/packages/typescript-eslint/
-- undici-types 5.26.5 — https://undici.nodejs.org
-- unicorn-magic 0.3.0 — https://github.com/sindresorhus/unicorn-magic#readme
+- undici-types 8.9.0 — https://undici.nodejs.org
 - use-callback-ref 1.3.3
 - use-composed-ref 1.4.0 — https://github.com/Andarist/use-composed-ref#readme
 - use-isomorphic-layout-effect 1.2.1 — https://github.com/Andarist/use-isomorphic-layout-effect#readme
@@ -745,40 +600,10 @@ Used by:
 - vite 8.4.4 — https://vite.dev
 - vitest 5.1.2 — https://vitest.dev
 - w3c-keyname 2.2.8 — https://github.com/marijnh/w3c-keyname#readme
-- which-command 0.1.0 — https://github.com/sindresorhus/which-command#readme
 - why-is-node-running 3.2.1 — https://github.com/mafintosh/why-is-node-running
 - word-wrap 1.2.5 — https://github.com/jonschlinkert/word-wrap
-- wrap-ansi 7.0.0 — https://github.com/chalk/wrap-ansi#readme
-- ws 8.23.3 — https://github.com/websockets/ws
-- yargs 17.7.3 — https://yargs.js.org/
 - yocto-queue 0.1.0 — https://github.com/sindresorhus/yocto-queue#readme
-- yoctocolors 2.2.0 — https://github.com/sindresorhus/yoctocolors#readme
 - zod 4.6.7 — https://zod.dev
-
-## MIT-0
-
-```text
-Copyright (c) 2011-2023 Andris Reinman
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-Used by:
-
-- nodemailer 10.6.8 — https://nodemailer.com/
 
 ## MPL-2.0
 
@@ -1196,4 +1021,712 @@ For more information, please refer to <http://unlicense.org/>
 Used by:
 
 - isbot 5.2.6 — https://isbot.js.org
-- tweetnacl 0.14.5 — https://tweetnacl.js.org
+
+## Go modules
+
+The server and the agent are Go programs. These modules are linked into them;
+test-only and toolchain modules are not in the shipped binaries. The same
+command regenerates this section.
+
+| Licence | Modules |
+| --- | --- |
+| Apache-2.0 OR MIT | 2 |
+| BSD-3-Clause | 9 |
+| ISC | 1 |
+| MIT | 3 |
+
+### ISC
+
+```text
+Copyright (c) 2025 Coder
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+Used by: `github.com/coder/websocket@v1.8.17`
+
+### MIT
+
+```text
+Copyright (c) 2005-2008  Dustin Sallings <dustin@spy.net>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+<http://www.opensource.org/licenses/mit-license.php>
+```
+
+Used by: `github.com/dustin/go-humanize@v1.1.0`
+
+### BSD-3-Clause
+
+```text
+Copyright (c) 2009,2014 Google Inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+Used by: `github.com/google/uuid@v1.6.0`
+
+### Apache-2.0 OR MIT
+
+```text
+Copyright (c) 2012 The Go Authors. All rights reserved.
+Copyright (c) 2019 Klaus Post. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------
+
+Files: gzhttp/*
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright 2016-2017 The New York Times Company
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+------------------
+
+Files: s2/cmd/internal/readahead/*
+
+The MIT License (MIT)
+
+Copyright (c) 2015 Klaus Post
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------
+Files: snappy/*
+Files: internal/snapref/*
+
+Copyright (c) 2011 The Snappy-Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-----------------
+
+Files: s2/cmd/internal/filepathx/*
+
+Copyright 2016 The filepathx Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+Used by: `github.com/klauspost/compress@v1.21.0`
+
+### MIT
+
+```text
+Copyright (c) Yasuhiro MATSUMOTO <mattn.jp@gmail.com>
+
+MIT License (Expat)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+Used by: `github.com/mattn/go-isatty@v0.0.24`
+
+### MIT
+
+```text
+MIT License
+
+Copyright (c) 2022 Nuno Cruces
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Used by: `github.com/ncruces/go-strftime@v1.1.0`
+
+### BSD-3-Clause
+
+```text
+Copyright (c) 2012 The Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+Used by: `github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec`
+
+### BSD-3-Clause
+
+```text
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+Used by: `golang.org/x/crypto@v0.62.0`, `golang.org/x/sys@v0.51.0`, `golang.org/x/text@v0.45.0`
+
+### Apache-2.0 OR MIT
+
+```text
+This project is covered by two different licenses: MIT and Apache.
+
+#### MIT License ####
+
+The following files were ported to Go from C files of libyaml, and thus
+are still covered by their original MIT license, with the additional
+copyright staring in 2011 when the project was ported over:
+
+    apic.go emitterc.go parserc.go readerc.go scannerc.go
+    writerc.go yamlh.go yamlprivateh.go
+
+Copyright (c) 2006-2010 Kirill Simonov
+Copyright (c) 2006-2011 Kirill Simonov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Apache License ###
+
+All the remaining project files are covered by the Apache license:
+
+Copyright (c) 2011-2019 Canonical Ltd
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+Used by: `gopkg.in/yaml.v3@v3.0.1`
+
+### BSD-3-Clause
+
+```text
+Copyright (c) 2017 The Libc Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the names of the authors nor the names of the
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+Used by: `modernc.org/libc@v1.80.1`
+
+### BSD-3-Clause
+
+```text
+Copyright (c) 2014 The mathutil Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the names of the authors nor the names of the
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+Used by: `modernc.org/mathutil@v1.7.1`
+
+### BSD-3-Clause
+
+```text
+Copyright (c) 2017 The Memory Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the names of the authors nor the names of the
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+Used by: `modernc.org/memory@v1.12.1`
+
+### BSD-3-Clause
+
+```text
+Copyright (c) 2017 The Sqlite Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+this list of conditions and the following disclaimer in the documentation
+and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+may be used to endorse or promote products derived from this software without
+specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+Used by: `modernc.org/sqlite@v1.64.0`

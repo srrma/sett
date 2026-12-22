@@ -67,8 +67,20 @@ jobs:
           CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" \
             -o /tmp/hearth-release/app/hearth-linux-arm64 ./cmd/hearth
           cp -a apps/web/dist /tmp/hearth-release/app/web/dist
-          cp LICENSE NOTICE THIRD_PARTY_LICENSES.md THIRD_PARTY_LICENSES_GO.md uninstall.sh /tmp/hearth-release/app/
+          cp LICENSE NOTICE THIRD_PARTY_LICENSES.md uninstall.sh /tmp/hearth-release/app/
           tar -czf "hearth-${VERSION}.tar.gz" -C /tmp/hearth-release .
+
+      # The remote agent as the installer expects it: one binary per
+      # architecture at the root of a tarball with a stable asset name.
+      - name: Agent tarballs
+        run: |
+          for arch in amd64 arm64; do
+            rm -rf "/tmp/agent-${arch}"
+            mkdir -p "/tmp/agent-${arch}"
+            CGO_ENABLED=0 GOOS=linux GOARCH="${arch}" go build -trimpath -ldflags="-s -w" \
+              -o "/tmp/agent-${arch}/hearth-agent" ./cmd/hearth-agent
+            tar -czf "hearth-agent-linux-${arch}.tar.gz" -C "/tmp/agent-${arch}" .
+          done
 
       - name: Attach the bundle to the release
         uses: softprops/action-gh-release@v2

@@ -8,9 +8,8 @@ Why the code looks like this. Read before "cleaning up" something that seems odd
 
 The server, the agent and the shared wire contract were rewritten in Go. The
 dashboard (`apps/web`) is still the React app and is served by the Go server as
-static files. The old TypeScript implementation is kept in `apps/core` and
-`apps/agent` for reference until the rewrite's parity review ends; the Go tree is
-the product from here on.
+static files. The TypeScript server and agent were removed once the Go tree
+covered them; the git history keeps them if a behaviour needs a reference.
 
 | Concern | Go home |
 | --- | --- |
@@ -286,10 +285,9 @@ requires that signature whenever it has a key it trusts (the install command's k
 pin). First contact, with no trusted key at all, pins as before. An unproven challenge is a
 terminal `unauthorized`, like a changed key: nothing changes by retrying. When core and an
 older agent meet, the extra field is ignored; when a new agent meets an older hub, the
-agent refuses and its message says to update Hearth. The TypeScript build had an adversarial relay test for this
-(`test/link-identity.test.ts`); it has not been ported to the Go tests yet, so a change to
-the handshake in `internal/agentlink` or `internal/httpapi/agenthub.go` needs a careful
-manual relay check.
+agent refuses and its message says to update Hearth. The TypeScript build had an adversarial relay test for this; it has not been ported to the
+Go tests yet, so a change to the handshake in `internal/agentlink` or
+`internal/httpapi/agenthub.go` needs a careful manual relay check.
 
 ## A console command is an operator action
 

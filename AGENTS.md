@@ -31,7 +31,7 @@ pnpm install          # the dashboard's dependencies
 pnpm --filter @hearth/web build
 pnpm docs:check       # banned vocabulary + link check on the public pages
 pnpm licenses:check   # fail on a licence outside licence-allowlist.json
-pnpm exec playwright test -c e2e/playwright.go.config.ts   # against a running server
+pnpm e2e             # build the dashboard, start a throwaway Hearth, run Playwright
 ```
 
 Nothing is done until `go vet ./... && go test ./...`, the dashboard build,

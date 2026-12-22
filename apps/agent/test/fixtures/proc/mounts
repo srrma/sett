@@ -1,5 +1,0 @@
-/dev/sda1 / ext4 rw,relatime 0 0
-/dev/sdb1 /srv ext4 rw,relatime 0 0
-tmpfs /run tmpfs rw,nosuid,size=327680k 0 0
-overlay /var/lib/docker/overlay2/abc/merged overlay rw,relatime 0 0
-/dev/sda1 /home/me\040backup ext4 rw,relatime 0 0

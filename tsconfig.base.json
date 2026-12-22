@@ -5,16 +5,8 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "@hearth/agent/collect": ["./apps/agent/src/collect/index.ts"],
-      "@hearth/agent/docker": ["./apps/agent/src/docker/index.ts"],
-      "@hearth/agent/fs": ["./apps/agent/src/fs/guard.ts"],
-      "@hearth/agent/games": ["./apps/agent/src/games/rcon.ts"],
-      "@hearth/agent/net": ["./apps/agent/src/net/index.ts"],
-      "@hearth/agent/rpc": ["./apps/agent/src/rpc.ts"],
-      "@hearth/agent/runtime": ["./apps/agent/src/runtime.ts"],
       "@hearth/game-templates": ["./packages/game-templates/src/index.ts"],
-      "@hearth/shared": ["./packages/shared/src/index.ts"],
-      "@hearth/ui": ["./packages/ui/src/index.ts"]
+      "@hearth/shared": ["./packages/shared/src/index.ts"]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,

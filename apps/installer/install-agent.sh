@@ -130,17 +130,14 @@ if [ "$MODE" = "container" ]; then
   exit 0
 fi
 
-# Systemd install: Node 22+ and the agent bundle.
-if ! command -v node >/dev/null 2>&1 || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 22 ]; then
+# Systemd install: the agent is one Go binary.
+if ! command -v curl >/dev/null 2>&1; then
   if command -v apt-get >/dev/null 2>&1; then
-    say "installing Node.js 22"
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq
-    apt-get install -y -qq ca-certificates curl gnupg >/dev/null
-    curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null
-    apt-get install -y -qq nodejs >/dev/null
+    apt-get install -y -qq ca-certificates curl >/dev/null
   else
-    fail "Node.js 22 or newer is needed. Install it and run this command again."
+    fail "curl is needed to download the agent. Install it and run this command again."
   fi
 fi
 
@@ -168,7 +165,8 @@ if [ -d "$APP_DIR/app/package" ]; then
   cp -a "$APP_DIR/app/package/." "$APP_DIR/app/"
   rm -rf "$APP_DIR/app/package"
 fi
-[ -f "$APP_DIR/app/dist/index.js" ] || fail "the agent bundle does not contain dist/index.js."
+[ -x "$APP_DIR/app/hearth-agent" ] || fail "the agent bundle does not contain the hearth-agent binary."
+chmod 0755 "$APP_DIR/app/hearth-agent"
 
 cat > /etc/hearth-agent.env <<EOF
 HEARTH_AGENT_DATA_DIR=${DATA_DIR}
@@ -180,7 +178,6 @@ EOF
 chmod 600 /etc/hearth-agent.env
 chown root:root /etc/hearth-agent.env
 
-NODE_BIN="$(command -v node)"
 # systemd refuses to start a unit that names a group the machine does not have,
 # so the line is written only when the group is there.
 if getent group docker >/dev/null 2>&1; then
@@ -201,7 +198,7 @@ User=hearth-agent
 Group=hearth-agent
 ${DOCKER_GROUP_LINE}
 EnvironmentFile=/etc/hearth-agent.env
-ExecStart=${NODE_BIN} ${APP_DIR}/app/dist/index.js
+ExecStart=${APP_DIR}/app/hearth-agent
 Restart=always
 RestartSec=3
 NoNewPrivileges=true

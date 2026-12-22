@@ -27,7 +27,7 @@ WORKDIR /app
 COPY --from=build /out/hearth /usr/local/bin/hearth
 COPY --from=build /out/hearth-agent /usr/local/bin/hearth-agent
 COPY --from=web /src/apps/web/dist ./web/dist
-COPY LICENSE NOTICE THIRD_PARTY_LICENSES.md THIRD_PARTY_LICENSES_GO.md ./
+COPY LICENSE NOTICE THIRD_PARTY_LICENSES.md ./
 ENV HEARTH_DATA_DIR=/var/lib/hearth \
     HEARTH_STACKS_DIR=/opt/hearth/stacks \
     HEARTH_WEB_ROOT=/app/web/dist \

@@ -4,6 +4,7 @@ Notable changes to Hearth are listed here, newest first.
 
 ## Unreleased - Go rewrite
 
+- **One repository, one product:** the TypeScript server and agent are gone; the Go server, the agent and the React dashboard are what remains. The two third-party licence notices are one `THIRD_PARTY_LICENSES.md` (JavaScript packages and Go modules), and the Playwright suite starts the Go server itself.
 - **A dashboard you already know how to use:** a persistent sidebar with grouped pages, a machine switcher shared by Apps, Stacks and Game servers, an alerts menu, a light/dark toggle, and a phone bottom bar. Home is an overview: one dense status strip, a real one-hour CPU/memory chart, the machine list and recent activity.
 - **Readable numbers everywhere:** storage shows the fullest filesystem with the rest behind a disclosure (on Home and on each machine), the machine table pairs each percentage with a threshold-coloured bar and a tooltip, and the password change is one calm vertical form with an inline mismatch message.
 - **Eight more catalogue apps:** Jellyseerr, Node-RED, Gotify, Dockge, Ollama, Glances, Traefik and 2FAuth, each with a verified pinned image and honest overlap/requires notes.

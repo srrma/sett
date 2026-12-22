@@ -179,6 +179,92 @@ function findLicenceText(entry: PackageEntry): string | undefined {
   }
 }
 
+type GoModule = { module: string; licence: string; text: string };
+
+/**
+ * The Go half of the notice: every module linked into the server or the agent
+ * (test-only and toolchain modules are not in the binaries), read from the
+ * module cache. No network, no build.
+ */
+function goModules(): GoModule[] {
+  const go = spawnSync('go', ['version'], { encoding: 'utf8' });
+  if (go.status !== 0) return [];
+  const listed = spawnSync(
+    'go',
+    ['list', '-deps', '-f', '{{with .Module}}{{.Path}}@{{.Version}}{{end}}', './cmd/hearth', './cmd/hearth-agent'],
+    { cwd: root, encoding: 'utf8' },
+  );
+  if (listed.status !== 0) return [];
+  const cache = spawnSync('go', ['env', 'GOMODCACHE'], { cwd: root, encoding: 'utf8' }).stdout.trim();
+  const seen = new Set<string>();
+  const modules: GoModule[] = [];
+  for (const line of listed.stdout.split('\n')) {
+    const entry = line.trim();
+    if (!entry || entry.startsWith('github.com/srrma/hearth')) continue;
+    if (seen.has(entry)) continue;
+    seen.add(entry);
+    const [path, version] = entry.split('@');
+    if (!path || !version) continue;
+    const dir = join(cache, `${path}@${version}`);
+    let text = '';
+    for (const name of LICENCE_FILE_NAMES) {
+      if (existsSync(join(dir, name))) {
+        text = readFileSync(join(dir, name), 'utf8').trim();
+        break;
+      }
+    }
+    if (!text) continue;
+    modules.push({ module: entry, licence: detectLicence(text), text });
+  }
+  return modules.sort((a, b) => a.module.localeCompare(b.module));
+}
+
+function detectLicence(text: string): string {
+  const apache = /Apache License/i.test(text);
+  const mit = /Permission is hereby granted, free of charge/i.test(text);
+  if (apache && mit) return 'Apache-2.0 OR MIT';
+  if (apache) return 'Apache-2.0';
+  if (/Mozilla Public License/i.test(text)) return 'MPL-2.0';
+  if (/Permission to use, copy, modify, and distribute/i.test(text)) return 'ISC';
+  if (/Redistribution and use in source and binary forms/i.test(text)) {
+    return /Neither the name/i.test(text) ? 'BSD-3-Clause' : 'BSD-2-Clause';
+  }
+  if (mit) return 'MIT';
+  return 'unknown';
+}
+
+function appendGoModules(lines: string[]): void {
+  const modules = goModules();
+  if (modules.length === 0) return;
+  const counts = new Map<string, number>();
+  for (const entry of modules) counts.set(entry.licence, (counts.get(entry.licence) ?? 0) + 1);
+  lines.push(
+    '## Go modules',
+    '',
+    'The server and the agent are Go programs. These modules are linked into them;',
+    'test-only and toolchain modules are not in the shipped binaries. The same',
+    'command regenerates this section.',
+    '',
+    '| Licence | Modules |',
+    '| --- | --- |',
+  );
+  for (const [licence, count] of [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    lines.push(`| ${licence} | ${count} |`);
+  }
+  lines.push('');
+  const groups = new Map<string, { licence: string; text: string; modules: string[] }>();
+  for (const entry of modules) {
+    const key = entry.licence + '\n' + entry.text;
+    const group = groups.get(key) ?? { licence: entry.licence, text: entry.text, modules: [] };
+    group.modules.push(entry.module);
+    groups.set(key, group);
+  }
+  for (const group of groups.values()) {
+    lines.push(`### ${group.licence}`, '', '```text', group.text, '```', '');
+    lines.push(`Used by: ${group.modules.map((module) => `\`${module}\``).join(', ')}`, '');
+  }
+}
+
 function write(entries: PackageEntry[], allowlist: Allowlist): void {
   const groups = [...groupByLicense(entries).entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
@@ -219,6 +305,7 @@ function write(entries: PackageEntry[], allowlist: Allowlist): void {
     lines.push('');
   }
 
+  appendGoModules(lines);
   const denied = entries.filter((entry) => !isAllowed(entry, allowlist));
   writeFileSync(outputPath, `${lines.join('\n')}`, 'utf8');
   console.log(`Wrote ${outputPath} (${groups.length} licences, ${entries.length} packages).`);
