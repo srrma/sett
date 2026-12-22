@@ -31,13 +31,12 @@ import {
   useSetupStatus,
   useUpdateHost,
 } from '../api/queries';
-import { MetricCard } from '../components/MetricCard';
 import { Shell } from '../components/Shell';
 import { TimeChart } from '../components/TimeChart';
 import { useAdvanced } from '../advanced';
 import { StatusDot, type DotState } from '../components/StatusDot';
-import { UsageBar, diskDetail } from '../components/UsageBar';
-import { formatBytes, formatPercent, formatRate, formatUptime, formatWhen } from '../format';
+import { UsageBar } from '../components/UsageBar';
+import { formatBytes, formatPercent, formatRate, formatUptime, formatWhen, temperatureText } from '../format';
 import { useEventBus } from '../hooks/useEventBus';
 
 function dotState(status: string): DotState {
@@ -151,6 +150,10 @@ export function MachinePage() {
   const { advanced } = useAdvanced();
   const sample = live ?? now.data?.sample ?? null;
   const unavailable = sample?.unavailable ?? [];
+  // The fullest filesystem is the number a person acts on; the rest stay one
+  // disclosure away.
+  const disks = [...(sample?.disk ?? [])].sort((a, b) => b.pct - a.pct);
+  const fullest = disks[0] ?? null;
 
   async function save(): Promise<void> {
     const clean = labels
@@ -233,66 +236,83 @@ export function MachinePage() {
             Waiting for the first reading from this machine.
           </Text>
         ) : (
-          <>
-            <SimpleGrid cols={{ base: 1, xs: 2, md: 3 }}>
-              <MetricCard
-                label="CPU"
-                value={formatPercent(sample.cpu.pct)}
-                sub={
-                  sample.cpu.cores
-                    ? `${sample.cpu.cores} ${sample.cpu.cores === 1 ? 'core' : 'cores'}`
-                    : undefined
-                }
-              />
-              <UsageBar label="Memory" used={sample.mem.used} total={sample.mem.total} />
-              {sample.swap === null ? (
-                <MetricCard
-                  label="Swap"
-                  value="—"
-                  unavailableReason="No swap is configured on this machine."
-                />
-              ) : (
-                <UsageBar label="Swap" used={sample.swap?.used} total={sample.swap?.total} />
-              )}
-            </SimpleGrid>
+          <div className="hearth-card">
+            <div className="hearth-card-head">
+              <span className="hearth-card-title">Right now</span>
+              <Text size="xs" c="dimmed">
+                Uptime {formatUptime(sample.uptimeSec)}
+              </Text>
+            </div>
+            <div style={{ padding: 14 }}>
+              <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md">
+                <UsageBar label="Memory" used={sample.mem.used} total={sample.mem.total} />
+                {sample.swap === null ? (
+                  <div>
+                    <div className="hearth-fact-label">Swap</div>
+                    <div className="hearth-fact-sub">None configured on this machine</div>
+                  </div>
+                ) : (
+                  <UsageBar label="Swap" used={sample.swap?.used} total={sample.swap?.total} />
+                )}
+                {fullest === null ? (
+                  <div>
+                    <div className="hearth-fact-label">Storage</div>
+                    <div className="hearth-fact-sub">No fixed disks reported</div>
+                  </div>
+                ) : (
+                  <UsageBar
+                    label="Storage"
+                    used={fullest.used}
+                    total={fullest.total}
+                    detail={`${fullest.mount} · fullest of ${disks.length} ${disks.length === 1 ? 'filesystem' : 'filesystems'}`}
+                  />
+                )}
+              </SimpleGrid>
 
-            <SimpleGrid cols={{ base: 1, sm: 2 }}>
-              <MetricCard
-                label="Download"
-                value={formatRate(sample.net.rxBps)}
-                sub="from the network"
-              />
-              <MetricCard
-                label="Upload"
-                value={formatRate(sample.net.txBps)}
-                sub="to the network"
-              />
-            </SimpleGrid>
+              {disks.length > 1 ? (
+                <details style={{ marginTop: 8 }}>
+                  <summary>
+                    <Text component="span" size="xs" c="dimmed">
+                      Show every filesystem
+                    </Text>
+                  </summary>
+                  <Stack gap={6} mt={8}>
+                    {disks.slice(1).map((disk) => (
+                      <UsageBar key={disk.mount} label={disk.mount} used={disk.used} total={disk.total} />
+                    ))}
+                  </Stack>
+                </details>
+              ) : null}
 
-            {(sample.disk ?? []).map((disk) => (
-              <UsageBar
-                key={disk.mount}
-                label={disk.mount}
-                used={disk.used}
-                total={disk.total}
-                detail={diskDetail(disk.readBps, disk.writeBps)}
-              />
-            ))}
-            <Text size="sm" c="dimmed">
-              Uptime {formatUptime(sample.uptimeSec)}
-              {unavailable.length > 0 ? ` · Not available: ${unavailable.join(', ')}` : ''}
-            </Text>
-          </>
+              <div className="hearth-facts" style={{ marginTop: 14 }}>
+                <div>
+                  <div className="hearth-fact-label">CPU now</div>
+                  <div className="hearth-fact-value">{formatPercent(sample.cpu.pct)}</div>
+                  <div className="hearth-fact-sub">
+                    {sample.cpu.cores} {sample.cpu.cores === 1 ? 'core' : 'cores'}
+                    {sample.cpu.load1 !== undefined ? ` · load ${sample.cpu.load1.toFixed(2)}` : ''}
+                  </div>
+                </div>
+                <div>
+                  <div className="hearth-fact-label">Network</div>
+                  <div className="hearth-fact-value">↓ {formatRate(sample.net.rxBps)}</div>
+                  <div className="hearth-fact-sub">↑ {formatRate(sample.net.txBps)}</div>
+                </div>
+                <div>
+                  <div className="hearth-fact-label">Temperature</div>
+                  <div className="hearth-fact-value">{temperatureText(sample.tempC)}</div>
+                  <div className="hearth-fact-sub">
+                    {unavailable.includes('tempC') ? 'not reported' : 'hottest sensor'}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         )}
 
         <Card withBorder radius="md" padding="md">
           <Group justify="space-between" mb="sm" wrap="wrap">
-            <div>
-              <Title order={3}>History</Title>
-              <Text size="xs" c="dimmed">
-                Every reading Hearth kept, thinned for the range you pick.
-              </Text>
-            </div>
+            <Title order={3}>History</Title>
             <SegmentedControl
               value={range}
               onChange={(value) => setRange(value as typeof range)}
