@@ -286,7 +286,14 @@ func findWebRoot() string {
 }
 
 func findInstaller() string {
-	for _, candidate := range []string{"apps/installer/install-agent.sh", "../install-agent.sh", "install-agent.sh"} {
+	candidates := []string{"apps/installer/install-agent.sh", "../install-agent.sh", "install-agent.sh"}
+	// A release install keeps the script beside the binary; the service's
+	// working directory and the executable's folder are not always the same.
+	if executable, err := os.Executable(); err == nil {
+		dir := filepath.Dir(executable)
+		candidates = append(candidates, filepath.Join(dir, "install-agent.sh"))
+	}
+	for _, candidate := range candidates {
 		if _, err := os.Stat(candidate); err == nil {
 			return candidate
 		}

@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.2 - 2026-12-22
+
+- The agent installer ships with the server again: `/install-agent.sh` answers on a native install and in the container instead of returning 404, because the script is now in the release bundle and the image, and the server also looks for it beside its own binary.
+
 ## 0.2.1 - 2026-12-22
 
 - The container image carries the Docker CLI and the Compose plugin, so a container install can run stack actions and onboarding reports the real Compose version instead of "Not found".

@@ -47,6 +47,7 @@ WORKDIR /app
 COPY --from=build /out/sett /usr/local/bin/sett
 COPY --from=build /out/sett-agent /usr/local/bin/sett-agent
 COPY --from=web /src/apps/web/dist ./web/dist
+COPY apps/installer/install-agent.sh ./install-agent.sh
 COPY LICENSE NOTICE THIRD_PARTY_LICENSES.md ./
 ENV SETT_DATA_DIR=/var/lib/sett \
     SETT_STACKS_DIR=/opt/sett/stacks \

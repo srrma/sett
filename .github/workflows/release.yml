@@ -68,6 +68,7 @@ jobs:
             -o /tmp/sett-release/app/sett-linux-arm64 ./cmd/sett
           cp -a apps/web/dist /tmp/sett-release/app/web/dist
           cp LICENSE NOTICE THIRD_PARTY_LICENSES.md uninstall.sh /tmp/sett-release/app/
+          cp apps/installer/install-agent.sh /tmp/sett-release/app/
           tar -czf "sett-${VERSION}.tar.gz" -C /tmp/sett-release .
 
       # The remote agent as the installer expects it: one binary per
