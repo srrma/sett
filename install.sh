@@ -76,7 +76,8 @@ esac
 
 ARCH="$(uname -m)"
 case "$ARCH" in
-  x86_64|amd64|aarch64|arm64) ;;
+  x86_64|amd64) HEARTH_BIN="hearth-linux-amd64" ;;
+  aarch64|arm64) HEARTH_BIN="hearth-linux-arm64" ;;
   *) fail "This processor ($ARCH) is not supported. Hearth runs on x86_64 and arm64." ;;
 esac
 
@@ -148,13 +149,17 @@ if [ -d "$WORK/package" ]; then
 elif [ ! -d "$WORK/app" ]; then
   fail "The bundle does not contain the Hearth app."
 fi
-[ -x "$WORK/app/hearth" ] || fail "The bundle has no Hearth binary."
+[ -x "$WORK/app/$HEARTH_BIN" ] || fail "The bundle has no Hearth binary for $ARCH."
 [ -d "$WORK/app/web/dist" ] || fail "The bundle has no built web app."
 
 systemctl stop hearth >/dev/null 2>&1 || true
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR"
 cp -a "$WORK/app/." "$APP_DIR/"
+# The bundle carries one binary per architecture; keep the one this machine runs.
+mv "$APP_DIR/$HEARTH_BIN" "$APP_DIR/hearth"
+chmod 0755 "$APP_DIR/hearth"
+rm -f "$APP_DIR"/hearth-linux-*
 chown -R root:root "$APP_DIR"
 
 # ---- settings, unit and start ---------------------------------------------

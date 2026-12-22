@@ -48,9 +48,9 @@ Breaking any of these is a security or data-loss bug, not a style issue.
 1. **Every filesystem call goes through the scoped path guard** (`internal/agent/fsguard`,
    built on `os.Root`). No exceptions, including tests and internal tooling. Bypassing it is
    a remote file disclosure bug.
-2. **Child processes take argument arrays.** Never interpolate into a shell string. A lint
-   rule enforces this everywhere except `apps/agent/src/docker/compose.ts`, and that file is
-   safe too.
+2. **Child processes take argument arrays.** Never interpolate into a shell string:
+   `exec.CommandContext(ctx, program, args...)`, never `sh -c`. Review enforces it, and no
+   code path builds a command from user text.
 3. **The Docker socket is root.** Treat every route that mutates a container as privileged.
    `operator` is already a privileged role; do not add a mutating route under `viewer`.
 4. **Compose files are user files.** Write only inside `/opt/hearth/stacks/<name>/`, write to

@@ -4,6 +4,9 @@ Notable changes to Hearth are listed here, newest first.
 
 ## Unreleased - Go rewrite
 
+- **A dashboard you already know how to use:** a persistent sidebar with grouped pages, a machine switcher shared by Apps, Stacks and Game servers, an alerts menu, a light/dark toggle, and a phone bottom bar. Home is an overview: one dense status strip, a real one-hour CPU/memory chart, the machine list and recent activity.
+- **Readable numbers everywhere:** storage shows the fullest filesystem with the rest behind a disclosure (on Home and on each machine), the machine table pairs each percentage with a threshold-coloured bar and a tooltip, and the password change is one calm vertical form with an inline mismatch message.
+- **Eight more catalogue apps:** Jellyseerr, Node-RED, Gotify, Dockge, Ollama, Glances, Traefik and 2FAuth, each with a verified pinned image and honest overlap/requires notes.
 - The Hearth server and agent are rewritten in Go (`cmd/hearth`, `cmd/hearth-agent`). The React dashboard is unchanged and served by the Go server. Existing data directories and agent identities keep working: the SQLite schema, the wire contract, the secret formats and the agent handshake are the same.
 - Backups are written in-process (tar + zstd), so no `tar` or `zstd` program is needed beside Hearth.
 - File access is confined with Go's `os.Root` instead of manual realpath checks, so an escaping symlink is refused by the operating system even if it changes mid-request.

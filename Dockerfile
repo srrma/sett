@@ -35,3 +35,14 @@ ENV HEARTH_DATA_DIR=/var/lib/hearth \
 RUN mkdir -p /var/lib/hearth /opt/hearth/stacks
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/hearth"]
+
+# The remote agent on its own: one static binary, no web app, no Docker CLI.
+# Build it with `docker build --target agent -t hearth-agent .`.
+FROM debian:bookworm-slim AS agent
+COPY --from=build /out/hearth-agent /usr/local/bin/hearth-agent
+ENV HEARTH_AGENT_DATA_DIR=/var/lib/hearth-agent \
+    HEARTH_HOST_PROC=/host/proc \
+    HEARTH_HOST_SYS=/host/sys
+RUN mkdir -p /var/lib/hearth-agent
+VOLUME ["/var/lib/hearth-agent"]
+ENTRYPOINT ["/usr/local/bin/hearth-agent"]

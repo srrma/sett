@@ -10,8 +10,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: lint, typecheck, test, build
+  server:
+    name: go vet, test, build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Formatting
+        run: test -z "$(gofmt -l cmd internal)"
+      - name: Vet
+        run: go vet ./...
+      - name: Unit and contract tests
+        run: go test -timeout 300s ./...
+      - name: Build for the supported architectures
+        run: |
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/hearth-amd64 ./cmd/hearth
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o /tmp/hearth-arm64 ./cmd/hearth
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/hearth-agent-amd64 ./cmd/hearth-agent
+
+  web:
+    name: dashboard typecheck, test, build
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -21,32 +42,35 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Lint
-        run: pnpm lint
       - name: Formatting
-        run: pnpm format:check
+        run: pnpm exec prettier --check apps/web
+      - name: Lint
+        run: pnpm exec eslint apps/web
       - name: Typecheck
-        run: pnpm typecheck
-      # The tests import the other workspace packages, which the build produces.
+        run: pnpm --filter @hearth/web typecheck
+      - name: Tests
+        run: pnpm --filter @hearth/web test
       - name: Build
-        run: pnpm build
-      - name: Unit and contract tests
-        run: pnpm test
-      - name: The shipped compose file is valid
-        run: docker compose -f deploy/docker-compose.yml config -q
+        run: pnpm --filter @hearth/web build
 
   licences:
     name: licence gate
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Every dependency uses an allowed licence
+      - name: The Go module graph is what go.mod says
+        run: go mod verify
+      - name: Every JavaScript dependency uses an allowed licence
         run: pnpm licenses:check
       - name: THIRD_PARTY_LICENSES.md is up to date
         run: |
@@ -65,6 +89,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build the interface so its text can be checked
-        run: pnpm build
+        run: pnpm --filter @hearth/web build
       - name: Public docs contain no build-process vocabulary
         run: pnpm docs:check
+
+  compose:
+    name: the shipped compose file is valid
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f deploy/docker-compose.yml config -q

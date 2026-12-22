@@ -30,11 +30,12 @@ keep the product's promises; neither loosens a boundary.
 
 ## The local agent is in-process, on purpose
 
-`apps/core` boots the agent module with `mode: 'local'`. The obvious alternative — run the
-agent as a container and connect over `localhost` — fails in three predictable ways: the
-loopback address differs inside a container network, the agent's container view of `/proc` is
-not the host's, and every local call becomes a WebSocket round-trip that has to be debugged
-like a remote one.
+`cmd/hearth` builds the local agent in-process (`internal/core/local_client.go`) over the
+same runtime a remote agent runs (`internal/agent`). The obvious alternative - run the agent
+as a container and connect over `localhost` - fails in three predictable ways: the loopback
+address differs inside a container network, the agent's container view of `/proc` is not the
+host's, and every local call becomes a WebSocket round-trip that has to be debugged like a
+remote one.
 
 The abstraction that matters is `AgentClient`: one interface, two implementations (`inproc`,
 `remote`). Feature code never branches on `kind`. If you find yourself writing
@@ -56,7 +57,7 @@ in a column that can be reconstructed, with the reconstruction stated in the doc
 Reimplementing Compose means reimplementing profiles, `depends_on` conditions, `!reset`
 overrides, `.env` precedence, extension fields and interpolation. We use the binary the user
 already has. The cost is parsing its stderr into user-facing messages; that mapping lives in
-`apps/agent/src/docker/compose.ts` and is the only place allowed to interpret Compose output.
+`internal/agent/docker/compose.go` and is the only place allowed to interpret Compose output.
 
 ## The path guard is the security boundary, not defensive coding
 
@@ -88,7 +89,7 @@ move or copy anything.
 
 ## One template format for games and apps
 
-`packages/game-templates` describes both. A non-game app template sets `console.mode: "log"`
+`internal/gametemplates` describes both. A non-game app template sets `console.mode: "log"`
 and no `players` block, which is why the app gallery and the game gallery share a validator
 and a wizard. Do not add a second catalogue format for apps.
 
@@ -139,13 +140,14 @@ delete half a project behind the user's back.
 
 ## Docker facts live in two files
 
-`apps/agent/src/docker/map.ts` turns Docker's raw shapes into Hearth shapes — status from
+`internal/agent/docker/map.go` turns Docker's raw shapes into Hearth shapes — status from
 `State.Status`, health from the parenthesised text only `docker ps` carries, the cgroup v1/v2
-memory formula, CPU from the two counters. `client.ts` is a deliberately narrow wrapper with no
-raw-API escape hatch; removal never passes `v`, because volumes are the user's data. Do not add
-Docker calls elsewhere; widen this wrapper instead so the test fake keeps covering them.
+memory formula, CPU from the two counters. `internal/agent/docker/client.go` is a deliberately
+narrow wrapper with no raw-API escape hatch; removal never passes `v`, because volumes are the
+user's data. Do not add Docker calls elsewhere; widen this wrapper instead so the test fake
+keeps covering them.
 
-Logs are demultiplexed in `demux.ts`. The header is `[stream, 0, 0, 0, size BE]`; a TTY
+Logs are demultiplexed in `demux.go`. The header is `[stream, 0, 0, 0, size BE]`; a TTY
 container sends raw bytes instead, so both cases are tested, including a frame split across
 chunks and a UTF-8 character split across chunks. Lines are decoded once, in one place.
 
@@ -284,8 +286,10 @@ requires that signature whenever it has a key it trusts (the install command's k
 pin). First contact, with no trusted key at all, pins as before. An unproven challenge is a
 terminal `unauthorized`, like a changed key: nothing changes by retrying. When core and an
 older agent meet, the extra field is ignored; when a new agent meets an older hub, the
-agent refuses and its message says to update Hearth. `test/link-identity.test.ts` plays the
-relay both ways.
+agent refuses and its message says to update Hearth. The TypeScript build had an adversarial relay test for this
+(`test/link-identity.test.ts`); it has not been ported to the Go tests yet, so a change to
+the handshake in `internal/agentlink` or `internal/httpapi/agenthub.go` needs a careful
+manual relay check.
 
 ## A console command is an operator action
 
@@ -300,7 +304,7 @@ count against 20/min/game in the route. The limiter is in memory and forgets idl
 ## File errors travel as codes
 
 The agent's `fs.*` and `game.config.*` handlers wrap their work in `fileOp`, which turns
-`ForbiddenPathError`, `FileOperationError` and Node's errno codes into `RpcFailure` with a
+`ForbiddenPathError`, `FileOperationError` and the operating system's errno codes into `RpcFailure` with a
 sentence and the documented code (-32001, -32002, -32003). Raw system messages with host
 paths stay in `data` for the log. The games route maps those codes to HTTP (400/404/409,
 else 422) and writes `file.refused` for -32001. The dispatcher also maps an escaped
@@ -340,18 +344,17 @@ separately and core writes them to `.env`.
 ## Pairing tokens are taken before use
 
 `consumePairingToken` returns whether it deleted a row, and the hub calls it before
-`createAgentHost`. With better-sqlite3 every statement is synchronous, so the old
-select-then-consume order could not interleave in one process; the new order stays correct
-if an `await` is ever added between them.
+`createAgentHost`. The Go server keeps one SQLite connection, so statements serialize; the
+consume-before-create order stays correct even if a future change adds concurrency between them.
 
-## Backups compress in Node, not with `tar --zstd`
+## Backups are written by Hearth, not with `tar --zstd`
 
 `tar --zstd` shells out to a `zstd` program that a fresh Debian does not install and
-the agent container does not carry. `apps/agent/src/games/backup.ts` therefore pipes
-`tar -cf -` through Node's own zstd stream (`node:zlib`, available since Node 22.15) and
-back through zstd into `tar -xf -` on restore. Keep the tar side as an argument array.
-Do not "simplify" this back to `--zstd`: it works on the developer's machine only by
-accident.
+a fresh Debian does not install and the agent container does not carry.
+`internal/agent/games/backup.go` therefore writes the archive itself: Go's `archive/tar`
+through a pure-Go zstd writer (`klauspost/compress`), and back on restore. Do not
+"simplify" this to shelling out to `tar --zstd`: it works on the developer's machine only
+by accident.
 
 A restore unpacks into a sibling folder, renames the live data folder to
 `data.pre-restore-<ts>`, then swaps the new folder in. A failed unpack removes only the
@@ -373,7 +376,7 @@ runs as uid 845.
 `@fastify/websocket` makes one `WebSocket.Server` per plugin instance, and two instances
 would both handle `upgrade` and route it twice. The limit is therefore one number for page
 sockets and the agent link together: 1 MiB. The agent keeps its own output under it (log
-lines are cut at 64 KiB in `demux.ts`, remote file reads at 128 KiB).
+lines are cut at 64 KiB in `demux.go`, remote file reads at 128 KiB).
 
 ## Monitors run in Hearth, not in the browser
 
@@ -400,7 +403,7 @@ value sent back on update keeps the stored secret. Delivery retries twice and wr
 
 ## Registry digests are read, never pulled
 
-`registry-digest.ts` speaks the registry v2 API: GET the manifest, answer a bearer challenge
+`internal/core/updates.go` speaks the registry v2 API: GET the manifest, answer a bearer challenge
 through its token endpoint, read `Docker-Content-Digest` (hash the body when the registry
 omits it). That is what `docker manifest inspect` does, without needing the docker CLI in the
 agent container. A digest-pinned reference is reported as pinned and never requested. The

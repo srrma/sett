@@ -7,7 +7,7 @@ together, because changing one part alone leaves the product inconsistent.
 
 ## 1. Add a game or app template
 
-1. Add the entry to `packages/game-templates`.
+1. Add the entry to `internal/gametemplates/templates/`.
 2. Metadata only: image (a pinned tag, never `:latest`), ports, environment, the config file
    the settings form edits, and the console mode.
 3. No install scripts from an imported catalogue. If the upstream entry needs one, either the
@@ -17,8 +17,8 @@ together, because changing one part alone leaves the product inconsistent.
 
 ### Worked example
 
-`packages/game-templates/templates/terraria-tshock.json` is a complete game in one JSON
-file. Nothing in `apps/core` or `apps/web` names it: the create wizard, console, files and
+`internal/gametemplates/templates/terraria-tshock.json` is a complete game in one JSON
+file. Nothing in `internal/` or `apps/web` names it: the create wizard, console, files and
 settings are all driven by the fields below.
 
 ```jsonc
@@ -71,9 +71,9 @@ Field rules worth knowing before you invent one:
 - `install: "manual"` means the image needs a one-time step Hearth cannot run; the wizard
   says so instead of pretending it will just start.
 
-The conformance test in `packages/game-templates/test/template.test.ts` runs a deliberately
-awkward non-Minecraft image (`linuxserver/nginx`) through the same pipeline, so a new field
-that only works for Java servers fails there.
+The conformance test in `internal/gametemplates/template_test.go` generates and validates
+real templates, so a new field that only works for one game fails there. Add a fixture for a
+deliberately awkward non-Minecraft image when you add a field.
 
 `scripts/import-egg.ts` converts a Pterodactyl egg's metadata into this format. It refuses
 install scripts (exit 2, printing the script) unless `--curate`, and never runs anything
@@ -81,8 +81,8 @@ from the egg.
 
 ## 2. Add a metric
 
-1. Add the field to `metricSampleSchema` in `packages/shared/src/metrics.ts`.
-2. Collect it in `apps/agent/src/collect/`, behind the `Collector` interface, so a fixture
+1. Add the field to `MetricSample` in `internal/wire/metrics.go`.
+2. Collect it in `internal/agent/collect/`, behind the `Collector` interface, so a fixture
    can feed it.
 3. Say how it is stored and rolled up, and how long it is kept.
 4. Add its "cannot measure" case and how the UI renders it.
@@ -90,12 +90,13 @@ from the egg.
 
 ## 3. Add an agent RPC method
 
-1. Add the request and response shapes to `packages/shared/src/rpc.ts`.
-2. Implement the handler in `apps/agent/src/runtime.ts` (the dispatcher itself is
-   `apps/agent/src/rpc.ts`); add streaming methods to `longRunning` and cancel their timers
-   on `context.signal`.
-3. Implement the Core-side call in `apps/core/src/transport/remote.ts` behind `AgentClient`,
-   so a remote host and the local host take the same path.
+1. Add the request and response shapes to `internal/wire/rpc.go` when they travel on the link.
+2. Implement the handler in `internal/agent/runtime.go` (the dispatcher itself is
+   `internal/agent/rpc/`); add streaming methods to `agent.LongRunning()` and stop their
+   work when the request context ends.
+3. Implement the Core-side call in the `AgentClient` interface (`internal/core/agentclient.go`),
+   in the local client and the remote one, so a remote host and the local host take the same
+   path.
 4. Give it a timeout and a documented error code; route errors to plain sentences in the HTTP
    route.
 5. Add a contract test that round-trips the request and the response.

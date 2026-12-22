@@ -8,6 +8,7 @@ State as of 2026-12-22:
   `ghcr.io/srrma/hearth-agent:0.1.0` and created the GitHub release `v0.1.0` with
   `hearth-0.1.0.tar.gz` attached.
 - The description and ten topics are set. `gh` is signed in as `srrma`. `gh` is signed in as the owner's account.
+- After the Go rewrite the Release workflow builds the Go binaries: the Hearth image, the agent image (the `agent` target of the same Dockerfile) and a native bundle carrying one binary per architecture plus the web app.
 
 Everything below that is a setting is still done by a person in the web page.
 
@@ -29,11 +30,12 @@ visibility is changed in the package settings page.
 
 ## Cutting the next release
 
-1. Bump the version in `packages/shared/src/version.ts` and every `package.json`
-   (`pnpm -r exec` or a small script), then `pnpm install` so the lockfile follows.
+1. Bump the version in `internal/wire/version.go` (the one number for server, agent and
+   web), the root `package.json` and `install.sh`'s `HEARTH_VERSION` default, then
+   `pnpm install` so the lockfile follows.
 2. Add a `CHANGELOG.md` section for the version.
-3. Run the whole gate: `pnpm format:check lint typecheck test build docs:check licenses:check`
-   (and `pnpm e2e` when the interface changed).
+3. Run the whole gate: `go vet ./... && go test ./...`, `pnpm --filter @hearth/web typecheck test build`,
+   `pnpm docs:check licenses:check` (and the Playwright suite when the interface changed).
 4. Commit, then tag the commit:
    ```bash
    git tag -a vX.Y.Z -m "Hearth X.Y.Z"
@@ -50,8 +52,11 @@ visibility is changed in the package settings page.
   owner; they change with the owner, not with the version alone.
 - pnpm 12 asks before running a dependency's build scripts; `allowBuilds` lives in
   `pnpm-workspace.yaml`. A fresh CI install fails without it.
-- CI builds before it tests, because the tests import the other workspace packages.
+- CI runs the Go server job and the dashboard job separately; the dashboard tests do not
+  need the server, and the server tests do not need Node.
 - The licence notice has to stay platform-neutral (`scripts/licenses.ts` filters one-platform
-  optional binaries), or the check passes on one OS and fails on the other.
+  optional binaries), or the check passes on one OS and fails on the other. The Go module
+  licences are in `THIRD_PARTY_LICENSES_GO.md` by hand: the JS generator does not walk Go
+  modules.
 - Dependabot opens grouped minor/patch updates; a major bump of the Node base image is
   ignored on purpose.
