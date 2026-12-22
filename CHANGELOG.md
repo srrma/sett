@@ -2,19 +2,16 @@
 
 Notable changes to Sett are listed here, newest first.
 
-## Unreleased - Go rewrite
+## 0.2.0 - 2026-12-22
 
-- **One repository, one product:** the TypeScript server and agent are gone; the Go server, the agent and the React dashboard are what remains. The two third-party licence notices are one `THIRD_PARTY_LICENSES.md` (JavaScript packages and Go modules), and the Playwright suite starts the Go server itself.
+- **One repository, one product:** the TypeScript server and agent are gone; the Go server (`cmd/sett`), the agent (`cmd/sett-agent`) and the React dashboard are what remains. The SQLite schema, wire contract, secret formats and agent handshake are unchanged; the data directory, environment variables, cookies and service names moved from Hearth's to Sett's (`SETT_*`, `/var/lib/sett`, `sett.db`, `sett.service`), so an existing install's data is not picked up automatically.
 - **A dashboard you already know how to use:** a persistent sidebar with grouped pages, a machine switcher shared by Apps, Stacks and Game servers, an alerts menu, a light/dark toggle, and a phone bottom bar. Home is an overview: one dense status strip, a real one-hour CPU/memory chart, the machine list and recent activity.
 - **Readable numbers everywhere:** storage shows the fullest filesystem with the rest behind a disclosure (on Home and on each machine), the machine table pairs each percentage with a threshold-coloured bar and a tooltip, and the password change is one calm vertical form with an inline mismatch message.
-- **Eight more catalogue apps:** Jellyseerr, Node-RED, Gotify, Dockge, Ollama, Glances, Traefik and 2FAuth, each with a verified pinned image and honest overlap/requires notes.
-- The Sett server and agent are rewritten in Go (`cmd/sett`, `cmd/sett-agent`). The React dashboard is unchanged and served by the Go server. Existing data directories and agent identities keep working: the SQLite schema, the wire contract, the secret formats and the agent handshake are the same.
+- **Eight more catalogue apps:** Jellyseerr, Node-RED, Gotify, Dockge, Ollama, Glances, Traefik and 2FAuth, each with a verified pinned image and honest overlap/requires notes. Official logos are used wherever the project's licence allows one.
+- **Relicensed to the Apache License 2.0**, with a NOTICE file. External code contributions are no longer accepted; bug reports still are.
 - Backups are written in-process (tar + zstd), so no `tar` or `zstd` program is needed beside Sett.
 - File access is confined with Go's `os.Root` instead of manual realpath checks, so an escaping symlink is refused by the operating system even if it changes mid-request.
-
-## Unreleased
-
-- Relicensed from MIT to the Apache License 2.0, with a NOTICE file. External code contributions are no longer accepted; bug reports still are.
+- The two third-party licence notices are one `THIRD_PARTY_LICENSES.md` (JavaScript packages and Go modules), and the Playwright suite starts the Go server itself.
 - A monitor’s first good answer is no longer announced as “back up”, and an alert rule with no delay fires on its first check instead of its second.
 - An image update badge disappears when its service is removed, and two updates in one day leave one “go back” target: the latest.
 - Charts sort their points, so a series sent newest-first still draws and hovers correctly.
