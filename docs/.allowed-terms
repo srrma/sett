@@ -1,0 +1,6 @@
+# Terms that are allowed in a specific public page.
+#
+# One per line: term=path   # why
+# The term is the label the gate prints, for example "condescending".
+# Prefer tightening the rule over adding a line here; a list that keeps growing
+# is a gate that has stopped working.

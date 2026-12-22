@@ -1,0 +1,42 @@
+name: Bug report
+description: Something did not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not report security problems here. Use SECURITY.md instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you saw, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      placeholder: |
+        1. Open Apps
+        2. Choose ...
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Hearth version
+      description: Shown in Settings, or `hearth --version`.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Debian 12, x86_64, Docker 29.10.2
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: From `journalctl -u hearth -n 50`, with secrets removed.
+      render: text

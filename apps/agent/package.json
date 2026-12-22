@@ -1,0 +1,63 @@
+{
+  "name": "@hearth/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "hearth-agent": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./collect": {
+      "types": "./dist/collect/index.d.ts",
+      "default": "./dist/collect/index.js"
+    },
+    "./docker": {
+      "types": "./dist/docker/index.d.ts",
+      "default": "./dist/docker/index.js"
+    },
+    "./fs": {
+      "types": "./dist/fs/guard.d.ts",
+      "default": "./dist/fs/guard.js"
+    },
+    "./net": {
+      "types": "./dist/net/index.d.ts",
+      "default": "./dist/net/index.js"
+    },
+    "./games": {
+      "types": "./dist/games/rcon.d.ts",
+      "default": "./dist/games/rcon.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "default": "./dist/runtime.js"
+    },
+    "./rpc": {
+      "types": "./dist/rpc.d.ts",
+      "default": "./dist/rpc.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -w -p tsconfig.build.json --preserveWatchOutput & node --watch dist/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hearth/shared": "workspace:*",
+    "dockerode": "^5.0.1",
+    "execa": "^10.2.1",
+    "rcon-client": "^5.0.0",
+    "systeminformation": "^6.0.2",
+    "ws": "^8.23.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/dockerode": "^4.0.2",
+    "@types/ws": "^8.18.2"
+  }
+}

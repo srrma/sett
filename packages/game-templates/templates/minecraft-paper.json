@@ -1,0 +1,95 @@
+{
+  "$schema": "../template.schema.json",
+  "id": "minecraft-paper",
+  "name": "Minecraft (Paper)",
+  "blurb": "Java Edition, plugin-friendly. The usual choice for a friends' server.",
+  "vendor": "itzg/minecraft-server",
+  "docsUrl": "https://itzg.github.io/docker-minecraft-docs/",
+  "icon": "minecraft",
+  "image": "itzg/minecraft-server:java25",
+  "memory": { "minMb": 2048, "defaultMb": 4096, "recommendedMb": 6144, "heapOverheadMb": 1024 },
+  "ports": [
+    {
+      "name": "game",
+      "container": 25565,
+      "protocol": "tcp",
+      "required": true,
+      "label": "Game port"
+    },
+    { "name": "rcon", "container": 25575, "protocol": "tcp", "loopback": true, "label": "Console" }
+  ],
+  "dataTarget": "/data",
+  "tty": true,
+  "stdinOpen": true,
+  "stopGraceSeconds": 120,
+  "gracefulStop": { "commands": ["save-all flush"], "waitMs": 5000 },
+  "backup": { "before": ["save-off", "save-all flush"], "after": ["save-on"] },
+  "capabilities": { "capAdd": [], "extraHosts": [] },
+  "compose": {
+    "services": { "server": { "image": "${IMAGE}", "restart": "unless-stopped" } }
+  },
+  "env": [
+    { "key": "EULA", "value": "TRUE", "fixed": true },
+    { "key": "TYPE", "value": "PAPER", "fixed": true },
+    { "key": "MEMORY", "from": "heap", "format": "{mb}M" },
+    { "key": "USE_AIKAR_FLAGS", "value": "true" },
+    { "key": "ENABLE_RCON", "value": "true", "fixed": true },
+    { "key": "RCON_PASSWORD", "generate": "secret32", "secret": true, "fixed": true },
+    { "key": "STOP_DURATION", "value": "60" },
+    { "key": "TZ", "from": "answer:timezone", "default": "Etc/UTC" },
+    { "key": "MOTD", "from": "answer:motd", "default": "A Hearth server" },
+    { "key": "MAX_PLAYERS", "from": "answer:maxPlayers", "default": "20" },
+    { "key": "DIFFICULTY", "from": "answer:difficulty", "default": "normal" }
+  ],
+  "console": {
+    "mode": "rcon",
+    "transport": "socket",
+    "port": 25575,
+    "passwordEnv": "RCON_PASSWORD",
+    "fallback": "stdin"
+  },
+  "players": {
+    "method": "rcon",
+    "command": "list",
+    "regex": "There are (\\d+) of a max of (\\d+) players online:?\\s*(.*)"
+  },
+  "configFiles": [
+    { "path": "server.properties", "format": "properties", "restartRequired": true },
+    { "path": "ops.json", "format": "json", "restartRequired": false }
+  ],
+  "answers": [
+    {
+      "key": "motd",
+      "type": "text",
+      "label": "Server name shown in the game list",
+      "default": "A Hearth server",
+      "maxLength": 60
+    },
+    {
+      "key": "maxPlayers",
+      "type": "number",
+      "label": "How many players at once",
+      "default": 20,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "difficulty",
+      "type": "select",
+      "label": "Difficulty",
+      "options": [
+        { "value": "peaceful", "label": "Peaceful" },
+        { "value": "normal", "label": "Normal" },
+        { "value": "hard", "label": "Hard" }
+      ],
+      "default": "normal"
+    },
+    { "key": "timezone", "type": "timezone", "label": "Time zone", "default": "Etc/UTC" }
+  ],
+  "notes": [
+    "You must accept Mojang's EULA to run this server. Hearth sets EULA=TRUE because you agreed on the previous screen.",
+    "Memory: the Java heap is set slightly below the container limit so the game cannot be killed by the kernel."
+  ],
+  "firstStartSeconds": 90,
+  "healthcheck": { "type": "rcon", "command": "list", "intervalS": 30, "startPeriodS": 120 }
+}

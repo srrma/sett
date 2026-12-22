@@ -1,0 +1,28 @@
+# Hearth, as a container on the machine it manages.
+#
+#   docker compose -f deploy/docker-compose.yml up -d
+#
+# The read-only /proc and /sys mounts are what let Hearth report the machine's
+# real CPU and memory instead of the container's. Leave them in place.
+services:
+  hearth:
+    image: ghcr.io/srrma/hearth:0.1.0
+    restart: unless-stopped
+    ports:
+      - '8080:8080'
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - hearth-data:/var/lib/hearth
+      - /opt/hearth/stacks:/opt/hearth/stacks
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    environment:
+      HEARTH_DATA_DIR: /var/lib/hearth
+      HEARTH_STACKS_DIR: /opt/hearth/stacks
+      HEARTH_HOST_PROC: /host/proc
+      HEARTH_HOST_SYS: /host/sys
+      HEARTH_LISTEN: ':8080'
+      HEARTH_WEB_ROOT: /app/web/dist
+
+volumes:
+  hearth-data:

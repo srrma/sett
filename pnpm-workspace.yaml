@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm 12 asks before running a dependency's build scripts.
+allowBuilds:
+  cpu-features: false
+  protobufjs: true
+  ssh2: true

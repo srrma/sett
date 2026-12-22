@@ -1,0 +1,25 @@
+[Unit]
+Description=Hearth homelab dashboard
+Documentation=https://get.hearth.sh
+# Docker is wanted, not required: Hearth must still start, and say so in the
+# dashboard, when Docker is down or not installed yet.
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+User=hearth
+Group=hearth
+# Access to /var/run/docker.sock comes from the docker group, not from root.
+SupplementaryGroups=docker
+WorkingDirectory=/opt/hearth/app
+EnvironmentFile=-/etc/hearth/hearth.env
+ExecStart=/usr/bin/node /opt/hearth/app/apps/core/dist/index.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/hearth /opt/hearth/stacks
+
+[Install]
+WantedBy=multi-user.target

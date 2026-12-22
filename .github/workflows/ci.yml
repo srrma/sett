@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: lint, typecheck, test, build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Formatting
+        run: pnpm format:check
+      - name: Typecheck
+        run: pnpm typecheck
+      # The tests import the other workspace packages, which the build produces.
+      - name: Build
+        run: pnpm build
+      - name: Unit and contract tests
+        run: pnpm test
+      - name: The shipped compose file is valid
+        run: docker compose -f deploy/docker-compose.yml config -q
+
+  licences:
+    name: licence gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Every dependency uses an allowed licence
+        run: pnpm licenses:check
+      - name: THIRD_PARTY_LICENSES.md is up to date
+        run: |
+          pnpm licenses:write
+          git diff --exit-code THIRD_PARTY_LICENSES.md
+
+  docs:
+    name: documentation gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the interface so its text can be checked
+        run: pnpm build
+      - name: Public docs contain no build-process vocabulary
+        run: pnpm docs:check

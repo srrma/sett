@@ -1,0 +1,780 @@
+/**
+ * The stack catalogue: one entry per app a homelab actually runs, in the same
+ * shape the New stack page already used. This is not a second gallery: it is
+ * the existing "From a template" list, extended.
+ *
+ * Tags are pinned on purpose, because Hearth checks them for updates. A
+ * template that needs a fresh secret (a database password) generates one so
+ * two installs never share it.
+ */
+
+export type CatalogueCategory =
+  | 'Media'
+  | 'Downloads'
+  | 'Files'
+  | 'Home'
+  | 'Security'
+  | 'Development'
+  | 'Monitoring'
+  | 'Network'
+  | 'Notifications'
+  | 'AI'
+  | 'Management';
+
+/** The icon names the page knows; the catalogue only names them. */
+export const ICON_NAMES = [
+  'movie',
+  'music',
+  'tv',
+  'download',
+  'cloud',
+  'sync',
+  'home',
+  'lock',
+  'git',
+  'heartbeat',
+  'terminal',
+  'network',
+  'bell',
+  'robot',
+  'box',
+  'database',
+  'globe',
+  'book',
+  'rss',
+  'chart',
+  'shield',
+  'dashboard',
+  'proxy',
+  'server',
+] as const;
+
+export type IconName = (typeof ICON_NAMES)[number];
+
+export type StackTemplate = {
+  id: string;
+  label: string;
+  category: CatalogueCategory;
+  /** One line, shown on the card. */
+  description: string;
+  /** A short paragraph for someone who has never heard of the app. */
+  about: string;
+  icon: IconName;
+  homepage: string;
+  tags: string[];
+  /** Another tool Hearth already covers; the user may still prefer it. */
+  overlap?: string;
+  /** Something the machine must provide (a free port, a domain, a GPU). */
+  requires?: string;
+  name: string;
+  compose: string;
+  /** Values the compose file refers to as variables, made fresh each time the template is chosen. */
+  env?: () => string;
+};
+
+const linuxserver = (
+  image: string,
+  ports: string[],
+  volumes: string[],
+  env: string[] = [],
+): string => `
+services:
+  app:
+    image: ${image}
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC${env.map((line) => `\n      - ${line}`).join('')}
+    ports:
+${ports.map((port) => `      - "${port}"`).join('\n')}
+    volumes:
+${volumes.map((volume) => `      - ${volume}`).join('\n')}
+    restart: unless-stopped
+`;
+
+export const STACK_TEMPLATES: StackTemplate[] = [
+  {
+    id: 'jellyfin',
+    label: 'Jellyfin',
+    category: 'Media',
+    icon: 'movie',
+    homepage: 'https://jellyfin.org',
+    tags: ['media', 'films', 'music', 'streaming'],
+    description: 'Your films, shows and music, streamed to any device.',
+    about:
+      'A free media server. Point it at a folder of videos and it fetches the posters, subtitles and episode names, then plays them in a browser, on a TV or in a phone app. No account anywhere is needed.',
+    name: 'jellyfin',
+    compose: `services:
+  jellyfin:
+    image: jellyfin/jellyfin:10.11.11
+    ports:
+      - "8096:8096"
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./media:/media
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'navidrome',
+    label: 'Navidrome',
+    category: 'Media',
+    icon: 'music',
+    homepage: 'https://www.navidrome.org',
+    tags: ['music', 'streaming', 'subsonic'],
+    description: 'Streams your music library to any Subsonic-compatible app.',
+    about:
+      'A music server that reads your files, keeps the tags, and speaks the Subsonic API, so dozens of existing phone and desktop players work with it. Put your music in ./music.',
+    name: 'navidrome',
+    compose: `services:
+  navidrome:
+    image: deluan/navidrome:0.65.0
+    ports:
+      - "4533:4533"
+    volumes:
+      - ./data:/data
+      - ./music:/music:ro
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'audiobookshelf',
+    label: 'Audiobookshelf',
+    category: 'Media',
+    icon: 'book',
+    homepage: 'https://www.audiobookshelf.org',
+    tags: ['audiobooks', 'podcasts', 'ebooks'],
+    description: 'Audiobooks and podcasts, with progress kept across devices.',
+    about:
+      'A self-hosted audiobook and podcast server. It remembers where you stopped in each book, works with its own phone apps, and can also read ebooks. Your library goes in ./audiobooks.',
+    name: 'audiobookshelf',
+    compose: `services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:3.0.0
+    ports:
+      - "13378:80"
+    volumes:
+      - ./audiobooks:/audiobooks
+      - ./podcasts:/podcasts
+      - ./config:/config
+      - ./metadata:/metadata
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'sonarr',
+    label: 'Sonarr',
+    category: 'Downloads',
+    icon: 'tv',
+    homepage: 'https://sonarr.tv',
+    tags: ['tv', 'automation', 'downloads'],
+    description: 'Watches for new episodes and sends them to your downloader.',
+    about:
+      'A TV-show manager. It follows the shows you add, searches indexers for new episodes, hands them to a downloader such as qBittorrent, and renames and files the result.',
+    name: 'sonarr',
+    compose: linuxserver(
+      'lscr.io/linuxserver/sonarr:4.0.20',
+      ['8989:8989'],
+      ['./config:/config', './tv:/tv', './downloads:/downloads'],
+    ),
+  },
+  {
+    id: 'radarr',
+    label: 'Radarr',
+    category: 'Downloads',
+    icon: 'movie',
+    homepage: 'https://radarr.video',
+    tags: ['films', 'automation', 'downloads'],
+    description: 'The same idea as Sonarr, for films.',
+    about:
+      'A film manager. Add a film, and it searches, downloads, renames and files it. It pairs with Sonarr and Prowlarr, and with any downloader.',
+    name: 'radarr',
+    compose: linuxserver(
+      'lscr.io/linuxserver/radarr:7.0.3',
+      ['7878:7878'],
+      ['./config:/config', './movies:/movies', './downloads:/downloads'],
+    ),
+  },
+  {
+    id: 'prowlarr',
+    label: 'Prowlarr',
+    category: 'Downloads',
+    icon: 'download',
+    homepage: 'https://prowlarr.com',
+    tags: ['indexers', 'downloads'],
+    description: 'One list of indexers, shared with Sonarr and Radarr.',
+    about:
+      'Keeps your tracker and Usenet indexer logins in one place and pushes them into Sonarr, Radarr and the downloaders, instead of typing the same settings into each.',
+    name: 'prowlarr',
+    compose: linuxserver('lscr.io/linuxserver/prowlarr:3.1.0', ['9696:9696'], ['./config:/config']),
+  },
+  {
+    id: 'qbittorrent',
+    label: 'qBittorrent',
+    category: 'Downloads',
+    icon: 'download',
+    homepage: 'https://www.qbittorrent.org',
+    tags: ['torrent', 'downloads'],
+    description: 'A BitTorrent client with a web page on port 8081.',
+    about:
+      'The familiar open-source torrent client, with its own web interface. Hearth keeps port 8080, so this one is published on 8081.',
+    name: 'qbittorrent',
+    compose: linuxserver(
+      'lscr.io/linuxserver/qbittorrent:5.3.1',
+      ['8081:8080', '6881:6881', '6881:6881/udp'],
+      ['./config:/config', './downloads:/downloads'],
+      ['WEBUI_PORT=8080'],
+    ),
+  },
+  {
+    id: 'sabnzbd',
+    label: 'SABnzbd',
+    category: 'Downloads',
+    icon: 'download',
+    homepage: 'https://sabnzbd.org',
+    tags: ['usenet', 'downloads'],
+    description: 'A Usenet downloader, if you use one.',
+    about:
+      'Downloads from Usenet servers, checks and repairs the files, and unpacks them. Its web page is on port 8085 so Hearth keeps 8080.',
+    name: 'sabnzbd',
+    compose: linuxserver(
+      'lscr.io/linuxserver/sabnzbd:5.2.0',
+      ['8085:8080', '9090:9090'],
+      ['./config:/config', './downloads:/downloads'],
+      ['WEBUI_PORT=8080'],
+    ),
+  },
+  {
+    id: 'nextcloud',
+    label: 'Nextcloud',
+    category: 'Files',
+    icon: 'cloud',
+    homepage: 'https://nextcloud.com',
+    tags: ['files', 'sync', 'calendar', 'contacts'],
+    description: 'Your own file sync, calendar and contacts.',
+    about:
+      'A private cloud: files, calendars, contacts and phone sync, with apps for every platform. It starts with a built-in database; add a PostgreSQL service before you trust it with much.',
+    requires: 'Uses the built-in database until you add one. Port 8082.',
+    name: 'nextcloud',
+    compose: `services:
+  nextcloud:
+    image: nextcloud:35.0.4-apache
+    ports:
+      - "8082:80"
+    volumes:
+      - ./data:/var/www/html
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'syncthing',
+    label: 'Syncthing',
+    category: 'Files',
+    icon: 'sync',
+    homepage: 'https://syncthing.net',
+    tags: ['sync', 'files', 'peer-to-peer'],
+    description: 'Keeps folders the same on every device, without a cloud.',
+    about:
+      'Copies changes between your devices directly, with no server in the middle. Its web page is on 8384; the sync ports are 22000 and 21027.',
+    name: 'syncthing',
+    compose: `services:
+  syncthing:
+    image: syncthing/syncthing:2.2.0
+    environment:
+      - PUID=1000
+      - PGID=1000
+    ports:
+      - "8384:8384"
+      - "22000:22000/tcp"
+      - "22000:22000/udp"
+      - "21027:21027/udp"
+    volumes:
+      - ./data:/var/syncthing
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'home-assistant',
+    label: 'Home Assistant',
+    category: 'Home',
+    icon: 'home',
+    homepage: 'https://www.home-assistant.io',
+    tags: ['smart home', 'automation'],
+    description: 'One page for smart-home devices, automations and history.',
+    about:
+      'Talks to thousands of devices and services, keeps their history, and runs automations. Port 8123. It finds devices on the local network best when it runs on the host network, which Hearth does not set for you.',
+    name: 'home-assistant',
+    compose: `services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
+    ports:
+      - "8123:8123"
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'vaultwarden',
+    label: 'Vaultwarden',
+    category: 'Security',
+    icon: 'lock',
+    homepage: 'https://github.com/dani-garcia/vaultwarden',
+    tags: ['passwords', 'bitwarden'],
+    description: 'A Bitwarden-compatible password vault, small enough for a homelab.',
+    about:
+      'Stores your passwords and passes them to the official Bitwarden apps and browser extensions. Port 8084. Turn sign-ups off once your account exists.',
+    name: 'vaultwarden',
+    compose: `services:
+  vaultwarden:
+    image: vaultwarden/server:1.38.0
+    environment:
+      # Turn sign-ups off once your account exists.
+      - SIGNUPS_ALLOWED=true
+    ports:
+      - "8084:80"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'gitea',
+    label: 'Gitea',
+    category: 'Development',
+    icon: 'git',
+    homepage: 'https://about.gitea.com',
+    tags: ['git', 'issues', 'ci'],
+    description: 'Your own Git server with a web page and its own SSH port.',
+    about:
+      'A lightweight GitHub-like service: repositories, issues, pull requests and actions. The web page is on 3000 and Git over SSH on 2222.',
+    name: 'gitea',
+    compose: `services:
+  gitea:
+    image: gitea/gitea:28.5.0
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    ports:
+      - "3000:3000"
+      - "2222:22"
+    volumes:
+      - ./data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'nginx',
+    label: 'nginx',
+    category: 'Development',
+    icon: 'globe',
+    homepage: 'https://nginx.org',
+    tags: ['web server', 'static'],
+    description: 'Serves a small web page on port 8088.',
+    about:
+      'The standard web server. This entry serves a placeholder page, a starting point for a static site or a proxy you write yourself. Port 8088, because Hearth itself uses 8080.',
+    name: 'web-page',
+    compose: `services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "8088:80"
+`,
+  },
+  {
+    id: 'postgres',
+    label: 'PostgreSQL',
+    category: 'Development',
+    icon: 'database',
+    homepage: 'https://www.postgresql.org',
+    tags: ['database', 'sql'],
+    description: 'A database with a stored folder so its data survives updates.',
+    about:
+      'The database many self-hosted apps expect. Its password is made fresh for each install and kept in the stack’s .env file, which only administrators can read.',
+    name: 'postgres-db',
+    compose: `services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      # The password lives in the stack's .env file, which only admins can read.
+      POSTGRES_PASSWORD: \${POSTGRES_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+`,
+    env: () => `POSTGRES_PASSWORD=${crypto.randomUUID()}\n`,
+  },
+  {
+    id: 'uptime-kuma',
+    label: 'Uptime Kuma',
+    category: 'Monitoring',
+    icon: 'heartbeat',
+    homepage: 'https://uptime.kuma.pet',
+    tags: ['uptime', 'status page'],
+    overlap:
+      'Hearth has its own Monitors page and alerts. Install this only if you prefer Uptime Kuma.',
+    description: 'A friendly uptime checker with a status page.',
+    about:
+      'Checks addresses and ports on a schedule and shows a green/red status page you can share. Port 3001.',
+    name: 'uptime-kuma',
+    compose: `services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2.5.13
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'dozzle',
+    label: 'Dozzle',
+    category: 'Monitoring',
+    icon: 'terminal',
+    homepage: 'https://dozzle.dev',
+    tags: ['logs', 'docker'],
+    description: 'Reads every container log in one page, live.',
+    about:
+      'A tiny log viewer: it reads the Docker socket (read-only here) and shows every container’s output in the browser, with search and follow. Port 9999.',
+    name: 'dozzle',
+    compose: `services:
+  dozzle:
+    image: amir20/dozzle:v11.6.4
+    ports:
+      - "9999:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'grafana',
+    label: 'Grafana',
+    category: 'Monitoring',
+    icon: 'chart',
+    homepage: 'https://grafana.com',
+    tags: ['dashboards', 'charts'],
+    description: 'Charts and dashboards for numbers you collect.',
+    about:
+      'Draws dashboards from data sources such as Prometheus or its own database. It stores dashboards itself; you still need something to collect the numbers. Port 3003, with a generated admin password in the .env file.',
+    name: 'grafana',
+    compose: `services:
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=\${GRAFANA_PASSWORD}
+    ports:
+      - "3003:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  grafana-data:
+`,
+    env: () => `GRAFANA_PASSWORD=${crypto.randomUUID().slice(0, 16)}\n`,
+  },
+  {
+    id: 'pihole',
+    label: 'Pi-hole',
+    category: 'Network',
+    icon: 'shield',
+    homepage: 'https://pi-hole.net',
+    tags: ['dns', 'ad blocking'],
+    description: 'A DNS server for your whole network that blocks ads.',
+    about:
+      'Answers DNS for every device and drops known ad and tracker domains. Its admin page is on 8053. Point your router’s DNS at this machine when it works.',
+    requires: 'Port 53 must be free. The system resolver often holds it already.',
+    name: 'pihole',
+    compose: `services:
+  pihole:
+    image: pihole/pihole:2026.12.0
+    environment:
+      - TZ=Etc/UTC
+      - WEBPASSWORD: \${PIHOLE_PASSWORD}
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8053:80/tcp"
+    volumes:
+      - ./etc-pihole:/etc/pihole
+      - ./etc-dnsmasq:/etc/dnsmasq.d
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+`,
+    env: () => `PIHOLE_PASSWORD=${crypto.randomUUID().slice(0, 16)}\n`,
+  },
+  {
+    id: 'adguard-home',
+    label: 'AdGuard Home',
+    category: 'Network',
+    icon: 'shield',
+    homepage: 'https://adguard.com/adguard-home/overview.html',
+    tags: ['dns', 'ad blocking'],
+    description: 'The other well-known DNS ad blocker, with a setup wizard.',
+    about:
+      'A DNS server with filtering, per-client settings and a clean web UI. The first page is a setup wizard on port 3004; the DNS port is 53.',
+    requires: 'Port 53 must be free. The system resolver often holds it already.',
+    name: 'adguard-home',
+    compose: `services:
+  adguard:
+    image: adguard/adguardhome:v0.107.80
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "3004:3000/tcp"
+    volumes:
+      - ./work:/opt/adguardhome/work
+      - ./conf:/opt/adguardhome/conf
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'nginx-proxy-manager',
+    label: 'Nginx Proxy Manager',
+    category: 'Network',
+    icon: 'proxy',
+    homepage: 'https://nginxproxymanager.com',
+    tags: ['reverse proxy', 'tls', 'certificates'],
+    description: 'A web UI for a reverse proxy and its certificates.',
+    about:
+      'Puts a friendly page in front of nginx: add a hostname, point it at an app, and it fetches a Let’s Encrypt certificate. The admin page is on 8181 and needs ports 80 and 443.',
+    requires: 'Ports 80 and 443 must be free.',
+    name: 'npm',
+    compose: `services:
+  npm:
+    image: jc21/nginx-proxy-manager:2.17.1
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8181:81"
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'ntfy',
+    label: 'ntfy',
+    category: 'Notifications',
+    icon: 'bell',
+    homepage: 'https://ntfy.sh',
+    tags: ['notifications', 'push'],
+    description: 'Your own push server. Hearth can send its alerts to it.',
+    about:
+      'Publishes messages to a topic and delivers them to phone and desktop apps. Add it in Hearth’s Settings as an ntfy channel to get Hearth’s own alerts. Port 2586.',
+    name: 'ntfy',
+    compose: `services:
+  ntfy:
+    image: binwiederhier/ntfy:v2.38.4
+    command: serve
+    ports:
+      - "2586:80"
+    volumes:
+      - ./cache:/var/cache/ntfy
+      - ./config:/etc/ntfy
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'ollama-webui',
+    label: 'Ollama + Open WebUI',
+    category: 'AI',
+    icon: 'robot',
+    homepage: 'https://openwebui.com',
+    tags: ['ai', 'chat', 'llm'],
+    description: 'A local model server and a chat page in front of it.',
+    about:
+      'Ollama runs the models on this machine and Open WebUI is the chat page on port 3002. Models are downloaded on first use; a small one runs on a CPU, a good one wants a GPU.',
+    requires: 'A model download needs several GB of disk and a lot of memory.',
+    name: 'local-ai',
+    compose: `services:
+  ollama:
+    image: ollama/ollama:0.40.25
+    volumes:
+      - ./ollama:/root/.ollama
+    restart: unless-stopped
+  webui:
+    image: ghcr.io/open-webui/open-webui:v0.14.3
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    ports:
+      - "3002:8080"
+    volumes:
+      - ./webui:/app/backend/data
+    depends_on:
+      - ollama
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'memos',
+    label: 'Memos',
+    category: 'Home',
+    icon: 'book',
+    homepage: 'https://usememos.com',
+    tags: ['notes', 'journal'],
+    description: 'A fast, private place for short notes.',
+    about:
+      'A lightweight note and journal app: write a line, tag it, search later. Port 5230, data in ./data.',
+    name: 'memos',
+    compose: `services:
+  memos:
+    image: neosmemo/memos:26.11.3
+    ports:
+      - "5230:5230"
+    volumes:
+      - ./data:/var/opt/memos
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'freshrss',
+    label: 'FreshRSS',
+    category: 'Home',
+    icon: 'rss',
+    homepage: 'https://freshrss.org',
+    tags: ['rss', 'feed reader'],
+    description: 'A feed reader that keeps your subscriptions on your machine.',
+    about:
+      'Collects RSS and Atom feeds and reads them in a web page (port 8086) or in phone apps that speak the Google Reader API. It refreshes feeds on a schedule by itself.',
+    name: 'freshrss',
+    compose: `services:
+  freshrss:
+    image: freshrss/freshrss:1.31.0
+    environment:
+      - TZ=Etc/UTC
+      - CRON_MIN=*/20
+    ports:
+      - "8086:80"
+    volumes:
+      - ./data:/var/www/FreshRSS/data
+      - ./extensions:/var/www/FreshRSS/extensions
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'homarr',
+    label: 'Homarr',
+    category: 'Management',
+    icon: 'dashboard',
+    homepage: 'https://homarr.dev',
+    tags: ['dashboard', 'homepage'],
+    overlap:
+      'Hearth’s Home page is your dashboard. Install this only if you want a second one for links.',
+    description: 'A dashboard of tiles for everything on your network.',
+    about:
+      'A start page: icons and widgets for each app, with a search and simple integrations. Port 7575. Its encryption key is made fresh for each install.',
+    name: 'homarr',
+    compose: `services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:v2.17.1
+    environment:
+      - SECRET_ENCRYPTION_KEY=\${HOMARR_KEY}
+      - TZ=Etc/UTC
+    ports:
+      - "7575:7575"
+    volumes:
+      - ./appdata:/appdata
+    restart: unless-stopped
+`,
+    env: () => `HOMARR_KEY=${crypto.randomUUID().replaceAll('-', '')}\n`,
+  },
+  {
+    id: 'portainer',
+    label: 'Portainer',
+    category: 'Management',
+    icon: 'box',
+    homepage: 'https://www.portainer.io',
+    tags: ['docker', 'containers'],
+    overlap:
+      'Hearth already manages apps, stacks and containers. Install this only if you want a second tool for it.',
+    description: 'A well-known container manager. Its page is on 9443 (https).',
+    about:
+      'Lists and edits containers, images, volumes and networks from a web page. It needs the Docker socket, which is root-equivalent, so keep it on your own network.',
+    name: 'portainer',
+    compose: `services:
+  portainer:
+    image: portainer/portainer-ce:2.45.6
+    ports:
+      - "9443:9443"
+      - "8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/data
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'watchtower',
+    label: 'Watchtower',
+    category: 'Management',
+    icon: 'server',
+    homepage: 'https://containrrr.dev/watchtower',
+    tags: ['updates', 'docker'],
+    overlap:
+      'Hearth checks for new images and updates only when you ask. Watchtower updates on its own, which is the opposite choice.',
+    description: 'Recreates containers when a newer image appears.',
+    about:
+      'Polls the registry and restarts containers with new images at 04:00 each day, removing the old ones. Convenient, and exactly how a homelab ends up debugging a broken update on a Saturday.',
+    name: 'watchtower',
+    compose: `services:
+  watchtower:
+    image: containrrr/watchtower:1.7.1
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_SCHEDULE=0 0 4 * * *
+      - TZ=Etc/UTC
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+`,
+  },
+];
+
+export function templateById(id: string | null): StackTemplate | null {
+  return STACK_TEMPLATES.find((entry) => entry.id === id) ?? null;
+}
+
+/** The Select's grouped options, one group per category. */
+export function groupedTemplates(): { group: string; items: { value: string; label: string }[] }[] {
+  const groups = new Map<string, { value: string; label: string }[]>();
+  for (const template of STACK_TEMPLATES) {
+    const items = groups.get(template.category) ?? [];
+    items.push({ value: template.id, label: template.label });
+    groups.set(template.category, items);
+  }
+  return [...groups.entries()].map(([group, items]) => ({ group, items }));
+}
+
+/** What an entry will create, read from its own Compose file for the detail view. */
+export type TemplateSpecs = { services: string[]; ports: string[]; folders: string[] };
+
+export function specsOf(template: StackTemplate): TemplateSpecs {
+  const services: string[] = [];
+  const ports: string[] = [];
+  const folders: string[] = [];
+  let current: string | null = null;
+  for (const line of template.compose.split('\n')) {
+    const service = /^ {2}([A-Za-z0-9_.-]+):\s*$/.exec(line);
+    if (service?.[1]) {
+      current = service[1];
+      services.push(current);
+      continue;
+    }
+    if (current === null) continue;
+    const port = /^\s+- "?(\d{1,5}:\d{1,5}(?:\/(?:tcp|udp))?)"?\s*$/.exec(line);
+    if (port?.[1]) ports.push(port[1]);
+    const folder = /^\s+- (\.\/[^:]+):/.exec(line);
+    if (folder?.[1]) folders.push(folder[1]);
+  }
+  return { services, ports, folders };
+}

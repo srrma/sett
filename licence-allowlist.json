@@ -1,0 +1,24 @@
+{
+  "allowed": [
+    "0BSD",
+    "Apache-2.0",
+    "BlueOak-1.0.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unlicense",
+    "Zlib"
+  ],
+  "exceptions": [
+    {
+      "package": "cpu-features",
+      "reason": "Its package.json has no licence field, but its LICENSE file is MIT (Brian White). It is an optional native extra of ssh2 and is never used over the unix Docker socket.",
+      "reviewedBy": "audit/m6-senior-review",
+      "date": "2026-12-20"
+    }
+  ]
+}

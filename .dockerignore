@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+**/node_modules
+**/dist
+coverage
+test-results
+playwright-report
+*.log
+.DS_Store

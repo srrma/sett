@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/srrma/hearth/security
+    about: Report it privately, not as a public issue.
+  - name: Read the docs first
+    url: https://github.com/srrma/hearth#documentation
+    about: Install, backups, monitors and the common questions.

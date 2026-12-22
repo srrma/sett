@@ -1,0 +1,98 @@
+/*
+ * The Mantine defaults leave small text below WCAG AA on a white page:
+ * `dimmed` grey is 3.3:1, and the `light` badge/button variants use the
+ * primary colour at 10% opacity behind the same colour as text (3.1-4.0:1).
+ * These keep the same meaning with a readable pair. Mantine writes the
+ * variant variables inline on :root, so the override needs !important.
+ */
+:root[data-mantine-color-scheme='light'] {
+  --mantine-color-dimmed: var(--mantine-color-gray-7) !important;
+
+  --mantine-color-blue-light: var(--mantine-color-blue-0) !important;
+  --mantine-color-blue-light-color: var(--mantine-color-blue-9) !important;
+  --mantine-color-blue-light-hover: var(--mantine-color-blue-1) !important;
+
+  --mantine-color-green-light: var(--mantine-color-green-0) !important;
+  /* green-9 is still only 4.1:1 on green-0; this is two shades darker. */
+  --mantine-color-green-light-color: #1b5e20 !important;
+  --mantine-color-green-light-hover: var(--mantine-color-green-1) !important;
+
+  --mantine-color-yellow-light: var(--mantine-color-yellow-0) !important;
+  --mantine-color-yellow-light-color: var(--mantine-color-yellow-9) !important;
+  --mantine-color-yellow-light-hover: var(--mantine-color-yellow-1) !important;
+
+  --mantine-color-red-light: var(--mantine-color-red-0) !important;
+  --mantine-color-red-light-color: var(--mantine-color-red-9) !important;
+  --mantine-color-red-light-hover: var(--mantine-color-red-1) !important;
+
+  --mantine-color-gray-light: var(--mantine-color-gray-1) !important;
+  --mantine-color-gray-light-color: var(--mantine-color-gray-8) !important;
+  --mantine-color-gray-light-hover: var(--mantine-color-gray-2) !important;
+
+  --mantine-color-orange-light: var(--mantine-color-orange-0) !important;
+  /* orange-9 is still 4.0:1 on orange-0; this is darker. */
+  --mantine-color-orange-light-color: #a63b00 !important;
+}
+
+/* In dark mode the dimmed grey is 3.5:1 on a card; one step lighter reads. */
+:root[data-mantine-color-scheme='dark'] {
+  --mantine-color-dimmed: var(--mantine-color-dark-1) !important;
+  /* The blue light variant keeps a pale background in dark mode, so its
+     text is unreadable. A tinted dark background keeps the same meaning. */
+  --mantine-color-blue-light: rgba(77, 171, 247, 0.15) !important;
+  --mantine-color-blue-light-color: var(--mantine-color-blue-2) !important;
+  --mantine-color-blue-light-hover: rgba(77, 171, 247, 0.25) !important;
+}
+
+/* A thumb reaches the bottom of a phone, not the top bar. */
+.hearth-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hearth-mobile-nav {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 200;
+    height: 56px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--mantine-color-body);
+    border-top: 1px solid var(--mantine-color-default-border);
+  }
+
+  .hearth-main {
+    padding-bottom: 72px;
+  }
+}
+
+/* Motion is decoration here; people who ask for less get none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A step change is a small fade, never a jump. The reduce block above wins. */
+@media (prefers-reduced-motion: no-preference) {
+  .mantine-Stepper-content,
+  .hearth-in {
+    animation: hearth-in 150ms ease-out;
+  }
+}
+
+@keyframes hearth-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

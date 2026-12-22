@@ -1,0 +1,83 @@
+{
+  "$schema": "../template.schema.json",
+  "id": "valheim",
+  "name": "Valheim",
+  "blurb": "Viking survival in a procedurally built world. Co-op friendly.",
+  "vendor": "community-valheim-tools/valheim-server",
+  "docsUrl": "https://github.com/community-valheim-tools/valheim-server-docker",
+  "icon": "valheim",
+  "image": "ghcr.io/community-valheim-tools/valheim-server:1.4.1",
+  "memory": { "minMb": 2048, "defaultMb": 4096, "recommendedMb": 6144, "heapOverheadMb": 0 },
+  "ports": [
+    {
+      "name": "game",
+      "container": 2456,
+      "protocol": "udp",
+      "required": true,
+      "label": "Game port"
+    },
+    { "name": "query", "container": 2457, "protocol": "udp", "label": "Server query port" }
+  ],
+  "dataTarget": "/config",
+  "mounts": [{ "name": "server", "target": "/opt/valheim" }],
+  "tty": false,
+  "stdinOpen": false,
+  "stopGraceSeconds": 120,
+  "capabilities": {
+    "capAdd": ["sys_nice"],
+    "reason": "The server asks for a higher scheduling priority, which needs sys_nice.",
+    "extraHosts": []
+  },
+  "compose": {
+    "services": { "server": { "image": "${IMAGE}", "restart": "unless-stopped" } }
+  },
+  "env": [
+    { "key": "SERVER_NAME", "from": "answer:serverName" },
+    { "key": "WORLD_NAME", "from": "answer:worldName" },
+    { "key": "SERVER_PASS", "from": "answer:serverPass", "secret": true },
+    { "key": "SERVER_PUBLIC", "from": "answer:public" },
+    { "key": "SERVER_PORT", "value": "2456", "fixed": true }
+  ],
+  "console": { "mode": "log" },
+  "players": {
+    "method": "log",
+    "countRegex": "Connections (\\d+)",
+    "joinRegex": "Got connection SteamID",
+    "leaveRegex": "Closing socket"
+  },
+  "answers": [
+    {
+      "key": "serverName",
+      "type": "text",
+      "label": "Name in the server list",
+      "default": "A Hearth server",
+      "maxLength": 60
+    },
+    {
+      "key": "worldName",
+      "type": "text",
+      "label": "World name",
+      "default": "Hearth",
+      "maxLength": 40
+    },
+    {
+      "key": "serverPass",
+      "type": "text",
+      "label": "Password friends type to join",
+      "default": "",
+      "minLength": 5,
+      "maxLength": 40
+    },
+    {
+      "key": "public",
+      "type": "boolean",
+      "label": "Show in the public server list",
+      "default": false
+    }
+  ],
+  "notes": [
+    "The first start downloads about 1 GB from Steam, so it can take several minutes.",
+    "Valheim has no official remote console. The Console tab shows the server log, and stopping the server saves the world."
+  ],
+  "firstStartSeconds": 600
+}
