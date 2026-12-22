@@ -76,8 +76,7 @@ esac
 
 ARCH="$(uname -m)"
 case "$ARCH" in
-  x86_64|amd64) NODE_ARCH="x64" ;;
-  aarch64|arm64) NODE_ARCH="arm64" ;;
+  x86_64|amd64|aarch64|arm64) ;;
   *) fail "This processor ($ARCH) is not supported. Hearth runs on x86_64 and arm64." ;;
 esac
 
@@ -117,16 +116,6 @@ if command -v docker >/dev/null 2>&1; then
   systemctl enable --now docker >/dev/null 2>&1 || true
 fi
 
-# ---- Node -----------------------------------------------------------------
-
-NODE_MAJOR=0
-if command -v node >/dev/null 2>&1; then NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"; fi
-if [ "$NODE_MAJOR" -lt 22 ]; then
-  say "installing Node.js 22."
-  curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null
-  apt-get install -y -qq nodejs >/dev/null
-fi
-
 # ---- the hearth user and its folders ---------------------------------------
 
 if ! id hearth >/dev/null 2>&1; then
@@ -159,8 +148,8 @@ if [ -d "$WORK/package" ]; then
 elif [ ! -d "$WORK/app" ]; then
   fail "The bundle does not contain the Hearth app."
 fi
-[ -f "$WORK/app/apps/core/dist/index.js" ] || fail "The bundle has no built core."
-[ -d "$WORK/app/apps/web/dist" ] || fail "The bundle has no built web app."
+[ -x "$WORK/app/hearth" ] || fail "The bundle has no Hearth binary."
+[ -d "$WORK/app/web/dist" ] || fail "The bundle has no built web app."
 
 systemctl stop hearth >/dev/null 2>&1 || true
 rm -rf "$APP_DIR"
@@ -176,6 +165,7 @@ if [ ! -f "$ENV_FILE" ]; then
     echo "HEARTH_STACKS_DIR=$STACKS_DIR"
     echo "HEARTH_LISTEN=${LISTEN:-:$PORT}"
     echo "HEARTH_DOCKER_SOCKET=/var/run/docker.sock"
+    echo "HEARTH_WEB_ROOT=$APP_DIR/web/dist"
     echo "# Set HEARTH_TRUST_PROXY=true only behind a reverse proxy you control."
   } > "$ENV_FILE"
   chmod 0644 "$ENV_FILE"
@@ -198,7 +188,8 @@ Group=hearth
 SupplementaryGroups=docker
 WorkingDirectory=/opt/hearth/app
 EnvironmentFile=-/etc/hearth/hearth.env
-ExecStart=/usr/bin/node /opt/hearth/app/apps/core/dist/index.js
+Environment=HEARTH_WEB_ROOT=/opt/hearth/app/web/dist
+ExecStart=/opt/hearth/app/hearth
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true

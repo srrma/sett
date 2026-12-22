@@ -9,9 +9,12 @@ breaks when they are broken.
 ## What this is
 
 Hearth manages a homelab from one web page: host metrics, Docker apps, game servers, uptime
-checks. One Node process (`apps/core`) serves the UI and the API, and the same agent module
-runs either in-process (`mode: local`) or as `hearth-agent` on a remote machine. Stacks are
-directories on disk. SQLite is an index, not a source of truth.
+checks. One Go process (`cmd/hearth`) serves the UI and the API, and the same agent package
+(`internal/agent`) runs either in-process on the local host or as `hearth-agent` on a remote
+machine. Stacks are directories on disk. SQLite is an index, not a source of truth.
+
+The server is Go. The dashboard in `apps/web` is still the React/Vite app, built with pnpm
+and served as static files; it is the one part that needs Node.
 
 ```text
 browser ──HTTP/WS──▶ core ──unix socket──▶ docker (local)
@@ -22,18 +25,18 @@ browser ──HTTP/WS──▶ core ──unix socket──▶ docker (local)
 ## Commands
 
 ```bash
-pnpm install
-pnpm dev              # core + agent + web, with watch
-pnpm lint typecheck test
-pnpm build
+go build ./...        # the server and the agent
+go vet ./... && go test ./...
+pnpm install          # the dashboard's dependencies
+pnpm --filter @hearth/web build
 pnpm docs:check       # banned vocabulary + link check on the public pages
-pnpm e2e              # build, start a throwaway Hearth, run the Playwright suite
 pnpm licenses:check   # fail on a licence outside licence-allowlist.json
-pnpm licenses:write   # regenerate THIRD_PARTY_LICENSES.md
+pnpm exec playwright test -c e2e/playwright.go.config.ts   # against a running server
 ```
 
-Nothing is done until `pnpm lint typecheck test docs:check licenses:check` pass and the
-acceptance checks for the current piece of work were run and recorded.
+Nothing is done until `go vet ./... && go test ./...`, the dashboard build,
+`pnpm docs:check` and `pnpm licenses:check` pass and the acceptance checks for the current
+piece of work were run and recorded.
 
 Note: `pnpm licenses:check`, not `pnpm licenses check`. pnpm owns the bare `licenses`
 command, so the script is named with the colon.
@@ -42,9 +45,9 @@ command, so the script is named with the colon.
 
 Breaking any of these is a security or data-loss bug, not a style issue.
 
-1. **Every filesystem call goes through the scoped path guard** (`apps/agent/src/fs/guard.ts`).
-   No exceptions, including tests and internal tooling. Bypassing it is a remote file
-   disclosure bug.
+1. **Every filesystem call goes through the scoped path guard** (`internal/agent/fsguard`,
+   built on `os.Root`). No exceptions, including tests and internal tooling. Bypassing it is
+   a remote file disclosure bug.
 2. **Child processes take argument arrays.** Never interpolate into a shell string. A lint
    rule enforces this everywhere except `apps/agent/src/docker/compose.ts`, and that file is
    safe too.
@@ -68,14 +71,14 @@ Breaking any of these is a security or data-loss bug, not a style issue.
 
 | Contract                                | File                                                |
 | --------------------------------------- | --------------------------------------------------- |
-| REST, WebSocket frames, agent JSON-RPC  | `packages/shared/src/{api,ws,stream,rpc,errors}.ts` |
-| Metric sample shape                     | `packages/shared/src/metrics.ts`                    |
-| Game and app template format            | `packages/game-templates`                           |
+| REST, WebSocket frames, agent JSON-RPC  | `internal/wire`                                     |
+| Metric sample shape                     | `internal/wire/metrics.go`                          |
+| Game and app template format            | `internal/gametemplates`                            |
 | Security model and the path guard       | `docs/maintainers/architecture-notes.md`            |
-| SQL schema (the migration is the truth) | `apps/core/src/db/migrations/*.sql`, `db/schema.ts` |
+| SQL schema (the migration is the truth) | `internal/db/migrations/*.sql`                      |
 
-The wire changes in `packages/shared` first, then its callers. These schemas are the single
-source of the wire format: the same object validates an HTTP body, a WebSocket frame and an
+The wire changes in `internal/wire` first, then its callers. These types are the single
+source of the wire format: the same shape travels as an HTTP body, a WebSocket frame and an
 agent call. Never add a frame or a field in a caller only.
 
 ## Sharp edges (each of these has caused a real bug)
@@ -152,9 +155,9 @@ the contract, not this file:
 
 ## Definition of done
 
-1. `pnpm lint typecheck test docs:check licenses:check` green.
+1. `go vet ./... && go test ./...` green, the dashboard builds, `pnpm docs:check licenses:check` green.
 2. The acceptance checks for the work were executed and their output recorded.
-3. Wire, schema and template changes are reflected in `packages/shared` before the callers.
+3. Wire, schema and template changes are reflected in `internal/wire` before the callers.
 4. Public docs and `CHANGELOG.md` updated when user-visible behaviour changed.
 5. Failure paths have a plain-language message; the technical detail goes to the log.
 6. New non-trivial logic has a test; security-relevant logic has an adversarial test.

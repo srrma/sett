@@ -7,3 +7,7 @@ coverage/
 .DS_Store
 test-results/
 playwright-report/
+
+# Go build output
+/hearth
+/hearth-agent

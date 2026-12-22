@@ -11,27 +11,28 @@ Thanks for helping. This page is the short contract.
 ## Setting up
 
 ```bash
-pnpm install
-pnpm dev        # core + agent + web with hot reload
+pnpm install                      # the dashboard's dependencies
+pnpm --filter @hearth/web build    # the dashboard the Go server serves
+go run ./cmd/hearth                # the server
 ```
 
-You need Node 22 or newer and pnpm 12. Docker is needed for anything that talks to containers; the web app and the tests run without it.
+You need Go 1.27 or newer for the server, and Node 22 with pnpm 12 for the dashboard. Docker is needed for anything that talks to containers; the server and the Go tests run without it.
 
 ## The gate
 
 A change is done when this passes:
 
 ```bash
-pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm docs:check && pnpm licenses:check
+go vet ./... && go test ./... && pnpm --filter @hearth/web build && pnpm docs:check
 ```
 
-`pnpm e2e` runs the browser suite against a throwaway server when you touched a page.
+`pnpm exec playwright test -c e2e/playwright.go.config.ts` runs the browser suite against a running server when you touched a page.
 
 ## House rules
 
 - **Small commits.** One logical change each, in the imperative: `fix(games): stop a game before restoring`.
 - **Tests come with the change.** New branching logic, a parser, money, security or data writes need a test; security code needs an adversarial one.
-- **The wire format is a contract.** Change `packages/shared` first, then its callers.
+- **The wire format is a contract.** Change `internal/wire` first, then its callers.
 - **Migrations are forward-only.** Add a new numbered file; never edit an applied one.
 - **Plain words.** Every error a person can see is a sentence they can act on. The technical detail goes to the log.
 - **Never delete user data.** Removal moves data aside or leaves it.

@@ -122,12 +122,14 @@ func (c *Client) do(ctx context.Context, method, path string, query url.Values, 
 	if body != nil {
 		encoded, err := json.Marshal(body)
 		if err != nil {
+			cancel()
 			return nil, err
 		}
 		reader = strings.NewReader(string(encoded))
 	}
 	req, err := http.NewRequestWithContext(ctx, method, target, reader)
 	if err != nil {
+		cancel()
 		return nil, err
 	}
 	if body != nil {

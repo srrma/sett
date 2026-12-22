@@ -6,7 +6,7 @@ Debian or Ubuntu system you already have.
 [![CI](https://github.com/srrma/hearth/actions/workflows/ci.yml/badge.svg)](https://github.com/srrma/hearth/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/github/license/srrma/hearth)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/srrma/hearth?sort=semver)](https://github.com/srrma/hearth/releases)
-[![Node 22 or newer](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)](package.json)
+[![Go 1.27](https://img.shields.io/badge/go-1.27-00ADD8?logo=go&logoColor=white)](go.mod)
 [![pnpm 12](https://img.shields.io/badge/pnpm-12-f69220?logo=pnpm&logoColor=white)](package.json)
 
 ## What it does
@@ -39,12 +39,15 @@ password; there is no default one.
 Prefer containers? See [docs/install.md](docs/install.md) for the Compose file and the
 systemd setup.
 
-To run from source (any supported Node 22+ machine, including macOS for development):
+To run from source (Go 1.27+ for the server; Node 22+ and pnpm 12 for the dashboard):
 
 ```bash
-pnpm install && pnpm build
-HEARTH_DATA_DIR=~/.hearth/data HEARTH_STACKS_DIR=~/.hearth/stacks pnpm dev
+pnpm install && pnpm --filter @hearth/web build
+HEARTH_DATA_DIR=~/.hearth/data HEARTH_STACKS_DIR=~/.hearth/stacks go run ./cmd/hearth
 ```
+
+The Go server also runs on macOS for development, with a portable collector in
+place of the Linux `/proc` one.
 
 ## What you need
 
@@ -103,8 +106,8 @@ If an agent is doing this for you, [docs/ai](docs/ai/README.md) is the same docu
 ## Contributing
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: the
-project has one gate (`pnpm lint typecheck test build docs:check licenses:check`) and a
-short style contract.
+project has one gate (`go vet ./... && go test ./...`, the dashboard build, `pnpm docs:check`)
+and a short style contract.
 
 ## Licence
 

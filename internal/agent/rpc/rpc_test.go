@@ -82,11 +82,19 @@ func TestTimeoutFreesTheSlot(t *testing.T) {
 	waitFor(t, func() bool { return len(frames.snapshot()) == 2 })
 	close(release)
 	got := frames.snapshot()
-	if got[0]["id"].(float64) != 1 || got[1]["id"].(float64) != 2 {
+	byID := map[float64]map[string]any{}
+	for _, frame := range got {
+		byID[frame["id"].(float64)] = frame
+	}
+	if byID[1] == nil || byID[2] == nil {
 		t.Fatalf("frames = %+v", got)
 	}
-	if got[1]["result"] != "done" {
-		t.Fatalf("the queued request did not run: %+v", got[1])
+	if byID[2]["result"] != "done" {
+		t.Fatalf("the queued request did not run: %+v", byID[2])
+	}
+	errorBody, _ := byID[1]["error"].(map[string]any)
+	if errorBody["code"].(float64) != float64(UpstreamFailure) {
+		t.Fatalf("the slow request = %+v", byID[1])
 	}
 	dispatcher.Close()
 }

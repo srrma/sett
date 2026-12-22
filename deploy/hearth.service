@@ -14,7 +14,8 @@ Group=hearth
 SupplementaryGroups=docker
 WorkingDirectory=/opt/hearth/app
 EnvironmentFile=-/etc/hearth/hearth.env
-ExecStart=/usr/bin/node /opt/hearth/app/apps/core/dist/index.js
+Environment=HEARTH_WEB_ROOT=/opt/hearth/app/web/dist
+ExecStart=/opt/hearth/app/hearth
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true

@@ -4,6 +4,30 @@ Why the code looks like this. Read before "cleaning up" something that seems odd
 
 > Maintainer documentation. Not user-facing.
 
+## The server is Go now
+
+The server, the agent and the shared wire contract were rewritten in Go. The
+dashboard (`apps/web`) is still the React app and is served by the Go server as
+static files. The old TypeScript implementation is kept in `apps/core` and
+`apps/agent` for reference until the rewrite's parity review ends; the Go tree is
+the product from here on.
+
+| Concern | Go home |
+| --- | --- |
+| Server entry point | `cmd/hearth`, wiring in `internal/hub` |
+| Agent entry point | `cmd/hearth-agent`, link in `internal/agentlink` |
+| Agent work (collect, Docker, files, games, RPC) | `internal/agent` |
+| Domain services (hosts, apps, stacks, games, ops) | `internal/core` |
+| HTTP routes and WebSockets | `internal/httpapi` |
+| Wire contract | `internal/wire` |
+| SQL schema and migrations | `internal/db` |
+| Game templates | `internal/gametemplates` |
+
+Two deliberate clean-slate changes: the path guard is now thin request-side
+validation over `os.Root` (the OS enforces confinement, race-free on Linux), and
+backups are tar+zstd written in-process instead of shelling out to `tar`. Both
+keep the product's promises; neither loosens a boundary.
+
 ## The local agent is in-process, on purpose
 
 `apps/core` boots the agent module with `mode: 'local'`. The obvious alternative — run the
