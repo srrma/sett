@@ -40,12 +40,13 @@ type Hub struct {
 	DB     *sql.DB
 	URL    string
 
-	server  *httpapi.Server
-	http    *http.Server
-	cancel  context.CancelFunc
-	stops   []func()
-	closeMu sync.Mutex
-	closed  bool
+	server   *httpapi.Server
+	agentHub *httpapi.AgentHub
+	http     *http.Server
+	cancel   context.CancelFunc
+	stops    []func()
+	closeMu  sync.Mutex
+	closed   bool
 }
 
 const retentionInterval = time.Minute
@@ -165,13 +166,17 @@ func Start(ctx context.Context, options Options) (*Hub, error) {
 		}
 	}
 
+	agentHub := httpapi.NewAgentHub(httpapi.AgentHubOptions{
+		DB: conn, Events: events, Registry: registry, HubKey: hubKey, Logger: logger,
+	})
+	h.agentHub = agentHub
 	server := httpapi.New(&httpapi.App{
 		Config: cfg, DB: conn, SecretKey: secretKey, Metrics: metrics, Apps: apps,
 		Stacks: stacks, Games: games, Monitors: monitors, Alerts: alerts,
 		Notifications: notifications, Updates: updates, Jobs: jobs, Events: events,
 		Agent: localAgent, Registry: registry, HubKey: hubKey, Limiter: limiter,
 		Version: wire.Version, WebRoot: webRoot, InstallerPath: findInstaller(),
-		Logger: logger, AgentHub: &httpapi.AgentHub{},
+		Logger: logger, AgentHub: agentHub,
 	})
 	h.server = server
 
@@ -298,6 +303,9 @@ func (h *Hub) Close() error {
 	h.closed = true
 	h.closeMu.Unlock()
 
+	if h.agentHub != nil {
+		h.agentHub.CloseAll()
+	}
 	if h.cancel != nil {
 		h.cancel()
 	}

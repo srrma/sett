@@ -110,10 +110,9 @@ func (c *Client) do(ctx context.Context, method, path string, query url.Values, 
 	if timeout == 0 {
 		timeout = c.timeout
 	}
+	cancel := context.CancelFunc(func() {})
 	if timeout > 0 {
-		var cancel context.CancelFunc
 		ctx, cancel = context.WithTimeout(ctx, timeout)
-		defer cancel()
 	}
 	target := c.base + path
 	if len(query) > 0 {
@@ -136,6 +135,7 @@ func (c *Client) do(ctx context.Context, method, path string, query url.Values, 
 	}
 	resp, err := c.http.Do(req)
 	if err != nil {
+		cancel()
 		if ctx.Err() == context.DeadlineExceeded {
 			return nil, ErrDockerTimeout
 		}
@@ -144,9 +144,24 @@ func (c *Client) do(ctx context.Context, method, path string, query url.Values, 
 	if resp.StatusCode >= 400 && resp.StatusCode != http.StatusNotModified {
 		defer resp.Body.Close()
 		message := dockerMessage(resp)
+		cancel()
 		return nil, APIError{Status: resp.StatusCode, Message: message}
 	}
+	// The deadline covers reading the body, so it is cancelled when the
+	// caller closes it, not when this function returns.
+	resp.Body = &bodyWithCancel{ReadCloser: resp.Body, cancel: cancel}
 	return resp, nil
+}
+
+type bodyWithCancel struct {
+	io.ReadCloser
+	cancel context.CancelFunc
+}
+
+func (b *bodyWithCancel) Close() error {
+	err := b.ReadCloser.Close()
+	b.cancel()
+	return err
 }
 
 func dockerMessage(resp *http.Response) string {

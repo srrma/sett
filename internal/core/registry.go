@@ -85,7 +85,9 @@ func (r *HostRegistry) RegisterRemote(hostID string, client AgentClient) *HostSe
 	r.mu.Lock()
 	r.services[hostID] = entry
 	r.mu.Unlock()
-	_ = sampler.CollectNow(context.Background())
+	// Never block the connection's read loop: the first sample is a request
+	// over the same socket that only that loop can answer.
+	go func() { _ = sampler.CollectNow(context.Background()) }()
 	return entry
 }
 

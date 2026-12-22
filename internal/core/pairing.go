@@ -70,6 +70,32 @@ func FindPairingToken(db DB, token string, now int64) (*PairingTokenRow, error) 
 	return &row, nil
 }
 
+// FindPairingTokenByHash re-reads a token by its stored hash, so the agent
+// handshake can re-check it right before consuming it.
+func FindPairingTokenByHash(db DB, tokenHash string, now int64) (*PairingTokenRow, error) {
+	var (
+		row             PairingTokenRow
+		name, createdBy sql.NullString
+	)
+	err := db.QueryRow(
+		`SELECT token_hash, name, expires_at, created_at, created_by
+		 FROM pairing_tokens WHERE token_hash = ?`, tokenHash,
+	).Scan(&row.TokenHash, &name, &row.ExpiresAt, &row.CreatedAt, &createdBy)
+	if err == sql.ErrNoRows {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	row.Name = strPtr(name)
+	row.CreatedBy = strPtr(createdBy)
+	if row.ExpiresAt <= now {
+		_, _ = db.Exec(`DELETE FROM pairing_tokens WHERE token_hash = ?`, row.TokenHash)
+		return nil, nil
+	}
+	return &row, nil
+}
+
 // ConsumePairingToken is single use, made certain: false when the token was
 // already gone (used, or expired and cleaned up).
 func ConsumePairingToken(db DB, tokenHash string) (bool, error) {
