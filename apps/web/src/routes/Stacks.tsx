@@ -7,11 +7,12 @@ import {
   Stack,
   Table,
   Text,
+  TextInput,
   VisuallyHidden,
 } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 import type { StackSummary } from '@sett/shared';
 
@@ -28,6 +29,7 @@ export function Stacks() {
   const me = useMe();
   const { selected: host } = useSelectedHost();
   const stacks = useStacks(host?.id ?? null);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     if (setup.data?.needsAdmin) {
@@ -53,6 +55,10 @@ export function Stacks() {
 
   const canOperate = me.data?.permissions.canOperate ?? false;
   const updates = useUpdates();
+  const needle = search.trim().toLowerCase();
+  const visibleStacks = (stacks.data ?? []).filter((stack) =>
+    stack.name.toLowerCase().includes(needle),
+  );
   const stacksWithUpdates = new Set(
     (updates.data?.all ?? [])
       .filter((check) => check.updateAvailable)
@@ -76,11 +82,20 @@ export function Stacks() {
           <div>
             <h1 className="sett-page-title">Stacks</h1>
           </div>
-          {canOperate ? (
-            <Button component={Link} to="/stacks/new">
-              New stack
-            </Button>
-          ) : null}
+          <Group gap="sm">
+            <TextInput
+              placeholder="Search stacks"
+              value={search}
+              onChange={(event) => setSearch(event.currentTarget.value)}
+              aria-label="Search stacks"
+              w={220}
+            />
+            {canOperate ? (
+              <Button component={Link} to="/stacks/new">
+                New stack
+              </Button>
+            ) : null}
+          </Group>
         </Group>
 
         {stacks.isError ? (
@@ -113,7 +128,7 @@ export function Stacks() {
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
-                {stacks.data.map((stack) => (
+                {visibleStacks.map((stack) => (
                   <Table.Tr key={stack.id}>
                     <Table.Td>
                       <Group gap="xs">
@@ -178,6 +193,12 @@ export function Stacks() {
               </Table.Tbody>
             </Table>
           </Table.ScrollContainer>
+        ) : null}
+
+        {!stacks.isLoading && !stacks.isError && (stacks.data?.length ?? 0) > 0 && visibleStacks.length === 0 ? (
+          <Text size="sm" c="dimmed">
+            No stack matches "{search.trim()}".
+          </Text>
         ) : null}
 
         {!stacks.isLoading && !stacks.isError && stacks.data?.length === 0 ? (
