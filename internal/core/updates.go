@@ -271,7 +271,7 @@ func rollbackToWire(row *rollbackRow) wire.Rollback {
 	}
 }
 
-func (s *UpdateService) checks() ([]wire.ImageCheck, error) {
+func (s *UpdateService) Checks() ([]wire.ImageCheck, error) {
 	rows, err := s.db.Query(`SELECT stack_id, service, image, local_digest, remote_digest, update_available, pinned, note, checked_at FROM image_checks`)
 	if err != nil {
 		return nil, err
@@ -293,7 +293,7 @@ func (s *UpdateService) checks() ([]wire.ImageCheck, error) {
 }
 
 func (s *UpdateService) Summary() ([]wire.ImageCheck, error) {
-	all, err := s.checks()
+	all, err := s.Checks()
 	if err != nil {
 		return nil, err
 	}
@@ -396,7 +396,7 @@ func (s *UpdateService) CheckStack(ctx context.Context, stackID string) ([]wire.
 		}
 		seen[service] = true
 	}
-	existing, err := s.checks()
+	existing, err := s.Checks()
 	if err != nil {
 		return nil, err
 	}
@@ -407,7 +407,7 @@ func (s *UpdateService) CheckStack(ctx context.Context, stackID string) ([]wire.
 			}
 		}
 	}
-	current, err := s.checks()
+	current, err := s.Checks()
 	if err != nil {
 		return nil, err
 	}

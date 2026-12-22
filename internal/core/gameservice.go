@@ -351,7 +351,7 @@ func (s *GameService) rconTarget(game *gameRow) (games.RconTarget, error) {
 	return games.RconTarget{Transport: "socket", Host: host, Port: *game.RconPort, Password: password}, nil
 }
 
-func (s *GameService) stackForGame(gameID string) *stackRow {
+func (s *GameService) StackForGame(gameID string) *stackRow {
 	var stackID string
 	if err := s.db.QueryRow(`SELECT stack_id FROM games WHERE id = ?`, gameID).Scan(&stackID); err != nil {
 		return nil
