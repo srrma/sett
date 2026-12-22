@@ -24,13 +24,14 @@ test('first run creates the owner account', async ({ page }) => {
   await page.locator('input[type=password]').nth(1).fill(OWNER.password);
   await page.getByRole('button', { name: 'Create account and continue' }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator('h1', { hasText: 'Hearth' })).toBeVisible();
+  await expect(page.getByRole('main').getByText('Overview', { exact: true })).toBeVisible();
+  await expect(page.locator('h1')).toBeVisible();
 });
 
 test('signs in and moves between pages', async ({ page }) => {
   await signIn(page);
-  await page.getByRole('link', { name: 'Games' }).click();
-  await expect(page.getByRole('heading', { name: 'Games' })).toBeVisible();
+  await page.getByRole('link', { name: 'Game servers' }).click();
+  await expect(page.getByRole('heading', { name: 'Game servers' })).toBeVisible();
   await page.getByRole('link', { name: 'Machines' }).click();
   await expect(page.getByRole('heading', { name: 'Machines' })).toBeVisible();
 });
@@ -64,5 +65,5 @@ test('a phone gets the bottom bar', async ({ page }) => {
   await signIn(page);
   await expect(page.locator('.hearth-mobile-nav')).toBeVisible();
   await page.getByRole('link', { name: 'Games' }).last().click();
-  await expect(page.getByRole('heading', { name: 'Games' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Game servers' })).toBeVisible();
 });

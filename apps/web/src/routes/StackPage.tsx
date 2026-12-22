@@ -12,7 +12,6 @@ import {
   Table,
   Tabs,
   Text,
-  Title,
 } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useBlocker, useNavigate, useParams } from '@tanstack/react-router';
@@ -231,7 +230,7 @@ export function StackPage() {
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
             <Group gap="xs">
-              <Title order={2}>{stack.name}</Title>
+              <h1 className="hearth-page-title">{stack.name}</h1>
               {stack.source === 'imported' ? (
                 <Badge variant="light" color="yellow">
                   Imported

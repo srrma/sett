@@ -9,7 +9,6 @@ import {
   Table,
   Text,
   TextInput,
-  Title,
   VisuallyHidden,
 } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
@@ -77,7 +76,10 @@ export function Machines() {
     <Shell>
       <Stack gap="md">
         <Group justify="space-between">
-          <Title order={2}>Machines</Title>
+          <div>
+            <h1 className="hearth-page-title">Machines</h1>
+            <div className="hearth-page-lede">This computer and any others you have added.</div>
+          </div>
           {canAdmin ? <Button onClick={() => setAdding(true)}>Add machine</Button> : null}
         </Group>
 

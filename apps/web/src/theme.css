@@ -1,10 +1,31 @@
 /*
- * The Mantine defaults leave small text below WCAG AA on a white page:
- * `dimmed` grey is 3.3:1, and the `light` badge/button variants use the
- * primary colour at 10% opacity behind the same colour as text (3.1-4.0:1).
- * These keep the same meaning with a readable pair. Mantine writes the
- * variant variables inline on :root, so the override needs !important.
+ * Hearth's visual language.
+ *
+ * One warm neutral surface, one ember accent, and semantic status colours that
+ * mean the same thing everywhere: green is running, amber is degraded, red is
+ * down, grey is unknown. Numbers use tabular figures so two readings of the
+ * same metric line up.
+ *
+ * The Mantine overrides at the top exist because the defaults leave small text
+ * below WCAG AA on a white page: `dimmed` grey is 3.3:1, and the `light`
+ * badge/button variants use the primary colour at 10% opacity behind the same
+ * colour as text. Mantine writes the variant variables inline on :root, so
+ * those overrides need !important.
  */
+
+:root {
+  --hearth-radius: 12px;
+  --hearth-radius-sm: 8px;
+  --hearth-sidebar-width: 248px;
+  --hearth-header-height: 56px;
+  --hearth-content-max: 1240px;
+  --hearth-font:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --hearth-mono: ui-monospace, 'SF Mono', SFMono-Regular, 'Cascadia Mono', Menlo, Consolas,
+    monospace;
+}
+
 :root[data-mantine-color-scheme='light'] {
   --mantine-color-dimmed: var(--mantine-color-gray-7) !important;
 
@@ -12,8 +33,11 @@
   --mantine-color-blue-light-color: var(--mantine-color-blue-9) !important;
   --mantine-color-blue-light-hover: var(--mantine-color-blue-1) !important;
 
+  --mantine-color-orange-light: var(--mantine-color-orange-0) !important;
+  --mantine-color-orange-light-color: #8a3300 !important;
+  --mantine-color-orange-light-hover: var(--mantine-color-orange-1) !important;
+
   --mantine-color-green-light: var(--mantine-color-green-0) !important;
-  /* green-9 is still only 4.1:1 on green-0; this is two shades darker. */
   --mantine-color-green-light-color: #1b5e20 !important;
   --mantine-color-green-light-hover: var(--mantine-color-green-1) !important;
 
@@ -29,20 +53,372 @@
   --mantine-color-gray-light-color: var(--mantine-color-gray-8) !important;
   --mantine-color-gray-light-hover: var(--mantine-color-gray-2) !important;
 
-  --mantine-color-orange-light: var(--mantine-color-orange-0) !important;
-  /* orange-9 is still 4.0:1 on orange-0; this is darker. */
-  --mantine-color-orange-light-color: #a63b00 !important;
+  --hearth-surface: #ffffff;
+  --hearth-canvas: #f7f5f2;
+  --hearth-border: #e7e2db;
+  --hearth-border-strong: #d6cfc5;
+  --hearth-ink: #1f1b16;
+  --hearth-ink-dim: #6b645b;
+  --hearth-accent: #d9480f;
+  --hearth-accent-soft: #fff0e6;
+  --hearth-nav-hover: #f1ede7;
+  --hearth-nav-active: #fbe9dc;
+  --hearth-ok: #2f7d4f;
+  --hearth-warn: #b7791f;
+  --hearth-bad: #c92a2a;
+  --hearth-idle: #8a847c;
+  --hearth-shadow: 0 1px 2px rgba(31, 27, 22, 0.05);
 }
 
-/* In dark mode the dimmed grey is 3.5:1 on a card; one step lighter reads. */
 :root[data-mantine-color-scheme='dark'] {
   --mantine-color-dimmed: var(--mantine-color-dark-1) !important;
-  /* The blue light variant keeps a pale background in dark mode, so its
-     text is unreadable. A tinted dark background keeps the same meaning. */
   --mantine-color-blue-light: rgba(77, 171, 247, 0.15) !important;
   --mantine-color-blue-light-color: var(--mantine-color-blue-2) !important;
   --mantine-color-blue-light-hover: rgba(77, 171, 247, 0.25) !important;
+  --mantine-color-orange-light: rgba(255, 146, 43, 0.14) !important;
+  --mantine-color-orange-light-color: var(--mantine-color-orange-3) !important;
+  --mantine-color-orange-light-hover: rgba(255, 146, 43, 0.22) !important;
+
+  --hearth-surface: #1d1a17;
+  --hearth-canvas: #141210;
+  --hearth-border: #2f2a25;
+  --hearth-border-strong: #413a33;
+  --hearth-ink: #f0ece6;
+  --hearth-ink-dim: #a8a199;
+  --hearth-accent: #ff922b;
+  --hearth-accent-soft: #2a1d12;
+  --hearth-nav-hover: #262119;
+  --hearth-nav-active: #2d2115;
+  --hearth-ok: #51cf66;
+  --hearth-warn: #f0b429;
+  --hearth-bad: #ff6b6b;
+  --hearth-idle: #8f8a83;
+  --hearth-shadow: none;
 }
+
+html,
+body {
+  background: var(--hearth-canvas);
+}
+
+body {
+  font-family: var(--hearth-font);
+}
+
+/* ---- shell ------------------------------------------------------------- */
+
+.hearth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  padding: 4px 2px;
+}
+
+.hearth-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(140deg, #ff922b, #d9480f 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  flex: none;
+}
+
+.hearth-brand-name {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-size: 17px;
+  line-height: 1.1;
+}
+
+.hearth-brand-sub {
+  font-size: 11px;
+  color: var(--hearth-ink-dim);
+  line-height: 1.2;
+}
+
+.hearth-nav-group {
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--hearth-ink-dim);
+  padding: 0 10px;
+  margin: 14px 0 6px;
+}
+
+.hearth-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--hearth-radius-sm);
+  color: var(--hearth-ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+
+.hearth-nav-link:hover {
+  background: var(--hearth-nav-hover);
+}
+
+.hearth-nav-link[data-active='true'] {
+  background: var(--hearth-nav-active);
+  color: var(--hearth-accent);
+  font-weight: 600;
+}
+
+.hearth-nav-link svg {
+  flex: none;
+}
+
+.hearth-nav-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 650;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--hearth-accent-soft);
+  color: var(--hearth-accent);
+}
+
+.hearth-nav-footer {
+  border-top: 1px solid var(--hearth-border);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.hearth-host-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--hearth-radius-sm);
+  border: 1px solid var(--hearth-border);
+  background: var(--hearth-surface);
+  color: var(--hearth-ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.hearth-host-button:hover {
+  border-color: var(--hearth-border-strong);
+}
+
+.hearth-host-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hearth-host-kind {
+  font-size: 11px;
+  color: var(--hearth-ink-dim);
+  line-height: 1.2;
+}
+
+/* ---- page furniture ---------------------------------------------------- */
+
+.hearth-page {
+  width: 100%;
+  max-width: var(--hearth-content-max);
+  margin: 0 auto;
+}
+
+.hearth-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.hearth-page-title {
+  font-size: 24px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.hearth-page-lede {
+  color: var(--hearth-ink-dim);
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+
+.hearth-card {
+  background: var(--hearth-surface);
+  border: 1px solid var(--hearth-border);
+  border-radius: var(--hearth-radius);
+  box-shadow: var(--hearth-shadow);
+}
+
+.hearth-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hearth-border);
+}
+
+.hearth-card-title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.hearth-kpi-label {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--hearth-ink-dim);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hearth-kpi-value {
+  font-size: 26px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hearth-kpi-note {
+  font-size: 12px;
+  color: var(--hearth-ink-dim);
+}
+
+.hearth-metric-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.hearth-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hearth-border);
+}
+
+.hearth-row:last-child {
+  border-bottom: none;
+}
+
+.hearth-row:hover {
+  background: color-mix(in srgb, var(--hearth-surface) 88%, var(--hearth-ink) 4%);
+}
+
+.hearth-row-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.hearth-row-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 560;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hearth-row-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--hearth-ink-dim);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hearth-empty {
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--hearth-ink-dim);
+  font-size: 13.5px;
+}
+
+.hearth-empty-title {
+  color: var(--hearth-ink);
+  font-weight: 600;
+  font-size: 14.5px;
+  margin-bottom: 4px;
+}
+
+.hearth-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+  background: var(--hearth-idle);
+}
+
+.hearth-dot[data-state='online'],
+.hearth-dot[data-state='up'],
+.hearth-dot[data-state='running'] {
+  background: var(--hearth-ok);
+}
+
+.hearth-dot[data-state='degraded'],
+.hearth-dot[data-state='starting'],
+.hearth-dot[data-state='pending'] {
+  background: var(--hearth-warn);
+}
+
+.hearth-dot[data-state='offline'],
+.hearth-dot[data-state='down'],
+.hearth-dot[data-state='exited'],
+.hearth-dot[data-state='crashed'] {
+  background: var(--hearth-bad);
+}
+
+.hearth-dot[data-state='unknown'] {
+  background: var(--hearth-idle);
+}
+
+.hearth-dot-pulse {
+  animation: hearth-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hearth-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(81, 207, 102, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(81, 207, 102, 0);
+  }
+}
+
+.hearth-tile-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.hearth-tile-link:hover .hearth-card {
+  border-color: var(--hearth-border-strong);
+}
+
+/* ---- responsive -------------------------------------------------------- */
 
 /* A thumb reaches the bottom of a phone, not the top bar. */
 .hearth-mobile-nav {
@@ -57,14 +433,20 @@
     z-index: 200;
     height: 56px;
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--mantine-color-body);
-    border-top: 1px solid var(--mantine-color-default-border);
+    background: var(--hearth-surface);
+    border-top: 1px solid var(--hearth-border);
   }
 
   .hearth-main {
-    padding-bottom: 72px;
+    padding-bottom: 72px !important;
+  }
+
+  .hearth-page-title {
+    font-size: 20px;
   }
 }
+
+/* ---- motion ------------------------------------------------------------ */
 
 /* Motion is decoration here; people who ask for less get none. */
 @media (prefers-reduced-motion: reduce) {

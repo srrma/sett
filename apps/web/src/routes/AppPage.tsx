@@ -11,7 +11,6 @@ import {
   Table,
   Tabs,
   Text,
-  Title,
 } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
@@ -146,7 +145,7 @@ export function AppPage() {
 
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
-            <Title order={2}>{app.displayName ?? app.name}</Title>
+            <h1 className="hearth-page-title">{app.displayName ?? app.name}</h1>
             <Group gap="sm">
               <StatusDot state={status.state} label={status.label} />
               <Text size="sm" c="dimmed">

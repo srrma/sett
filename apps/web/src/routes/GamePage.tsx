@@ -19,7 +19,6 @@ import {
   Tabs,
   Text,
   TextInput,
-  Title,
   Tooltip,
   VisuallyHidden,
 } from '@mantine/core';
@@ -199,7 +198,7 @@ export function GamePage() {
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
             <Group gap="xs">
-              <Title order={2}>{game.name}</Title>
+              <h1 className="hearth-page-title">{game.name}</h1>
               <Badge
                 variant="light"
                 color={running ? 'green' : game.state === 'starting' ? 'blue' : 'gray'}

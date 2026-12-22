@@ -15,7 +15,6 @@ import {
   Table,
   Text,
   TextInput,
-  Title,
   Tooltip,
   VisuallyHidden,
 } from '@mantine/core';
@@ -267,7 +266,7 @@ export function Settings() {
     <Shell>
       <Stack gap="lg">
         <div>
-          <Title order={2}>Settings</Title>
+          <h1 className="hearth-page-title">Settings</h1>
           <Text size="sm" c="dimmed">
             Where Hearth sends what it tells you.
           </Text>

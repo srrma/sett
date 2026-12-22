@@ -8,7 +8,6 @@ import {
   SimpleGrid,
   Stack,
   Text,
-  Title,
 } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
@@ -16,8 +15,9 @@ import { useEffect, type ReactNode } from 'react';
 
 import type { GameSummary } from '@hearth/shared';
 
-import { useGames, useHosts, useMe, useSetupStatus } from '../api/queries';
+import { useGames, useMe, useSetupStatus } from '../api/queries';
 import { Shell } from '../components/Shell';
+import { useSelectedHost } from '../host-context';
 import { StatusDot } from '../components/StatusDot';
 import { useEventBus } from '../hooks/useEventBus';
 
@@ -39,8 +39,7 @@ export function Games() {
   const queryClient = useQueryClient();
   const setup = useSetupStatus();
   const me = useMe();
-  const hosts = useHosts();
-  const host = hosts.data?.[0] ?? null;
+  const { selected: host } = useSelectedHost();
   const games = useGames(host?.id ?? null);
 
   useEffect(() => {
@@ -79,7 +78,10 @@ export function Games() {
     <Shell>
       <Stack gap="md">
         <Group justify="space-between">
-          <Title order={2}>Games</Title>
+          <div>
+            <h1 className="hearth-page-title">Game servers</h1>
+            <div className="hearth-page-lede">Managed servers with their console, files and backups.</div>
+          </div>
           {canOperate ? (
             <Button component={Link} to="/games/new">
               New game server

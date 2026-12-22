@@ -5,17 +5,28 @@ import { RouterProvider, createRootRoute, createRoute, createRouter } from '@tan
 import { lazy, Suspense, type ComponentType, type ReactElement } from 'react';
 
 import { AdvancedProvider } from './advanced';
+import { HostProvider } from './host-context';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { queryClient } from './query-client';
 import { Home } from './routes/Home';
 
 const theme = createTheme({
-  primaryColor: 'blue',
-  // Mantine's default shade 6 is only 3.6:1 against white, below WCAG AA
-  // for button labels; shade 8 clears it in both schemes.
-  primaryShade: 8,
-  fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+  // Ember: the one accent, warm enough to belong to the name and dark enough
+  // for white button labels to clear WCAG AA.
+  primaryColor: 'orange',
+  primaryShade: { light: 8, dark: 7 },
+  fontFamily:
+    "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif",
   defaultRadius: 'md',
+  headings: { fontWeight: '650' },
+  components: {
+    Card: { defaultProps: { radius: 'md', withBorder: true } },
+    Paper: { defaultProps: { radius: 'md' } },
+    Button: { defaultProps: { radius: 'md' } },
+    Badge: { defaultProps: { radius: 'sm' } },
+    Table: { defaultProps: { verticalSpacing: 'sm', highlightOnHover: true } },
+    Modal: { defaultProps: { radius: 'md' } },
+  },
 });
 
 /**
@@ -175,9 +186,11 @@ export function App() {
       <Notifications />
       <AdvancedProvider>
         <QueryClientProvider client={queryClient}>
-          <AppErrorBoundary>
-            <RouterProvider router={router} />
-          </AppErrorBoundary>
+          <HostProvider>
+            <AppErrorBoundary>
+              <RouterProvider router={router} />
+            </AppErrorBoundary>
+          </HostProvider>
         </QueryClientProvider>
       </AdvancedProvider>
     </MantineProvider>

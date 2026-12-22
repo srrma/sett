@@ -196,7 +196,7 @@ export function MachinePage() {
 
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
-            <Title order={2}>{detail.name}</Title>
+            <h1 className="hearth-page-title">{detail.name}</h1>
             <Group gap="sm">
               <StatusDot state={dotState(detail.status)} />
               <Text size="sm" c="dimmed">

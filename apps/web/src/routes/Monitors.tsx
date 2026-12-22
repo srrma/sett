@@ -19,7 +19,6 @@ import {
   Tabs,
   Text,
   TextInput,
-  Title,
   Tooltip,
   VisuallyHidden,
 } from '@mantine/core';
@@ -279,7 +278,7 @@ export function Monitors() {
       <Stack gap="lg">
         <Group justify="space-between">
           <div>
-            <Title order={2}>Monitors</Title>
+            <h1 className="hearth-page-title">Monitors</h1>
             <Text size="sm" c="dimmed">
               Checks that run on a schedule, the alerts they raise, and where those alerts go.
             </Text>

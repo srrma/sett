@@ -118,7 +118,7 @@ export function GettingStarted() {
       <Stack gap="xs">
         {steps.map((step) => (
           <Group key={step.id} justify="space-between" wrap="nowrap" gap="sm">
-            <Group gap="sm" wrap="nowrap">
+            <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
               <ThemeIcon
                 size="sm"
                 radius="xl"
@@ -128,7 +128,7 @@ export function GettingStarted() {
               >
                 {step.done ? <IconCheck size={12} /> : <IconCircle size={12} />}
               </ThemeIcon>
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <Text size="sm" td={step.done ? 'line-through' : undefined}>
                   {step.label}
                 </Text>
@@ -145,6 +145,7 @@ export function GettingStarted() {
               <Button
                 size="compact-xs"
                 variant="default"
+                style={{ flex: 'none' }}
                 onClick={() => void navigate({ to: step.to })}
               >
                 Start

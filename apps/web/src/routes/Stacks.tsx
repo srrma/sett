@@ -7,7 +7,6 @@ import {
   Stack,
   Table,
   Text,
-  Title,
   VisuallyHidden,
 } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
@@ -16,8 +15,9 @@ import { useEffect, type ReactNode } from 'react';
 
 import type { StackSummary } from '@hearth/shared';
 
-import { useHosts, useMe, useSetupStatus, useStacks, useUpdates } from '../api/queries';
+import { useMe, useSetupStatus, useStacks, useUpdates } from '../api/queries';
 import { Shell } from '../components/Shell';
+import { useSelectedHost } from '../host-context';
 import { TableSkeleton } from '../components/TableSkeleton';
 import { useEventBus } from '../hooks/useEventBus';
 
@@ -26,8 +26,7 @@ export function Stacks() {
   const queryClient = useQueryClient();
   const setup = useSetupStatus();
   const me = useMe();
-  const hosts = useHosts();
-  const host = hosts.data?.[0] ?? null;
+  const { selected: host } = useSelectedHost();
   const stacks = useStacks(host?.id ?? null);
 
   useEffect(() => {
@@ -74,7 +73,10 @@ export function Stacks() {
     <Shell>
       <Stack gap="md">
         <Group justify="space-between">
-          <Title order={2}>Stacks</Title>
+          <div>
+            <h1 className="hearth-page-title">Stacks</h1>
+            <div className="hearth-page-lede">Compose projects on disk, with their services and history.</div>
+          </div>
           {canOperate ? (
             <Button component={Link} to="/stacks/new">
               New stack

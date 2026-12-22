@@ -9,7 +9,6 @@ import {
   Table,
   Text,
   TextInput,
-  Title,
   Tooltip,
   VisuallyHidden,
 } from '@mantine/core';
@@ -22,13 +21,13 @@ import type { AppSummary } from '@hearth/shared';
 import {
   useAppAction,
   useApps,
-  useHosts,
   useMe,
   useSetupStatus,
   useUpdateApp,
   useUpdates,
 } from '../api/queries';
 import { Shell } from '../components/Shell';
+import { useSelectedHost } from '../host-context';
 import { TableSkeleton } from '../components/TableSkeleton';
 import { useAdvanced } from '../advanced';
 import { StatusDot } from '../components/StatusDot';
@@ -41,8 +40,7 @@ export function Apps() {
   const navigate = useNavigate();
   const setup = useSetupStatus();
   const me = useMe();
-  const hosts = useHosts();
-  const host = hosts.data?.[0] ?? null;
+  const { selected: host } = useSelectedHost();
   const apps = useApps(host?.id ?? null, true);
   const action = useAppAction();
   const [filter, setFilter] = useState<Filter>('all');
@@ -112,7 +110,10 @@ export function Apps() {
     <Shell>
       <Stack gap="md">
         <Group justify="space-between">
-          <Title order={2}>Apps</Title>
+          <div>
+            <h1 className="hearth-page-title">Apps</h1>
+            <div className="hearth-page-lede">Every container on this machine, grouped by the stack that made it.</div>
+          </div>
           <Group gap="sm">
             <TextInput
               placeholder="Search by name or version"
