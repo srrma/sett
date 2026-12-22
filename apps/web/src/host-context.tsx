@@ -40,7 +40,6 @@ export function HostProvider({ children }: { children: ReactNode }) {
       },
       isLoading: hosts.isLoading,
     }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [hosts.data, hosts.isLoading, selected, storedId],
   );
 
