@@ -3,6 +3,7 @@ package httpapi
 import (
 	"errors"
 	"net/http"
+	"strings"
 
 	"github.com/srrma/hearth/internal/agent/docker"
 	"github.com/srrma/hearth/internal/core"
@@ -20,6 +21,18 @@ func translateAgent(err error) error {
 	}
 	var dockerErr docker.APIError
 	if errors.As(err, &dockerErr) {
+		// Docker's own words for a taken host port, turned into the same code
+		// the stack pre-check uses instead of "Docker is not answering".
+		lower := strings.ToLower(dockerErr.Message)
+		for _, marker := range []string{"port is already allocated", "address already in use", "ports are not available"} {
+			if strings.Contains(lower, marker) {
+				return &APIError{
+					Status: http.StatusUnprocessableEntity, Code: "PORT_IN_USE",
+					Message: "A port this app needs is already used by another program. Stop that program or change the app's port.",
+					Detail:  dockerErr.Message,
+				}
+			}
+		}
 		switch dockerErr.Status {
 		case http.StatusNotFound:
 			return apiError(http.StatusNotFound, "APP_NOT_FOUND", "That app is not on this machine any more.")

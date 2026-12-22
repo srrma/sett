@@ -105,8 +105,9 @@ func failureFor(err error) *APIError {
 	}
 	var portInUse *core.PortInUseError
 	if errors.As(err, &portInUse) {
+		// 422 is the documented answer for PORT_IN_USE; the body names the port.
 		return &APIError{
-			Status: http.StatusConflict, Code: "PORT_IN_USE", Message: portInUse.Error(),
+			Status: http.StatusUnprocessableEntity, Code: "PORT_IN_USE", Message: portInUse.Error(),
 			Extra: map[string]any{"port": portInUse.Port, "protocol": portInUse.Protocol, "usedBy": portInUse.UsedBy},
 		}
 	}
