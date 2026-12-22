@@ -134,7 +134,7 @@ export function Setup() {
                         <Text size="sm" aria-hidden="true">
                           {check.ok ? '✓' : '!'}
                         </Text>
-                        <div>
+                        <div style={{ minWidth: 0, flex: 1 }}>
                           <Text size="sm" fw={500} c={check.ok ? undefined : 'orange'}>
                             {check.label}
                           </Text>
@@ -142,7 +142,11 @@ export function Setup() {
                             {check.detail}
                           </Text>
                           {check.fix ? (
-                            <Code block mt={4}>
+                            <Code
+                              block
+                              mt={4}
+                              style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+                            >
                               {check.fix}
                             </Code>
                           ) : null}
