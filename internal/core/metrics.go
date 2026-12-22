@@ -251,6 +251,14 @@ type sqlNullString struct {
 	valid bool
 }
 
+func (s sqlNullString) ptr() *string {
+	if !s.valid {
+		return nil
+	}
+	value := s.value
+	return &value
+}
+
 func (s *sqlNullString) Scan(src any) error {
 	switch value := src.(type) {
 	case nil:

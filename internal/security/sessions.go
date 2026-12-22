@@ -81,9 +81,15 @@ func DestroySession(db *sql.DB, token string) error {
 	return err
 }
 
+// Executor is the one method the retention sweep needs, so both *sql.DB and a
+// caller's own database interface can satisfy it.
+type Executor interface {
+	Exec(query string, args ...any) (sql.Result, error)
+}
+
 // DeleteExpiredSessions is the sweep the retention job runs, so expired rows
 // never accumulate.
-func DeleteExpiredSessions(db *sql.DB, now int64) (int64, error) {
+func DeleteExpiredSessions(db Executor, now int64) (int64, error) {
 	result, err := db.Exec(`DELETE FROM sessions WHERE expires_at < ?`, now)
 	if err != nil {
 		return 0, err

@@ -367,3 +367,6 @@ func defaultNowMs() int64 { return time.Now().UnixMilli() }
 func itoaInt(value int64) string { return strconv.FormatInt(value, 10) }
 
 func fmtFloat(value float64) string { return strconv.FormatFloat(value, 'f', -1, 64) }
+
+// trimNumber prints a number the way a person writes it: 90, 0.5, 33.3.
+func trimNumber(value float64) string { return strconv.FormatFloat(value, 'f', -1, 64) }
