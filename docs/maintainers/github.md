@@ -55,8 +55,7 @@ visibility is changed in the package settings page.
 - CI runs the Go server job and the dashboard job separately; the dashboard tests do not
   need the server, and the server tests do not need Node.
 - The licence notice has to stay platform-neutral (`scripts/licenses.ts` filters one-platform
-  optional binaries), or the check passes on one OS and fails on the other. The Go module
-  licences are in `THIRD_PARTY_LICENSES_GO.md` by hand: the JS generator does not walk Go
-  modules.
+  optional binaries), or the check passes on one OS and fails on the other. The same script
+  appends the Go modules, so a dependency change on either side is one `pnpm licenses:write`.
 - Dependabot opens grouped minor/patch updates; a major bump of the Node base image is
   ignored on purpose.
