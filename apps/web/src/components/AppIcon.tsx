@@ -35,6 +35,7 @@ import {
   siHomeassistant,
   siJellyfin,
   siNextcloud,
+  siNodered,
   siNginx,
   siNginxproxymanager,
   siNtfy,
@@ -46,6 +47,7 @@ import {
   siRadarr,
   siSonarr,
   siSyncthing,
+  siTraefikproxy,
   siUptimekuma,
   siVaultwarden,
   siWatchtower,
@@ -81,7 +83,11 @@ const BRAND: Record<string, BrandIcon> = {
   ntfy: siNtfy,
   freshrss: siFreshrss,
   homarr: siHomarr,
-  'ollama-webui': siOllama,
+  // Open WebUI has no logo in Simple Icons; its entry keeps the drawn robot,
+  // and plain Ollama gets the llama below.
+  ollama: siOllama,
+  'node-red': siNodered,
+  traefik: siTraefikproxy,
   portainer: siPortainer,
   watchtower: siWatchtower,
 };
