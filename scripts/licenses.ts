@@ -189,10 +189,13 @@ type GoModule = { module: string; licence: string; text: string };
 function goModules(): GoModule[] {
   const go = spawnSync('go', ['version'], { encoding: 'utf8' });
   if (go.status !== 0) return [];
+  // A fixed platform: the module graph differs on macOS and Linux (platform
+  // files), and the notice must be the same wherever it is generated. The
+  // shipped binaries are Linux.
   const listed = spawnSync(
     'go',
     ['list', '-deps', '-f', '{{with .Module}}{{.Path}}@{{.Version}}{{end}}', './cmd/sett', './cmd/sett-agent'],
-    { cwd: root, encoding: 'utf8' },
+    { cwd: root, encoding: 'utf8', env: { ...process.env, GOOS: 'linux', GOARCH: 'amd64', CGO_ENABLED: '0' } },
   );
   if (listed.status !== 0) return [];
   const cache = spawnSync('go', ['env', 'GOMODCACHE'], { cwd: root, encoding: 'utf8' }).stdout.trim();

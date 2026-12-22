@@ -315,7 +315,7 @@ type AppStats struct {
 type StackSource string
 
 const (
-	StackSourceSett   StackSource = "sett"
+	StackSourceSett     StackSource = "sett"
 	StackSourceImported StackSource = "imported"
 	StackSourceTemplate StackSource = "template"
 )
