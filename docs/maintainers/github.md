@@ -2,13 +2,10 @@
 
 State as of 2026-12-22:
 
-- Repository: `srrma/sett`, **private**, remote `origin` = `git@github.com:srrma/sett.git`.
-- `main` and the annotated tag `v0.1.0` are pushed.
-- The Release workflow ran on that tag: it published `ghcr.io/srrma/sett:0.1.0` and
-  `ghcr.io/srrma/sett-agent:0.1.0` and created the GitHub release `v0.1.0` with
-  `sett-0.1.0.tar.gz` attached.
-- The description and ten topics are set. `gh` is signed in as `srrma`. `gh` is signed in as the owner's account.
-- After the Go rewrite the Release workflow builds the Go binaries: the Sett image, the agent image (the `agent` target of the same Dockerfile) and a native bundle carrying one binary per architecture plus the web app.
+- Repository: `srrma/sett` (renamed from `srrma/hearth`), **private**, remote `origin` = `git@github.com:srrma/sett.git`.
+- `main` is pushed. `v0.1.0` was the TypeScript release; `v0.2.0` was the first Go/Sett release and `v0.2.1` its follow-up (container Docker CLI, Compose detection, installer preflight).
+- The Release workflow publishes `ghcr.io/srrma/sett` and `ghcr.io/srrma/sett-agent`, the native bundle `sett-<version>.tar.gz` with one server binary per architecture, and the per-architecture agent tarballs the agent installer downloads.
+- The description and topics are set. `gh` is signed in as `srrma`.
 
 Everything below that is a setting is still done by a person in the web page.
 

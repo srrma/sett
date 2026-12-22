@@ -2,6 +2,13 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.1 - 2026-12-22
+
+- The container image carries the Docker CLI and the Compose plugin, so a container install can run stack actions and onboarding reports the real Compose version instead of "Not found".
+- The local machine's Docker and Compose versions are detected instead of always being empty.
+- The installer refuses a host without systemd before creating anything, prints the address it actually listens on, and the uninstaller no longer leaks that error.
+- The Go third-party notice is generated for linux/amd64, the platform we ship, so it is the same file on every machine.
+
 ## 0.2.0 - 2026-12-22
 
 - **One repository, one product:** the TypeScript server and agent are gone; the Go server (`cmd/sett`), the agent (`cmd/sett-agent`) and the React dashboard are what remains. The SQLite schema, wire contract, secret formats and agent handshake are unchanged; the data directory, environment variables, cookies and service names moved from Hearth's to Sett's (`SETT_*`, `/var/lib/sett`, `sett.db`, `sett.service`), so an existing install's data is not picked up automatically.
