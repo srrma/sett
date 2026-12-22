@@ -30,9 +30,9 @@ import (
 type Options struct {
 	Config  config.Config
 	WebRoot *string
-	// Timers false stops the background jobs, for tests.
-	Timers bool
-	Logger *slog.Logger
+	// SkipTimers stops the background jobs, for tests.
+	SkipTimers bool
+	Logger     *slog.Logger
 }
 
 type Hub struct {
@@ -182,7 +182,7 @@ func Start(ctx context.Context, options Options) (*Hub, error) {
 	}
 	_ = sampler.CollectNow(runCtx)
 
-	if options.Timers {
+	if !options.SkipTimers {
 		h.stops = append(h.stops, apps.StartSync(runCtx, time.Minute, func(err error) {
 			logger.Warn("app list refresh failed", "err", err)
 		}))

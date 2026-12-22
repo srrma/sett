@@ -27,7 +27,7 @@ type rawContainer struct {
 		Type        string `json:"Type"`
 	} `json:"Ports"`
 	Labels  map[string]string `json:"Labels"`
-	Created int64             `json:"Created"`
+	Created createdTime       `json:"Created"`
 	Mounts  []struct {
 		Type        string `json:"Type"`
 		Name        string `json:"Name"`
@@ -54,6 +54,40 @@ type rawContainer struct {
 	} `json:"NetworkSettings"`
 	RepoDigests []string `json:"RepoDigests"`
 }
+
+// createdTime reads Docker's two spellings: unix seconds in the list
+// response, an RFC3339 date in inspect. Both become UTC milliseconds.
+type createdTime int64
+
+func (c *createdTime) UnmarshalJSON(data []byte) error {
+	text := string(data)
+	if text == "null" {
+		*c = 0
+		return nil
+	}
+	if len(text) > 0 && text[0] == '"' {
+		var value string
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		if parsed, err := time.Parse(time.RFC3339Nano, value); err == nil {
+			*c = createdTime(parsed.UnixMilli())
+			return nil
+		}
+		if seconds, err := strconv.ParseInt(value, 10, 64); err == nil {
+			*c = createdTime(seconds * 1000)
+		}
+		return nil
+	}
+	var seconds float64
+	if err := json.Unmarshal(data, &seconds); err != nil {
+		return err
+	}
+	*c = createdTime(int64(seconds * 1000))
+	return nil
+}
+
+func (c createdTime) Millis() int64 { return int64(c) }
 
 type rawContainerState struct {
 	Status    string `json:"Status"`
@@ -229,9 +263,8 @@ func mapSummary(raw *rawContainer) ContainerSummary {
 	if summary.Labels == nil {
 		summary.Labels = map[string]string{}
 	}
-	if raw.Created > 0 {
-		created := raw.Created * 1000
-		summary.CreatedAt = &created
+	if ms := raw.Created.Millis(); ms > 0 {
+		summary.CreatedAt = &ms
 	}
 	return summary
 }

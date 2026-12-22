@@ -788,9 +788,12 @@ func (s *StackService) startJob(ctx context.Context, row *stackRow, action strin
 	if action == "deploy" {
 		kind = "stack.deploy"
 	}
+	// The compose work outlives the HTTP request that asked for it: the job
+	// runs until it finishes, not until the browser stops waiting.
+	jobBase := context.WithoutCancel(ctx)
 	return s.jobs.Run(kind, func(jobCtx *JobContext) (map[string]any, error) {
 		defer release()
-		if err := s.runCompose(ctx, row, action, jobCtx); err != nil {
+		if err := s.runCompose(jobBase, row, action, jobCtx); err != nil {
 			return nil, err
 		}
 		if _, err := s.db.Exec(`UPDATE stacks SET updated_at = ? WHERE id = ?`, s.now(), row.ID); err != nil {
@@ -1167,16 +1170,17 @@ func (s *StackService) UpdateService(ctx context.Context, id, service string, me
 	if err != nil {
 		return wire.Job{}, err
 	}
+	jobBase := context.WithoutCancel(ctx)
 	job := s.jobs.Run("stack.update-service", func(jobCtx *JobContext) (map[string]any, error) {
 		defer release()
 		spec := s.composeSpec(row)
 		jobCtx.Line("Downloading the newest image for " + service)
-		pull := s.compose.Run(ctx, spec, []string{"pull", service}, composePullTimeout)
+		pull := s.compose.Run(jobBase, spec, []string{"pull", service}, composePullTimeout)
 		if !pull.OK {
 			return nil, &StackInvalid{Message: "The newest image could not be downloaded.", Detail: pull.Output + pull.Error}
 		}
 		jobCtx.Progress(0.6)
-		up := s.compose.Run(ctx, spec, []string{"up", "-d", service}, composeTimeout)
+		up := s.compose.Run(jobBase, spec, []string{"up", "-d", service}, composeTimeout)
 		if !up.OK {
 			return nil, &StackInvalid{Message: "The app could not be recreated with the newest image.", Detail: up.Output + up.Error}
 		}

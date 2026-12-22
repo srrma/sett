@@ -99,7 +99,7 @@ func (r *ComposeRunner) Run(ctx context.Context, spec ComposeSpec, verb []string
 		return ComposeResult{Error: err.Error()}
 	}
 	if err := cmd.Start(); err != nil {
-		return ComposeResult{Error: "The compose command could not be started."}
+		return ComposeResult{Error: "The compose command could not be started: " + err.Error()}
 	}
 	var readers sync.WaitGroup
 	readers.Add(2)
@@ -134,8 +134,10 @@ func (r *ComposeRunner) Run(ctx context.Context, spec ComposeSpec, verb []string
 	var exitErr *exec.ExitError
 	if errors.As(waitErr, &exitErr) {
 		result.Error = "The compose command exited with code " + strconv.Itoa(code) + "."
+	} else if waitErr != nil {
+		result.Error = "The compose command could not be started: " + waitErr.Error()
 	} else {
-		result.Error = "The compose command could not be started."
+		result.Error = "The compose command exited with code " + strconv.Itoa(code) + "."
 	}
 	return result
 }
