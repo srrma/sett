@@ -738,6 +738,215 @@ volumes:
     restart: unless-stopped
 `,
   },
+  {
+    id: 'jellyseerr',
+    label: 'Jellyseerr',
+    category: 'Media',
+    icon: 'tv',
+    homepage: 'https://github.com/fallenbagel/jellyseerr',
+    tags: ['media', 'requests', 'sonarr', 'radarr'],
+    description: 'Ask for a film or show and it lands in the right library.',
+    about:
+      'A request page for the people you share your media server with. Connect it to Sonarr and Radarr once and anyone can ask for a title; you approve or it goes straight through. The first page on port 5055 is a short setup wizard.',
+    requires: 'Sonarr or Radarr already running, to fetch what is asked for.',
+    name: 'jellyseerr',
+    compose: `services:
+  jellyseerr:
+    image: fallenbagel/jellyseerr:2.7
+    ports:
+      - "5055:5055"
+    environment:
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/app/config
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'node-red',
+    label: 'Node-RED',
+    category: 'Home',
+    icon: 'home',
+    homepage: 'https://nodered.org',
+    tags: ['automation', 'flows', 'iot', 'mqtt'],
+    description: 'Wire devices and services together by dragging blocks.',
+    about:
+      'A low-code automation editor: drag a trigger, a condition and an action onto a canvas and it runs them for you. It speaks MQTT, HTTP, Home Assistant and hundreds of other nodes, and keeps every flow in one folder you can back up.',
+    name: 'node-red',
+    compose: `services:
+  node-red:
+    image: nodered/node-red:4.1.20-20
+    ports:
+      - "1880:1880"
+    environment:
+      - TZ=Etc/UTC
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'gotify',
+    label: 'Gotify',
+    category: 'Notifications',
+    icon: 'bell',
+    homepage: 'https://gotify.net',
+    tags: ['push', 'notifications', 'android'],
+    description: 'Send yourself a push notification from anything.',
+    about:
+      'A small push server: create an app token, POST a message to it, and the Gotify app on your phone shows it. Hearth can use it as a notification channel, and so can any script or container that can make an HTTP call.',
+    name: 'gotify',
+    compose: `services:
+  gotify:
+    image: gotify/server:3.2.0
+    ports:
+      - "8070:80"
+    environment:
+      - TZ=Etc/UTC
+      - GOTIFY_DEFAULTUSER_PASS=\${GOTIFY_ADMIN_PASSWORD}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+`,
+    env: () => `GOTIFY_ADMIN_PASSWORD=${crypto.randomUUID().slice(0, 16)}
+`,
+  },
+  {
+    id: 'dockge',
+    label: 'Dockge',
+    category: 'Management',
+    icon: 'box',
+    homepage: 'https://github.com/louislam/dockge',
+    tags: ['compose', 'docker', 'stacks'],
+    overlap:
+      'Hearth already creates, deploys and edits Compose stacks. Install Dockge only if you want a second, simpler editor on the side.',
+    description: 'A tidy Compose stack editor with a file view.',
+    about:
+      'Lists your Compose projects, lets you start and stop them and edits their files in place. It mounts the Docker socket, which is root-equivalent, so keep it on your own network.',
+    requires: 'The Docker socket (root-equivalent access).',
+    name: 'dockge',
+    compose: `services:
+  dockge:
+    image: louislam/dockge:1.5.0
+    ports:
+      - "5001:5001"
+    environment:
+      - DOCKGE_STACKS_DIR=/opt/stacks
+      - TZ=Etc/UTC
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
+      - ./stacks:/opt/stacks
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'ollama',
+    label: 'Ollama',
+    category: 'AI',
+    icon: 'robot',
+    homepage: 'https://ollama.com',
+    tags: ['ai', 'llm', 'local models'],
+    description: 'Run language models on your own machine.',
+    about:
+      'Downloads and serves open language models over one HTTP API, so chat apps and scripts all talk to the same place. It has no sign-in of its own: keep it on your network, and give it a few GB of disk per model.',
+    requires: 'Several GB of disk per model; a GPU makes it much faster.',
+    name: 'ollama',
+    compose: `services:
+  ollama:
+    image: ollama/ollama:0.40.25
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+    volumes:
+      - ./models:/root/.ollama
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'glances',
+    label: 'Glances',
+    category: 'Monitoring',
+    icon: 'chart',
+    homepage: 'https://nicolargo.github.io/glances/',
+    tags: ['monitoring', 'processes', 'docker'],
+    overlap: 'Hearth already shows CPU, memory, disk and network for every machine.',
+    description: 'A live process and resource view in the browser.',
+    about:
+      'Shows what is using the processor, memory and disk right now, as a web page. It reads the host process list, so it can see more than Hearth’s per-container numbers; useful when you are hunting one runaway process.',
+    requires: 'Read access to the host process list (pid: host).',
+    name: 'glances',
+    compose: `services:
+  glances:
+    image: nicolargo/glances:5.0.0.1
+    ports:
+      - "61208:61208"
+    environment:
+      - GLANCES_OPT=-w
+      - TZ=Etc/UTC
+    pid: host
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'traefik',
+    label: 'Traefik',
+    category: 'Network',
+    icon: 'proxy',
+    homepage: 'https://traefik.io',
+    tags: ['reverse proxy', 'https', 'load balancer'],
+    overlap: 'Hearth is meant to sit behind your proxy, not replace it. This installs one.',
+    description: 'A reverse proxy that routes by hostname and labels.',
+    about:
+      'Puts every app behind one address: add a label to a container and Traefik sends the right hostname to it, with certificates from Let’s Encrypt when you give it a domain. The dashboard is on 8082 here (port 80 is the entry point).',
+    requires: 'Port 80 free, the Docker socket (read-only here) and a domain pointing at this machine for HTTPS.',
+    name: 'traefik',
+    compose: `services:
+  traefik:
+    image: traefik:v3.8.3
+    command:
+      - --api.dashboard=true
+      - --entrypoints.web.address=:80
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+    ports:
+      - "80:80"
+      - "8082:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+`,
+  },
+  {
+    id: '2fauth',
+    label: '2FAuth',
+    category: 'Security',
+    icon: 'lock',
+    homepage: 'https://docs.2fauth.app',
+    tags: ['2fa', 'totp', 'authenticator'],
+    description: 'Your two-factor codes in one page instead of one phone.',
+    about:
+      'A self-hosted authenticator: add the same QR codes you would scan into an app and read the six-digit codes from any browser. The database is one SQLite file in the data folder, so a backup of that folder is a backup of your codes.',
+    requires: 'Reachable at the address in APP_URL (localhost:8010 here); change it if you open it by IP.',
+    name: '2fauth',
+    compose: `services:
+  twofauth:
+    image: 2fauth/2fauth:9.1.0
+    ports:
+      - "8010:8000"
+    environment:
+      - APP_KEY=\${APP_KEY}
+      - APP_URL=http://localhost:8010
+      - AUTH_GUARD=web-guard
+      - TZ=Etc/UTC
+    volumes:
+      - ./data:/2fauth
+    restart: unless-stopped
+`,
+    env: () =>
+      `APP_KEY=base64:${btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))}\n`,
+  },
 ];
 
 export function templateById(id: string | null): StackTemplate | null {
