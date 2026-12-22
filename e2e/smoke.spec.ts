@@ -30,9 +30,9 @@ test('first run creates the owner account', async ({ page }) => {
 
 test('signs in and moves between pages', async ({ page }) => {
   await signIn(page);
-  await page.getByRole('link', { name: 'Game servers' }).click();
+  await page.getByRole('link', { name: 'Game servers', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Game servers' })).toBeVisible();
-  await page.getByRole('link', { name: 'Machines' }).click();
+  await page.getByRole('link', { name: 'Machines', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Machines' })).toBeVisible();
 });
 

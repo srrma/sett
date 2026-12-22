@@ -320,6 +320,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   to={item.to}
                   className="hearth-nav-link"
                   data-active={isCurrent(item.to)}
+                  aria-current={isCurrent(item.to) ? 'page' : undefined}
                   activeOptions={{ exact: item.to === '/' }}
                 >
                   {item.icon}
@@ -415,6 +416,7 @@ export function Shell({ children }: { children: ReactNode }) {
             key={item.to}
             to={item.to}
             activeOptions={{ exact: item.to === '/' }}
+            aria-current={isCurrent(item.to) ? 'page' : undefined}
             style={{
               display: 'flex',
               flexDirection: 'column',

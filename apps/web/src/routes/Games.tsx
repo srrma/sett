@@ -80,7 +80,6 @@ export function Games() {
         <Group justify="space-between">
           <div>
             <h1 className="hearth-page-title">Game servers</h1>
-            <div className="hearth-page-lede">Managed servers with their console, files and backups.</div>
           </div>
           {canOperate ? (
             <Button component={Link} to="/games/new">

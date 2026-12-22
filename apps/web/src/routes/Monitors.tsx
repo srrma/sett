@@ -279,9 +279,6 @@ export function Monitors() {
         <Group justify="space-between">
           <div>
             <h1 className="hearth-page-title">Monitors</h1>
-            <Text size="sm" c="dimmed">
-              Checks that run on a schedule, the alerts they raise, and where those alerts go.
-            </Text>
           </div>
           {canOperate ? <Button onClick={() => openMonitor(null)}>Add monitor</Button> : null}
         </Group>

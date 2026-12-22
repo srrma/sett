@@ -78,7 +78,6 @@ export function Machines() {
         <Group justify="space-between">
           <div>
             <h1 className="hearth-page-title">Machines</h1>
-            <div className="hearth-page-lede">This computer and any others you have added.</div>
           </div>
           {canAdmin ? <Button onClick={() => setAdding(true)}>Add machine</Button> : null}
         </Group>

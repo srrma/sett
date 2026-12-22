@@ -112,7 +112,6 @@ export function Apps() {
         <Group justify="space-between">
           <div>
             <h1 className="hearth-page-title">Apps</h1>
-            <div className="hearth-page-lede">Every container on this machine, grouped by the stack that made it.</div>
           </div>
           <Group gap="sm">
             <TextInput

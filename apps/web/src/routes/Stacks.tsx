@@ -75,7 +75,6 @@ export function Stacks() {
         <Group justify="space-between">
           <div>
             <h1 className="hearth-page-title">Stacks</h1>
-            <div className="hearth-page-lede">Compose projects on disk, with their services and history.</div>
           </div>
           {canOperate ? (
             <Button component={Link} to="/stacks/new">

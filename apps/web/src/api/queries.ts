@@ -414,10 +414,11 @@ export function useChangePassword() {
   });
 }
 
-export function useHostSeries(hostId: string, range: '1h' | '24h' | '7d' | '30d') {
+export function useHostSeries(hostId: string | null, range: '1h' | '24h' | '7d' | '30d') {
   return useQuery({
     queryKey: ['host-series', hostId, range],
     queryFn: () => apiGet<MetricSeries>(`/hosts/${hostId}/metrics?range=${range}`),
+    enabled: hostId !== null,
     refetchInterval: 30_000,
   });
 }

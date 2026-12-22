@@ -267,9 +267,6 @@ export function Settings() {
       <Stack gap="lg">
         <div>
           <h1 className="hearth-page-title">Settings</h1>
-          <Text size="sm" c="dimmed">
-            Where Hearth sends what it tells you.
-          </Text>
         </div>
 
         <Card withBorder radius="md" padding="md">
