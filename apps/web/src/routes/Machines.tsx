@@ -24,6 +24,18 @@ import { StatusDot, type DotState } from '../components/StatusDot';
 import { formatPercent, formatWhen } from '../format';
 import { useEventBus } from '../hooks/useEventBus';
 
+/**
+ * The command is one shell line, but nobody reads it that way. Breaking before
+ * each flag keeps it copyable as a shell continuation (the trailing backslash)
+ * while the Copy button still copies the exact one-liner.
+ */
+function prettyCommand(command: string): string {
+  return command
+    .replace(' --hub ', ' \\\n  --hub ')
+    .replace(' --token ', ' \\\n  --token ')
+    .replace(' --key ', ' \\\n  --key ');
+}
+
 function dotState(status: string): DotState {
   if (status === 'online') return 'online';
   if (status === 'degraded') return 'degraded';
@@ -277,8 +289,17 @@ function AddMachineModal({
               minutes.
             </Text>
             {failure ? <Alert color="red">{failure}</Alert> : null}
-            <Code block style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>
-              {command}
+            <Code
+              block
+              style={{
+                whiteSpace: 'pre-wrap',
+                overflowWrap: 'anywhere',
+                wordBreak: 'break-word',
+                minWidth: 0,
+                maxWidth: '100%',
+              }}
+            >
+              {prettyCommand(command)}
             </Code>
             <Group>
               <Button variant="default" onClick={() => void copy()}>
