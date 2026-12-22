@@ -23,8 +23,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Hearth version
-      description: Shown in Settings, or `hearth --version`.
+      label: Sett version
+      description: Shown in Settings, or `sett --version`.
     validations:
       required: true
   - type: input
@@ -38,5 +38,5 @@ body:
     id: logs
     attributes:
       label: Log lines
-      description: From `journalctl -u hearth -n 50`, with secrets removed.
+      description: From `journalctl -u sett -n 50`, with secrets removed.
       render: text

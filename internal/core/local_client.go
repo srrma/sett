@@ -8,15 +8,15 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/srrma/hearth/internal/agent"
-	"github.com/srrma/hearth/internal/agent/collect"
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/agent/games"
-	"github.com/srrma/hearth/internal/agent/rpc"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent"
+	"github.com/srrma/sett/internal/agent/collect"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/agent/games"
+	"github.com/srrma/sett/internal/agent/rpc"
+	"github.com/srrma/sett/internal/wire"
 )
 
-// LocalClient is the machine Hearth runs on. No socket, no loopback
+// LocalClient is the machine Sett runs on. No socket, no loopback
 // round-trip: the agent module is called directly, which keeps the local host
 // out of the "localhost does not resolve in a container" class of bugs.
 //

@@ -16,9 +16,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type NotificationMeta struct {
@@ -48,23 +48,23 @@ type NotificationField struct {
 // (never sent back).
 var NotificationFields = map[wire.NotificationKind][]NotificationField{
 	wire.NotifyNtfy: {{Key: "url", Label: "Topic URL", Secret: true, Required: true,
-		Placeholder: "https://ntfy.sh/my-hearth-topic"}},
+		Placeholder: "https://ntfy.sh/my-sett-topic"}},
 	wire.NotifyDiscord: {{Key: "url", Label: "Webhook URL", Secret: true, Required: true,
 		Placeholder: "https://discord.com/api/webhooks/…"}},
 	wire.NotifySlack: {{Key: "url", Label: "Webhook URL", Secret: true, Required: true,
 		Placeholder: "https://hooks.slack.com/services/…"}},
 	wire.NotifyWebhook: {{Key: "url", Label: "URL", Secret: true, Required: true,
-		Placeholder: "https://example.lan/hooks/hearth"}},
+		Placeholder: "https://example.lan/hooks/sett"}},
 	wire.NotifySMTP: {
 		{Key: "host", Label: "Mail server", Required: true, Placeholder: "smtp.example.lan"},
 		{Key: "port", Label: "Port", Placeholder: "587"},
-		{Key: "from", Label: "From address", Required: true, Placeholder: "hearth@example.lan"},
+		{Key: "from", Label: "From address", Required: true, Placeholder: "sett@example.lan"},
 		{Key: "to", Label: "To address", Required: true, Placeholder: "you@example.lan"},
 		{Key: "user", Label: "User name"},
 		{Key: "pass", Label: "Password", Secret: true},
 	},
 	wire.NotifyApprise: {{Key: "url", Label: "Apprise URL", Secret: true, Required: true,
-		Placeholder: "http://apprise:8000/notify/hearth"}},
+		Placeholder: "http://apprise:8000/notify/sett"}},
 	wire.NotifyTelegram: {
 		{Key: "botToken", Label: "Bot token", Secret: true, Required: true, Placeholder: "123456:ABC…"},
 		{Key: "chatId", Label: "Chat id", Required: true, Placeholder: "-1001234567890"},
@@ -199,7 +199,7 @@ func deliverOne(ctx context.Context, kind wire.NotificationKind, config map[stri
 		}
 		return sendMail(mail{
 			Host: config["host"], Port: port, From: config["from"], To: config["to"],
-			User: config["user"], Pass: config["pass"], Subject: "[Hearth] " + message.Title, Body: body,
+			User: config["user"], Pass: config["pass"], Subject: "[Sett] " + message.Title, Body: body,
 		})
 	case wire.NotifyApprise:
 		target, err := httpURL(config["url"], "Apprise URL")
@@ -622,8 +622,8 @@ func (s *NotificationService) Test(ctx context.Context, id string, meta Notifica
 		return wire.NotificationDelivery{}, err
 	}
 	result := s.deliver(ctx, row, wire.NotificationMessage{
-		Level: wire.AlertInfo, Title: "Hearth test message",
-		Body: "This is a test from Hearth. If you can read it, \"" + row.Name + "\" works.",
+		Level: wire.AlertInfo, Title: "Sett test message",
+		Body: "This is a test from Sett. If you can read it, \"" + row.Name + "\" works.",
 	})
 	_ = WriteAudit(s.db, AuditEntry{
 		UserID: meta.UserID, Action: "notification.test", Target: &row.Name,

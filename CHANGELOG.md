@@ -1,6 +1,6 @@
 # Changes
 
-Notable changes to Hearth are listed here, newest first.
+Notable changes to Sett are listed here, newest first.
 
 ## Unreleased - Go rewrite
 
@@ -8,8 +8,8 @@ Notable changes to Hearth are listed here, newest first.
 - **A dashboard you already know how to use:** a persistent sidebar with grouped pages, a machine switcher shared by Apps, Stacks and Game servers, an alerts menu, a light/dark toggle, and a phone bottom bar. Home is an overview: one dense status strip, a real one-hour CPU/memory chart, the machine list and recent activity.
 - **Readable numbers everywhere:** storage shows the fullest filesystem with the rest behind a disclosure (on Home and on each machine), the machine table pairs each percentage with a threshold-coloured bar and a tooltip, and the password change is one calm vertical form with an inline mismatch message.
 - **Eight more catalogue apps:** Jellyseerr, Node-RED, Gotify, Dockge, Ollama, Glances, Traefik and 2FAuth, each with a verified pinned image and honest overlap/requires notes.
-- The Hearth server and agent are rewritten in Go (`cmd/hearth`, `cmd/hearth-agent`). The React dashboard is unchanged and served by the Go server. Existing data directories and agent identities keep working: the SQLite schema, the wire contract, the secret formats and the agent handshake are the same.
-- Backups are written in-process (tar + zstd), so no `tar` or `zstd` program is needed beside Hearth.
+- The Sett server and agent are rewritten in Go (`cmd/sett`, `cmd/sett-agent`). The React dashboard is unchanged and served by the Go server. Existing data directories and agent identities keep working: the SQLite schema, the wire contract, the secret formats and the agent handshake are the same.
+- Backups are written in-process (tar + zstd), so no `tar` or `zstd` program is needed beside Sett.
 - File access is confined with Go's `os.Root` instead of manual realpath checks, so an escaping symlink is refused by the operating system even if it changes mid-request.
 
 ## Unreleased
@@ -22,7 +22,7 @@ Notable changes to Hearth are listed here, newest first.
 
 ## 0.1.0 - 2026-12-21
 
-- Release preparation: `install.sh` and `uninstall.sh` for Debian and Ubuntu, a multi-stage container image, a tag-triggered release workflow, `hearth config set`, a password change that signs the other sessions out, and the complete public documentation set.
+- Release preparation: `install.sh` and `uninstall.sh` for Debian and Ubuntu, a multi-stage container image, a tag-triggered release workflow, `sett config set`, a password change that signs the other sessions out, and the complete public documentation set.
 
 - **Onboarding is a checklist, not a tour:** Home shows what is left to set up (your first app, a game server, a second machine, a notification channel), each step opening the page that does it, with progress and a dismiss. Done steps tick themselves off from the real state.
 - Loading lists keep their shape as skeletons instead of a spinner, a step change fades in over 150 ms (and not at all when the system asks for less motion), and **?** opens the keyboard-shortcut list.
@@ -32,9 +32,9 @@ Notable changes to Hearth are listed here, newest first.
 
 - **The catalogue shows each app’s real logo** (from Simple Icons, CC0) instead of a generic glyph, wherever the project publishes one; the rest keep a drawn icon. The NOTICE credits the source and the trademarks.
 
-- **The app catalogue is a browsable shelf of 29 apps**, each with an icon, a plain-language paragraph, tags, the ports and folders it creates, and a warning when Hearth already does the same job. It adds Audiobookshelf, Radarr, Prowlarr, SABnzbd, Grafana, AdGuard Home, Homarr, Nginx Proxy Manager, Memos and FreshRSS beside the existing entries, and every image tag was checked against its registry.
+- **The app catalogue is a browsable shelf of 29 apps**, each with an icon, a plain-language paragraph, tags, the ports and folders it creates, and a warning when Sett already does the same job. It adds Audiobookshelf, Radarr, Prowlarr, SABnzbd, Grafana, AdGuard Home, Homarr, Nginx Proxy Manager, Memos and FreshRSS beside the existing entries, and every image tag was checked against its registry.
 
-- **The stack catalogue now covers the apps a homelab usually runs**: Jellyfin, Navidrome, Sonarr, qBittorrent, Nextcloud, Syncthing, Home Assistant, Vaultwarden, Gitea, Uptime Kuma, Dozzle, Pi-hole, ntfy, Ollama with Open WebUI, Portainer and Watchtower, grouped by category and searchable. Entries that repeat something Hearth already does say so before you install them.
+- **The stack catalogue now covers the apps a homelab usually runs**: Jellyfin, Navidrome, Sonarr, qBittorrent, Nextcloud, Syncthing, Home Assistant, Vaultwarden, Gitea, Uptime Kuma, Dozzle, Pi-hole, ntfy, Ollama with Open WebUI, Portainer and Watchtower, grouped by category and searchable. Entries that repeat something Sett already does say so before you install them.
 
 - **Telegram is a notification channel**, beside ntfy, Discord, Slack, email, webhooks and Apprise: a bot token and a chat id.
 - The new-stack page always offers the empty editor, so a Compose file can be pasted or written without turning on advanced details first.
@@ -46,7 +46,7 @@ Notable changes to Hearth are listed here, newest first.
 - **A command palette on `⌘K` / `Ctrl-K`** searches every page, app, game server, stack and machine, plus the few actions that are safe from there, and each entry says what it will do.
 - **Advanced details are a switch, not a permission.** With it off, YAML editors, image names and digests, container ids, the shell tab and console-mode badges are hidden; your role still decides what you can do.
 - On a phone the navigation is a bottom bar (Home, Apps, Games, More), every page fits 360 px without sideways scrolling, and touch targets are at least 44 px.
-- The first run is a three-step wizard: what Hearth is, live checks of Docker, Compose, the stacks folder and disk with copy-paste fixes, then your account. Afterwards a dismissible "What next?" card points at the first game server and the first extra machine.
+- The first run is a three-step wizard: what Sett is, live checks of Docker, Compose, the stacks folder and disk with copy-paste fixes, then your account. Afterwards a dismissible "What next?" card points at the first game server and the first extra machine.
 - Charts have a **Show data** table for people who cannot read the graph, and all motion is turned off when the system asks for less.
 - Pages load on demand: the first screen is about 212 KB gzipped instead of 504 KB, and the terminal and editor arrive only when a page needs them.
 - A Playwright suite (`pnpm e2e`) drives first run, navigation, the palette, advanced mode and the phone layout against a throwaway server.
@@ -54,7 +54,7 @@ Notable changes to Hearth are listed here, newest first.
 - Starting a stack has two choices: a template, or an empty file you paste into or write yourself. The separate "paste" option only repeated the empty editor.
 
 - **Monitors, alerts and notifications.** Watch a web page, a port, a machine or an app; keep a month of latency history; and get one message when something goes down and one when it comes back, not a message per check. Alert rules cover CPU, memory, swap, disk, temperature and a machine going offline, each with a delay so a short spike stays quiet. Send to ntfy, Discord, Slack, email, any webhook or your own Apprise endpoint, with a test button and encrypted secrets.
-- **Image updates are checked without downloading anything.** Hearth asks the registry for each image's digest, marks the apps and stacks that have a newer one, and keeps the image you had before an update for a day so **Go back to the previous version** works.
+- **Image updates are checked without downloading anything.** Sett asks the registry for each image's digest, marks the apps and stacks that have a newer one, and keeps the image you had before an update for a day so **Go back to the previous version** works.
 - The Home page has a **Recent activity** feed and an update strip, and app and stack pages carry an **Update** badge.
 - The licence gate now checks every package in the workspace, not only the root's tools, and understands a dual licence such as "(MIT OR CC0-1.0)".
 
@@ -63,15 +63,15 @@ Notable changes to Hearth are listed here, newest first.
   repeat earlier commands. Incoming log lines never overwrite what you are typing.
 - **Files can be uploaded and downloaded.** Upload with the button or by dropping a file on
   the page, download any file from its row menu, open folders with breadcrumbs, rename, and
-  delete after a confirmation. Hearth's temporary files are hidden from the list.
+  delete after a confirmation. Sett's temporary files are hidden from the list.
 - The **new game** and **new stack** pages use the width of the window instead of a narrow
   column, and the stack editors are taller.
 
 - **The game page shows what the server is using now**: memory against its limit and CPU percent, and the Settings tab appears only when that game has a settings file to edit.
-- `hearth config set <key> <value>` changes one setting in the service's environment file, as the install page describes.
+- `sett config set <key> <value>` changes one setting in the service's environment file, as the install page describes.
 - Every response now carries a strict content security policy and the usual hardening headers, and a change coming from another site is refused even if it has the CSRF header.
-- **Terraria starts**: numeric command-line arguments are written as text in the Compose file Hearth writes, so Compose no longer refuses the command.
-- Backups are compressed by Hearth itself, so no separate `zstd` program has to be installed, and one that would not fit on the disk is refused with a plain sentence before anything is written.
+- **Terraria starts**: numeric command-line arguments are written as text in the Compose file Sett writes, so Compose no longer refuses the command.
+- Backups are compressed by Sett itself, so no separate `zstd` program has to be installed, and one that would not fit on the disk is refused with a plain sentence before anything is written.
 - Unpacking an archive never follows a link out of the game's data folder, and editing a setting that appears twice now changes both lines.
 
 - **All four games are offered**: Valheim, Factorio and Terraria (TShock) join Minecraft,
@@ -88,7 +88,7 @@ Notable changes to Hearth are listed here, newest first.
   log is the server's own best guess. A game that cannot report players says so instead of
   showing zero.
 - Factorio's data folder is given to the user the game runs as (845), or the page says in
-  plain words that Hearth was not allowed to do it.
+  plain words that Sett was not allowed to do it.
 - When a game's startup command names a setting, changing that setting is reflected in the
   command on the next start; unknown settings are refused when the template loads.
 - The **Console** for a read-only game says it is read-only, and every game's stop still
@@ -98,8 +98,8 @@ Notable changes to Hearth are listed here, newest first.
   log but cannot type into it, and the server enforces that instead of relying on the page
   hiding the box. Each command is recorded by its first word, never with what follows it,
   and a game accepts at most 60 commands and 20 file changes a minute.
-- A machine's agent now checks that Hearth **signs** its challenge with the key it was
-  installed with, so no one between a machine and Hearth can stand in for Hearth.
+- A machine's agent now checks that Sett **signs** its challenge with the key it was
+  installed with, so no one between a machine and Sett can stand in for Sett.
 - Creating the first account with a password that is too short now says how long the
   password needs to be, instead of only that some details were not usable.
 - The agent **starts correctly from its service file**: with no arguments it takes its
@@ -121,8 +121,8 @@ Notable changes to Hearth are listed here, newest first.
   value each time, instead of a known one in the compose file.
 - Starting, stopping and updating a stack are given minutes rather than a minute, so a
   first image download or a slow stop no longer fails for taking too long.
-- `hearth db restore` removes the old write-ahead log beside the restored file.
-- A machine with many containers no longer loses its connection to Hearth: replies up to
+- `sett db restore` removes the old write-ahead log beside the restored file.
+- A machine with many containers no longer loses its connection to Sett: replies up to
   1 MiB are accepted.
 - Opening a stream on a machine that has stopped answering gives up after 30 seconds
   instead of waiting for good.
@@ -133,7 +133,7 @@ Notable changes to Hearth are listed here, newest first.
 - The **Stacks** page creates a Compose stack from a template, a pasted file or an empty
   file. The compose file is checked with Docker Compose before anything is saved. Open a
   stack to start, stop, restart, pull or update it, read combined logs, and edit its compose
-  and env files with comments and hidden values kept. A stack found outside Hearth is shown
+  and env files with comments and hidden values kept. A stack found outside Sett is shown
   read-only until an administrator adopts it, and a port already in use is named before
   saving.
 - App pages have a **Console** tab for administrators. It opens a shell inside the container,
@@ -143,7 +143,7 @@ Notable changes to Hearth are listed here, newest first.
 - The **Apps** page lists the containers on this machine grouped by Compose project, with
   their status, CPU, memory and addresses. From an app you can start, stop, restart, pause
   and unpause it, read its output as it arrives, and see its settings with secrets hidden.
-- Hearth now shows this machine's CPU, memory, swap, disk, network and uptime, and asks you to
+- Sett now shows this machine's CPU, memory, swap, disk, network and uptime, and asks you to
   create your account the first time you open it.
 - An app's page shows its real memory limit, pauses and restarts only where those actions make
   sense, and reports why it could not load instead of calling every failure a removal.

@@ -1,7 +1,7 @@
-# Hearth, agent edition
+# Sett, agent edition
 
 You are reading the owner's documentation, arranged so an agent can act on it. Use it when
-the owner asks you to set Hearth up, manage it, or fix it and would rather you do the reading.
+the owner asks you to set Sett up, manage it, or fix it and would rather you do the reading.
 
 The human pages in `../` and this set say the same things about the product. This set adds
 exact commands, the order to run them in, what to verify, and when to stop and ask.
@@ -10,8 +10,8 @@ exact commands, the order to run them in, what to verify, and when to stop and a
 
 | File              | Use it when                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------- |
-| `install.md`      | Hearth is not on the machine yet, or needs upgrading or removing                                   |
-| `operate.md`      | Hearth runs and the owner wants an app, a game server, a machine, a monitor, a backup or an update |
+| `install.md`      | Sett is not on the machine yet, or needs upgrading or removing                                   |
+| `operate.md`      | Sett runs and the owner wants an app, a game server, a machine, a monitor, a backup or an update |
 | `troubleshoot.md` | Something failed, or a page shows a message                                                        |
 
 The human set is the source for anything not repeated here: `../install.md`,
@@ -31,7 +31,7 @@ The human set is the source for anything not repeated here: `../install.md`,
 - **Stop and ask** before anything that can lose data or open a door: `--remove-data`,
   `docker compose down -v`, deleting a stack folder, removing a machine, exposing a port to
   the internet, resetting a password, or changing a container's volumes.
-- **Hearth drives the Docker socket.** Anyone who can sign in controls the machine. Never
+- **Sett drives the Docker socket.** Anyone who can sign in controls the machine. Never
   bind it to the internet, never disable authentication, never invent a default password.
 - **Secrets stay out of your output.** Do not echo `.env` values, pairing tokens, RCON
   passwords or `secret.key`.
@@ -42,7 +42,7 @@ Use what the session gives you; nothing below is required.
 
 - **A shell** on the machine: the first choice for installs and CLI work. Argument arrays,
   never string-built commands.
-- **`playwright` or `chrome-devtools` MCP**: open the Hearth page, click the flow, read the
+- **`playwright` or `chrome-devtools` MCP**: open the Sett page, click the flow, read the
   console, take a screenshot. Prefer this over guessing whether a button works.
 - **`context7` MCP**: current documentation for a library or tool before you write code.
 - **Skills**: if the harness offers `quality-of-life` (repository and commit hygiene),
@@ -55,9 +55,9 @@ Use what the session gives you; nothing below is required.
 
 | Thing                                    | Path                                                    |
 | ---------------------------------------- | ------------------------------------------------------- |
-| Database, `secret.key`, backups          | `/var/lib/hearth`                                       |
-| Stacks: Compose files, `.env`, game data | `/opt/hearth/stacks/<stack name>`                       |
-| Program and service unit                 | `/opt/hearth/app`, `/etc/systemd/system/hearth.service` |
-| Settings the service reads               | `/etc/hearth/hearth.env`                                |
-| Web page                                 | `http://<machine>:8080` (port from `HEARTH_LISTEN`)     |
+| Database, `secret.key`, backups          | `/var/lib/sett`                                       |
+| Stacks: Compose files, `.env`, game data | `/opt/sett/stacks/<stack name>`                       |
+| Program and service unit                 | `/opt/sett/app`, `/etc/systemd/system/sett.service` |
+| Settings the service reads               | `/etc/sett/sett.env`                                |
+| Web page                                 | `http://<machine>:8080` (port from `SETT_LISTEN`)     |
 | Health check                             | `GET /api/v1/health`                                    |

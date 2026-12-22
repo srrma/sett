@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 
-import type { HostSummary } from '@hearth/shared';
+import type { HostSummary } from '@sett/shared';
 
 import { useHosts } from './api/queries';
 
@@ -18,7 +18,7 @@ type HostContextValue = {
 };
 
 const HostContext = createContext<HostContextValue | null>(null);
-const STORAGE_KEY = 'hearth.selectedHost';
+const STORAGE_KEY = 'sett.selectedHost';
 
 export function HostProvider({ children }: { children: ReactNode }) {
   const hosts = useHosts(5000);

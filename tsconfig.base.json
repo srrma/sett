@@ -5,8 +5,8 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "@hearth/game-templates": ["./packages/game-templates/src/index.ts"],
-      "@hearth/shared": ["./packages/shared/src/index.ts"]
+      "@sett/game-templates": ["./packages/game-templates/src/index.ts"],
+      "@sett/shared": ["./packages/shared/src/index.ts"]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,

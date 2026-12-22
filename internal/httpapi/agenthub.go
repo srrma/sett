@@ -13,10 +13,10 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // AgentHub accepts the outbound WebSocket an agent dials: a pairing handshake,
@@ -77,12 +77,12 @@ func (h *AgentHub) log(message string, err error) {
 }
 
 func (h *AgentHub) Handle(w http.ResponseWriter, r *http.Request) {
-	token := headerValue(r, "x-hearth-token")
-	key := headerValue(r, "x-hearth-agent-key")
-	protocol := headerValue(r, "x-hearth-protocol")
+	token := headerValue(r, "x-sett-token")
+	key := headerValue(r, "x-sett-agent-key")
+	protocol := headerValue(r, "x-sett-protocol")
 	reject := func() {
 		writeJSON(w, http.StatusUnauthorized, wire.NewAPIError(
-			"UNAUTHENTICATED", "Hearth did not accept that machine token. Add the machine again.",
+			"UNAUTHENTICATED", "Sett did not accept that machine token. Add the machine again.",
 		))
 	}
 	if token == "" || key == "" || protocol != itoa(wire.AgentProtocol) {
@@ -332,7 +332,7 @@ func (h *AgentHub) CloseAll() {
 	h.mu.Unlock()
 	for _, live := range all {
 		live.replaced = true
-		live.conn.close("Hearth is stopping")
+		live.conn.close("Sett is stopping")
 	}
 }
 

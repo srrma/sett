@@ -15,7 +15,7 @@ const egg = {
     {
       name: 'Server name',
       env_variable: 'SERVER_NAME',
-      default_value: 'Hearth',
+      default_value: 'Sett',
       user_viewable: true,
       rules: 'required|string|max:20',
     },

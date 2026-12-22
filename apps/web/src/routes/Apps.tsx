@@ -16,7 +16,7 @@ import { notifications } from '@mantine/notifications';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
 
-import type { AppSummary } from '@hearth/shared';
+import type { AppSummary } from '@sett/shared';
 
 import {
   useAppAction,
@@ -111,7 +111,7 @@ export function Apps() {
       <Stack gap="md">
         <Group justify="space-between">
           <div>
-            <h1 className="hearth-page-title">Apps</h1>
+            <h1 className="sett-page-title">Apps</h1>
           </div>
           <Group gap="sm">
             <TextInput

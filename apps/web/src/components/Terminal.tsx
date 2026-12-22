@@ -14,7 +14,7 @@ import {
 import { FitAddon } from '@xterm/addon-fit';
 import { WebLinksAddon } from '@xterm/addon-web-links';
 import { Terminal as XTerm } from '@xterm/xterm';
-import { decodeStreamFrame, streamServerFrameSchema } from '@hearth/shared';
+import { decodeStreamFrame, streamServerFrameSchema } from '@sett/shared';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 
 import { terminalSurface, xtermTheme } from '../terminal-theme';

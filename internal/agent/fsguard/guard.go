@@ -27,7 +27,7 @@ type ForbiddenPathError struct {
 
 func (e *ForbiddenPathError) Error() string {
 	if e.Message == "" {
-		return "That path is outside the part of the disk Hearth may touch."
+		return "That path is outside the part of the disk Sett may touch."
 	}
 	return e.Message
 }
@@ -142,7 +142,7 @@ func describe(err error) string {
 		return "There is nothing with that name."
 	}
 	if errors.Is(err, fs.ErrPermission) {
-		return "Hearth is not allowed to read or change that."
+		return "Sett is not allowed to read or change that."
 	}
 	return fmt.Sprintf("%v", err)
 }

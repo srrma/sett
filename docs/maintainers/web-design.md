@@ -98,6 +98,6 @@ Never use the accent colour for a state; it means "this is interactive" or
 
 1. Render it inside `<Shell>`.
 2. Start with `<PageHeader title=... />`; add a lede only if it carries data.
-3. Use `hearth-card`, `hearth-row`, `hearth-strip` and `hearth-facts` before
+3. Use `sett-card`, `sett-row`, `sett-strip` and `sett-facts` before
    inventing a new shape.
 4. Give it loading, empty and error states, and check it at 1440px and 390px.

@@ -46,7 +46,7 @@ import type {
   UpdateGameLimitsRequest,
   UpdateHostRequest,
   UpdateStackRequest,
-} from '@hearth/shared';
+} from '@sett/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiDelete, apiGet, apiPatch, apiPost, apiPut } from './client';

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/security"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/security"
 )
 
 const PairingTTL = 15 * time.Minute

@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // Resolve the digest a tag points at right now, without pulling anything. The
@@ -173,7 +173,7 @@ func RegistryDigest(ctx context.Context, image string) DigestResult {
 		challenge := parseChallenge(response.Header.Get("WWW-Authenticate"))
 		response.Body.Close()
 		if challenge == nil {
-			return DigestResult{Note: "The registry wants a sign-in Hearth does not have."}
+			return DigestResult{Note: "The registry wants a sign-in Sett does not have."}
 		}
 		token := bearerToken(ctx, challenge, reference.Repository)
 		if token == "" {
@@ -350,7 +350,7 @@ func (s *UpdateService) CheckStack(ctx context.Context, stackID string) ([]wire.
 		note := remote.Note
 		if note == "" {
 			if local == nil {
-				note = "Hearth has no local digest for this image yet."
+				note = "Sett has no local digest for this image yet."
 			} else if updateAvailable {
 				note = "A newer version is on the registry."
 			}

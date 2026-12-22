@@ -1,4 +1,4 @@
-// Package cli is the `hearth` command: serve by default, plus the small
+// Package cli is the `sett` command: serve by default, plus the small
 // escape hatches an owner needs from the machine.
 package cli
 
@@ -16,9 +16,9 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/srrma/hearth/internal/config"
-	"github.com/srrma/hearth/internal/hub"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/config"
+	"github.com/srrma/sett/internal/hub"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type Command struct {
@@ -58,33 +58,33 @@ func ParseArgs(argv []string) Command {
 	case first == "db" && second == "restore" && third != "":
 		return Command{Kind: "db-restore", Source: third}
 	case first == "db" && second == "restore":
-		return Command{Kind: "error", Message: "Say which backup to restore, for example: hearth db restore /var/lib/hearth/backups/hearth-2026-01-01.db"}
+		return Command{Kind: "error", Message: "Say which backup to restore, for example: sett db restore /var/lib/sett/backups/sett-2026-01-01.db"}
 	case first == "db":
-		return Command{Kind: "error", Message: "The database command has two forms: \"hearth db backup\" and \"hearth db restore <file>\"."}
+		return Command{Kind: "error", Message: "The database command has two forms: \"sett db backup\" and \"sett db restore <file>\"."}
 	case first == "user" && second == "unlock" && third != "":
 		return Command{Kind: "user-unlock", Email: third}
 	case first == "user" && second == "unlock":
-		return Command{Kind: "error", Message: "Say which account to unlock, for example: hearth user unlock you@home.lan"}
+		return Command{Kind: "error", Message: "Say which account to unlock, for example: sett user unlock you@home.lan"}
 	case first == "user":
-		return Command{Kind: "error", Message: "The user command has one form: \"hearth user unlock <email>\"."}
+		return Command{Kind: "error", Message: "The user command has one form: \"sett user unlock <email>\"."}
 	case first == "config" && second == "set" && third != "" && len(argv) > 3:
 		return Command{Kind: "config-set", Key: third, Value: argv[3]}
 	case first == "config":
-		return Command{Kind: "error", Message: "The config command has one form: \"hearth config set <key> <value>\", for example \"hearth config set listen :9000\"."}
+		return Command{Kind: "error", Message: "The config command has one form: \"sett config set <key> <value>\", for example \"sett config set listen :9000\"."}
 	default:
-		return Command{Kind: "error", Message: fmt.Sprintf("Hearth does not know the command %q. Run \"hearth --help\" to see the commands.", first)}
+		return Command{Kind: "error", Message: fmt.Sprintf("Sett does not know the command %q. Run \"sett --help\" to see the commands.", first)}
 	}
 }
 
-const helpText = `Hearth
+const helpText = `Sett
 
 Usage:
-  hearth                             start Hearth (this is what the service runs)
-  hearth version                     show the core, web and agent protocol versions
-  hearth db backup                   copy the database to /var/lib/hearth/backups
-  hearth db restore <file>           replace the database with a backup
-  hearth user unlock <email>         unlock a locked account
-  hearth config set <key> <value>    change one setting in the service's env file
+  sett                             start Sett (this is what the service runs)
+  sett version                     show the core, web and agent protocol versions
+  sett db backup                   copy the database to /var/lib/sett/backups
+  sett db restore <file>           replace the database with a backup
+  sett user unlock <email>         unlock a locked account
+  sett config set <key> <value>    change one setting in the service's env file
 
 Options:
   -h, --help      show this message
@@ -103,11 +103,11 @@ func Describe(command Command) string {
 	case "error":
 		return command.Message
 	case "serve":
-		return "Start Hearth."
+		return "Start Sett."
 	case "db-backup":
-		return "Back up the Hearth database."
+		return "Back up the Sett database."
 	case "db-restore":
-		return "Restore the Hearth database from " + command.Source + "."
+		return "Restore the Sett database from " + command.Source + "."
 	case "user-unlock":
 		return "Unlock the account " + command.Email + "."
 	case "config-set":
@@ -153,12 +153,12 @@ func serve() int {
 		fmt.Fprintln(os.Stderr, err)
 		return 1
 	}
-	fmt.Printf("Hearth is running at %s. Open it in a browser.\n", started.URL)
+	fmt.Printf("Sett is running at %s. Open it in a browser.\n", started.URL)
 
 	signals := make(chan os.Signal, 1)
 	signal.Notify(signals, syscall.SIGINT, syscall.SIGTERM)
 	sig := <-signals
-	fmt.Printf("\nStopping Hearth (%s)...\n", sig)
+	fmt.Printf("\nStopping Sett (%s)...\n", sig)
 	// Ten seconds, then exit whatever is still open: a stream nobody reads must
 	// not keep the process alive until the service manager kills it.
 	done := make(chan struct{})
@@ -169,7 +169,7 @@ func serve() int {
 	select {
 	case <-done:
 	case <-time.After(10 * time.Second):
-		fmt.Fprintln(os.Stderr, "Hearth did not finish stopping in time and is exiting anyway.")
+		fmt.Fprintln(os.Stderr, "Sett did not finish stopping in time and is exiting anyway.")
 	}
 	return 0
 }
@@ -179,48 +179,48 @@ func startupFailure(err error) string {
 	text := err.Error()
 	switch {
 	case strings.Contains(text, "address already in use"):
-		return "That port is already in use. Stop the other program, or set HEARTH_LISTEN to a different port."
+		return "That port is already in use. Stop the other program, or set SETT_LISTEN to a different port."
 	case strings.Contains(text, "permission denied"):
-		return "Hearth is not allowed to use that port. Pick a port above 1024, or give Hearth the right to bind it."
+		return "Sett is not allowed to use that port. Pick a port above 1024, or give Sett the right to bind it."
 	case strings.Contains(text, "cannot assign requested address"):
-		return "That address does not belong to this machine. Check HEARTH_LISTEN."
+		return "That address does not belong to this machine. Check SETT_LISTEN."
 	case strings.Contains(text, "no space left"):
-		return "The disk is full, so Hearth could not save its data. Free some space and start it again."
+		return "The disk is full, so Sett could not save its data. Free some space and start it again."
 	}
-	return "Hearth could not start. The reason is in the log just below this line."
+	return "Sett could not start. The reason is in the log just below this line."
 }
 
-// DataDir: Hearth may only write inside its own data directory, so every path
+// DataDir: Sett may only write inside its own data directory, so every path
 // below is built from this root and never from an argument.
 func DataDir() string {
-	dataDir := strings.TrimSpace(os.Getenv("HEARTH_DATA_DIR"))
+	dataDir := strings.TrimSpace(os.Getenv("SETT_DATA_DIR"))
 	if dataDir == "" {
-		dataDir = "/var/lib/hearth"
+		dataDir = "/var/lib/sett"
 	}
 	return dataDir
 }
 
-func DatabasePath() string { return filepath.Join(DataDir(), "hearth.db") }
+func DatabasePath() string { return filepath.Join(DataDir(), "sett.db") }
 
 // EnvFilePath is the file the service unit reads beside the database.
 func EnvFilePath() string {
-	path := strings.TrimSpace(os.Getenv("HEARTH_ENV_FILE"))
+	path := strings.TrimSpace(os.Getenv("SETT_ENV_FILE"))
 	if path == "" {
-		path = "/etc/hearth/hearth.env"
+		path = "/etc/sett/sett.env"
 	}
 	return path
 }
 
 var configKeys = map[string]string{
-	"listen":           "HEARTH_LISTEN",
-	"bind_lan":         "HEARTH_BIND_LAN",
-	"data_dir":         "HEARTH_DATA_DIR",
-	"stacks_dir":       "HEARTH_STACKS_DIR",
-	"docker_socket":    "HEARTH_DOCKER_SOCKET",
-	"trust_proxy":      "HEARTH_TRUST_PROXY",
-	"update_check":     "HEARTH_UPDATE_CHECK",
-	"retention_raw":    "HEARTH_RETENTION_RAW",
-	"retention_rollup": "HEARTH_RETENTION_ROLLUP",
+	"listen":           "SETT_LISTEN",
+	"bind_lan":         "SETT_BIND_LAN",
+	"data_dir":         "SETT_DATA_DIR",
+	"stacks_dir":       "SETT_STACKS_DIR",
+	"docker_socket":    "SETT_DOCKER_SOCKET",
+	"trust_proxy":      "SETT_TRUST_PROXY",
+	"update_check":     "SETT_UPDATE_CHECK",
+	"retention_raw":    "SETT_RETENTION_RAW",
+	"retention_rollup": "SETT_RETENTION_ROLLUP",
 }
 
 // SetConfig is the documented escape hatch for settings the UI does not
@@ -234,7 +234,7 @@ func setConfig(key, value string) int {
 			known = append(known, k)
 		}
 		sortStrings(known)
-		fmt.Fprintf(os.Stderr, "Hearth does not know the setting %q. It knows: %s.\n", key, strings.Join(known, ", "))
+		fmt.Fprintf(os.Stderr, "Sett does not know the setting %q. It knows: %s.\n", key, strings.Join(known, ", "))
 		return 1
 	}
 	if strings.ContainsAny(value, "\r\n") {
@@ -269,14 +269,14 @@ func setConfig(key, value string) int {
 		fmt.Fprintln(os.Stderr, err)
 		return 1
 	}
-	fmt.Printf("Set %s=%s in %s. Restart Hearth to use it.\n", name, value, path)
+	fmt.Printf("Set %s=%s in %s. Restart Sett to use it.\n", name, value, path)
 	return 0
 }
 
 func backupDatabase() int {
 	database := DatabasePath()
 	if _, err := os.Stat(database); err != nil {
-		fmt.Println("There is no Hearth database to back up yet.")
+		fmt.Println("There is no Sett database to back up yet.")
 		return 0
 	}
 	backups := filepath.Join(DataDir(), "backups")
@@ -284,14 +284,14 @@ func backupDatabase() int {
 		fmt.Fprintln(os.Stderr, err)
 		return 1
 	}
-	destination := filepath.Join(backups, fmt.Sprintf("hearth-%d.db", timeNowMillis()))
+	destination := filepath.Join(backups, fmt.Sprintf("sett-%d.db", timeNowMillis()))
 	conn, err := sql.Open("sqlite", "file:"+database+"?mode=ro")
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		return 1
 	}
 	defer conn.Close()
-	// VACUUM INTO is safe while Hearth runs, and the path is a bound value.
+	// VACUUM INTO is safe while Sett runs, and the path is a bound value.
 	if _, err := conn.Exec(`VACUUM INTO ?`, destination); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		return 1
@@ -308,7 +308,7 @@ func restoreDatabase(source string) int {
 	database := DatabasePath()
 	if _, err := os.Stat(database); err == nil && databaseInUse(database) {
 		// Copying over a database another process is writing corrupts both.
-		fmt.Fprintln(os.Stderr, "Hearth is still running. Stop it first, then run this again.")
+		fmt.Fprintln(os.Stderr, "Sett is still running. Stop it first, then run this again.")
 		return 1
 	}
 	if err := os.MkdirAll(DataDir(), 0o750); err != nil {
@@ -325,7 +325,7 @@ func restoreDatabase(source string) int {
 	for _, sidecar := range []string{"-wal", "-shm", "-journal"} {
 		_ = os.Remove(database + sidecar)
 	}
-	fmt.Printf("Restored the database from %s. Start Hearth again to use it.\n", source)
+	fmt.Printf("Restored the database from %s. Start Sett again to use it.\n", source)
 	return 0
 }
 
@@ -351,7 +351,7 @@ func databaseInUse(path string) bool {
 		return strings.Contains(err.Error(), "SQLITE_BUSY") || strings.Contains(err.Error(), "database is locked")
 	}
 	// A fresh connection takes no lock until it writes, so an idle running
-	// Hearth would look stopped. Exclusive locking mode makes the probe
+	// Sett would look stopped. Exclusive locking mode makes the probe
 	// contend with it immediately.
 	if _, err := probe.Exec(`BEGIN EXCLUSIVE`); err != nil {
 		return strings.Contains(err.Error(), "SQLITE_BUSY") || strings.Contains(err.Error(), "database is locked")

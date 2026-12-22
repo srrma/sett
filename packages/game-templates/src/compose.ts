@@ -260,7 +260,7 @@ export function generateGame(input: {
   const extraHosts = template.capabilities.extraHosts;
 
   const lines: string[] = ['services:', '  server:', `    image: ${yamlScalar(template.image)}`];
-  lines.push(`    container_name: ${yamlScalar(`hearth-${slug}`)}`);
+  lines.push(`    container_name: ${yamlScalar(`sett-${slug}`)}`);
   lines.push('    restart: unless-stopped');
   lines.push('    security_opt: ["no-new-privileges:true"]');
   lines.push('    pids_limit: 512');
@@ -314,7 +314,7 @@ export function generateGame(input: {
     for (const host of extraHosts) lines.push(`      - ${yamlScalar(host)}`);
   }
   lines.push('    labels:');
-  lines.push('      hearth.managed: "true"');
+  lines.push('      sett.managed: "true"');
 
   return {
     compose: `${lines.join('\n')}\n`,

@@ -1,7 +1,7 @@
 import { Alert, Grid, Group, Loader, SimpleGrid, Stack, Text } from '@mantine/core';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import type { MetricSample } from '@hearth/shared';
+import type { MetricSample } from '@sett/shared';
 
 import {
   useActiveAlerts,
@@ -98,7 +98,7 @@ export function Home() {
   const chartSeries = [
     {
       label: 'CPU',
-      color: 'var(--hearth-accent)',
+      color: 'var(--sett-accent)',
       points: points.map((point) => ({ ts: point.ts, value: point.cpuPct })),
     },
     {
@@ -138,36 +138,36 @@ export function Home() {
           </Alert>
         ) : null}
 
-        <div className="hearth-strip">
-          <Link to="/machines" className="hearth-strip-item">
-            <span className="hearth-strip-label">Machines online</span>
+        <div className="sett-strip">
+          <Link to="/machines" className="sett-strip-item">
+            <span className="sett-strip-label">Machines online</span>
             <span
-              className="hearth-strip-value"
+              className="sett-strip-value"
               data-tone={onlineMachines === hosts.length && hosts.length > 0 ? 'ok' : 'warn'}
             >
               {onlineMachines}/{hosts.length}
             </span>
           </Link>
-          <Link to="/apps" className="hearth-strip-item">
-            <span className="hearth-strip-label">Apps running</span>
-            <span className="hearth-strip-value">
+          <Link to="/apps" className="sett-strip-item">
+            <span className="sett-strip-label">Apps running</span>
+            <span className="sett-strip-value">
               {runningApps === null ? '–' : runningApps}
               {totalApps !== null ? <span style={{ opacity: 0.55 }}>/{totalApps}</span> : null}
             </span>
           </Link>
-          <Link to="/games" className="hearth-strip-item">
-            <span className="hearth-strip-label">Game servers</span>
-            <span className="hearth-strip-value">{games.data?.length ?? '–'}</span>
+          <Link to="/games" className="sett-strip-item">
+            <span className="sett-strip-label">Game servers</span>
+            <span className="sett-strip-value">{games.data?.length ?? '–'}</span>
           </Link>
-          <Link to="/monitors" className="hearth-strip-item">
-            <span className="hearth-strip-label">Monitors down</span>
-            <span className="hearth-strip-value" data-tone={downMonitors > 0 ? 'bad' : 'ok'}>
+          <Link to="/monitors" className="sett-strip-item">
+            <span className="sett-strip-label">Monitors down</span>
+            <span className="sett-strip-value" data-tone={downMonitors > 0 ? 'bad' : 'ok'}>
               {downMonitors}
             </span>
           </Link>
-          <Link to="/apps" className="hearth-strip-item">
-            <span className="hearth-strip-label">Image updates</span>
-            <span className="hearth-strip-value" data-tone={updateCount > 0 ? 'warn' : undefined}>
+          <Link to="/apps" className="sett-strip-item">
+            <span className="sett-strip-label">Image updates</span>
+            <span className="sett-strip-value" data-tone={updateCount > 0 ? 'warn' : undefined}>
               {updateCount}
             </span>
           </Link>
@@ -176,11 +176,11 @@ export function Home() {
         <Grid gutter="sm">
           <Grid.Col span={{ base: 12, lg: 8 }}>
             <Stack gap="sm">
-              <div className="hearth-card">
-                <div className="hearth-card-head">
+              <div className="sett-card">
+                <div className="sett-card-head">
                   <Group gap="xs">
                     <StatusDot state={dotState(localHost?.status)} />
-                    <span className="hearth-card-title">{localHost?.name ?? 'This machine'}</span>
+                    <span className="sett-card-title">{localHost?.name ?? 'This machine'}</span>
                   </Group>
                   <Text size="xs" c="dimmed">
                     {stale
@@ -214,8 +214,8 @@ export function Home() {
                     />
                     {sample?.swap === null ? (
                       <div>
-                        <div className="hearth-fact-label">Swap</div>
-                        <div className="hearth-fact-sub">None configured on this machine</div>
+                        <div className="sett-fact-label">Swap</div>
+                        <div className="sett-fact-sub">None configured on this machine</div>
                       </div>
                     ) : (
                       <UsageBar
@@ -262,35 +262,35 @@ export function Home() {
                     )}
                   </div>
 
-                  <div className="hearth-facts" style={{ marginTop: 14 }}>
+                  <div className="sett-facts" style={{ marginTop: 14 }}>
                     <div>
-                      <div className="hearth-fact-label">CPU now</div>
-                      <div className="hearth-fact-value">{formatPercent(sample?.cpu.pct)}</div>
-                      <div className="hearth-fact-sub">
+                      <div className="sett-fact-label">CPU now</div>
+                      <div className="sett-fact-value">{formatPercent(sample?.cpu.pct)}</div>
+                      <div className="sett-fact-sub">
                         {sample?.cpu.cores ? `${sample.cpu.cores} cores` : 'no reading'}
                         {sample?.cpu.load1 !== undefined ? ` · load ${sample.cpu.load1.toFixed(2)}` : ''}
                       </div>
                     </div>
                     <div>
-                      <div className="hearth-fact-label">Network</div>
-                      <div className="hearth-fact-value">
+                      <div className="sett-fact-label">Network</div>
+                      <div className="sett-fact-value">
                         ↓ {formatRate(sample?.net.rxBps)}
                       </div>
-                      <div className="hearth-fact-sub">↑ {formatRate(sample?.net.txBps)}</div>
+                      <div className="sett-fact-sub">↑ {formatRate(sample?.net.txBps)}</div>
                     </div>
                     <div>
-                      <div className="hearth-fact-label">Temperature</div>
-                      <div className="hearth-fact-value">{temperatureText(sample?.tempC)}</div>
-                      <div className="hearth-fact-sub">
+                      <div className="sett-fact-label">Temperature</div>
+                      <div className="sett-fact-value">{temperatureText(sample?.tempC)}</div>
+                      <div className="sett-fact-sub">
                         {unavailable.includes('tempC') ? 'not reported' : 'hottest sensor'}
                       </div>
                     </div>
                     <div>
-                      <div className="hearth-fact-label">Swap used</div>
-                      <div className="hearth-fact-value">
+                      <div className="sett-fact-label">Swap used</div>
+                      <div className="sett-fact-value">
                         {sample?.swap ? formatPercent(sample.swap.pct) : '–'}
                       </div>
-                      <div className="hearth-fact-sub">
+                      <div className="sett-fact-sub">
                         {sample?.swap ? 'of configured swap' : 'none configured'}
                       </div>
                     </div>
@@ -303,30 +303,30 @@ export function Home() {
 
           <Grid.Col span={{ base: 12, lg: 4 }}>
             <Stack gap="sm">
-              <div className="hearth-card">
-                <div className="hearth-card-head">
-                  <span className="hearth-card-title">Needs attention</span>
+              <div className="sett-card">
+                <div className="sett-card-head">
+                  <span className="sett-card-title">Needs attention</span>
                   {alertCount > 0 ? (
-                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--hearth-bad)' }}>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--sett-bad)' }}>
                       {alertCount} firing
                     </span>
                   ) : (
-                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--hearth-ok)' }}>clear</span>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--sett-ok)' }}>clear</span>
                   )}
                 </div>
                 {alertCount === 0 && downMonitors === 0 && updateCount === 0 ? (
-                  <div className="hearth-empty">Every machine and check is answering.</div>
+                  <div className="sett-empty">Every machine and check is answering.</div>
                 ) : (
                   <>
                     {(alerts.data ?? []).slice(0, 3).map((alert) => (
-                      <div key={`${alert.ruleId}:${alert.hostId}`} className="hearth-row">
-                        <span className="hearth-dot" data-state={alert.status === 'firing' ? 'down' : 'pending'} />
-                        <span className="hearth-row-main">
-                          <span className="hearth-row-title">
+                      <div key={`${alert.ruleId}:${alert.hostId}`} className="sett-row">
+                        <span className="sett-dot" data-state={alert.status === 'firing' ? 'down' : 'pending'} />
+                        <span className="sett-row-main">
+                          <span className="sett-row-title">
                             {alert.metric.replace('_pct', '').replace('_', ' ')} ·{' '}
                             {hosts.find((host) => host.id === alert.hostId)?.name ?? alert.hostId}
                           </span>
-                          <span className="hearth-row-sub">
+                          <span className="sett-row-sub">
                             {alert.value === null ? 'no reading' : `${Math.round(alert.value * 10) / 10}`} (limit{' '}
                             {alert.threshold})
                           </span>
@@ -334,13 +334,13 @@ export function Home() {
                       </div>
                     ))}
                     {downMonitors > 0 ? (
-                      <Link to="/monitors" className="hearth-row" style={{ textDecoration: 'none', color: 'inherit' }}>
-                        <span className="hearth-dot" data-state="down" />
-                        <span className="hearth-row-main">
-                          <span className="hearth-row-title">
+                      <Link to="/monitors" className="sett-row" style={{ textDecoration: 'none', color: 'inherit' }}>
+                        <span className="sett-dot" data-state="down" />
+                        <span className="sett-row-main">
+                          <span className="sett-row-title">
                             {downMonitors} monitor{downMonitors === 1 ? '' : 's'} down
                           </span>
-                          <span className="hearth-row-sub">
+                          <span className="sett-row-sub">
                             {(monitors.data ?? [])
                               .filter((monitor) => monitor.status === 'down')
                               .slice(0, 3)
@@ -351,13 +351,13 @@ export function Home() {
                       </Link>
                     ) : null}
                     {updateCount > 0 ? (
-                      <Link to="/apps" className="hearth-row" style={{ textDecoration: 'none', color: 'inherit' }}>
-                        <span className="hearth-dot" data-state="pending" />
-                        <span className="hearth-row-main">
-                          <span className="hearth-row-title">
+                      <Link to="/apps" className="sett-row" style={{ textDecoration: 'none', color: 'inherit' }}>
+                        <span className="sett-dot" data-state="pending" />
+                        <span className="sett-row-main">
+                          <span className="sett-row-title">
                             {updateCount} image update{updateCount === 1 ? '' : 's'}
                           </span>
-                          <span className="hearth-row-sub">
+                          <span className="sett-row-sub">
                             {(updates.data?.images ?? []).slice(0, 2).map((image) => image.image).join(', ')}
                           </span>
                         </span>
@@ -367,62 +367,62 @@ export function Home() {
                 )}
               </div>
 
-              <div className="hearth-card">
-                <div className="hearth-card-head">
-                  <span className="hearth-card-title">Recent activity</span>
+              <div className="sett-card">
+                <div className="sett-card-head">
+                  <span className="sett-card-title">Recent activity</span>
                   <Link to="/machines" style={{ fontSize: 12.5, fontWeight: 600 }}>
                     All events
                   </Link>
                 </div>
                 {activity.isLoading ? (
-                  <div className="hearth-empty">
+                  <div className="sett-empty">
                     <Loader role="status" size="sm" aria-label="Loading activity" />
                   </div>
                 ) : activity.data && activity.data.events.length > 0 ? (
                   activity.data.events.map((event) => (
-                    <div key={event.id} className="hearth-row">
-                      <span className="hearth-row-main">
-                        <span className="hearth-row-title">
+                    <div key={event.id} className="sett-row">
+                      <span className="sett-row-main">
+                        <span className="sett-row-title">
                           {actionText(event.action)}
                           {event.target ? ` · ${event.target}` : ''}
                         </span>
-                        <span className="hearth-row-sub">{formatWhen(event.ts)}</span>
+                        <span className="sett-row-sub">{formatWhen(event.ts)}</span>
                       </span>
                     </div>
                   ))
                 ) : (
-                  <div className="hearth-empty">Nothing has happened yet.</div>
+                  <div className="sett-empty">Nothing has happened yet.</div>
                 )}
               </div>
-              <div className="hearth-card">
-                <div className="hearth-card-head">
-                  <span className="hearth-card-title">Machines</span>
+              <div className="sett-card">
+                <div className="sett-card-head">
+                  <span className="sett-card-title">Machines</span>
                   <Link to="/machines" style={{ fontSize: 12.5, fontWeight: 600 }}>
                     Manage
                   </Link>
                 </div>
                 {hosts.length === 0 ? (
-                  <div className="hearth-empty">No machines yet.</div>
+                  <div className="sett-empty">No machines yet.</div>
                 ) : (
                   hosts.map((host) => (
                     <Link
                       key={host.id}
                       to="/machines/$machineId"
                       params={{ machineId: host.id }}
-                      className="hearth-row"
+                      className="sett-row"
                       style={{ textDecoration: 'none', color: 'inherit' }}
                     >
-                      <span className="hearth-dot" data-state={dotState(host.status)} />
-                      <span className="hearth-row-main">
-                        <span className="hearth-row-title">{host.name}</span>
-                        <span className="hearth-row-sub">
+                      <span className="sett-dot" data-state={dotState(host.status)} />
+                      <span className="sett-row-main">
+                        <span className="sett-row-title">{host.name}</span>
+                        <span className="sett-row-sub">
                           {host.kind === 'agent' ? 'Remote machine' : 'This machine'} ·{' '}
                           {host.metrics
                             ? `CPU ${formatPercent(host.metrics.cpuPct)} · Memory ${formatPercent(host.metrics.memPct)}`
                             : `Last seen ${formatWhen(host.lastSeenAt ?? undefined)}`}
                         </span>
                       </span>
-                      <span style={{ fontSize: 12, color: 'var(--hearth-ink-dim)' }}>{host.status}</span>
+                      <span style={{ fontSize: 12, color: 'var(--sett-ink-dim)' }}>{host.status}</span>
                     </Link>
                   ))
                 )}

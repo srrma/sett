@@ -29,7 +29,7 @@
   "seedFiles": [
     {
       "path": "config/server-settings.json",
-      "content": "{\n  \"name\": \"A Hearth server\",\n  \"description\": \"\",\n  \"tags\": [],\n  \"max_players\": 0,\n  \"visibility\": { \"public\": false, \"lan\": true },\n  \"username\": \"\",\n  \"token\": \"\",\n  \"game_password\": \"\",\n  \"require_user_verification\": false,\n  \"autosave_interval\": 10,\n  \"autosave_slots\": 5,\n  \"afk_autokick_interval\": 0,\n  \"auto_pause\": true\n}\n"
+      "content": "{\n  \"name\": \"A Sett server\",\n  \"description\": \"\",\n  \"tags\": [],\n  \"max_players\": 0,\n  \"visibility\": { \"public\": false, \"lan\": true },\n  \"username\": \"\",\n  \"token\": \"\",\n  \"game_password\": \"\",\n  \"require_user_verification\": false,\n  \"autosave_interval\": 10,\n  \"autosave_slots\": 5,\n  \"afk_autokick_interval\": 0,\n  \"auto_pause\": true\n}\n"
     }
   ],
   "console": { "mode": "rcon", "transport": "exec", "exec": ["rcon"] },
@@ -43,7 +43,7 @@
     }
   ],
   "notes": [
-    "The Factorio folder belongs to user 845, the user the game runs as. Hearth sets that on create.",
+    "The Factorio folder belongs to user 845, the user the game runs as. Sett sets that on create.",
     "The console talks to the server with the rcon client that ships in the image; the rcon port is never exposed."
   ],
   "firstStartSeconds": 120

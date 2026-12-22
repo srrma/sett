@@ -17,7 +17,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Link, useBlocker, useNavigate, useParams } from '@tanstack/react-router';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 
-import type { AppSummary, StackSummary } from '@hearth/shared';
+import type { AppSummary, StackSummary } from '@sett/shared';
 
 import { ApiError } from '../api/client';
 import {
@@ -230,7 +230,7 @@ export function StackPage() {
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
             <Group gap="xs">
-              <h1 className="hearth-page-title">{stack.name}</h1>
+              <h1 className="sett-page-title">{stack.name}</h1>
               {stack.source === 'imported' ? (
                 <Badge variant="light" color="yellow">
                   Imported

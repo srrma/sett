@@ -1,4 +1,4 @@
-import type { ApiErrorBody } from '@hearth/shared';
+import type { ApiErrorBody } from '@sett/shared';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -27,7 +27,7 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
       signal: init.signal ?? AbortSignal.timeout(30_000),
       headers: {
         ...(init.body !== undefined ? { 'content-type': 'application/json' } : {}),
-        'x-hearth-csrf': '1',
+        'x-sett-csrf': '1',
         ...init.headers,
       },
     });

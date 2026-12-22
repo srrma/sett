@@ -1,4 +1,4 @@
-// Pterodactyl egg → Hearth template, metadata only.
+// Pterodactyl egg → Sett template, metadata only.
 //
 //   node scripts/import-egg.ts <egg.json> --out <template.json> [options]
 //
@@ -13,7 +13,7 @@
 // script (the script is printed, never run).
 import { readFileSync, writeFileSync } from 'node:fs';
 
-import { convertEgg, EggImportRefused, type EggImportOptions } from '@hearth/game-templates';
+import { convertEgg, EggImportRefused, type EggImportOptions } from '@sett/game-templates';
 
 const USAGE = `Usage: node scripts/import-egg.ts <egg.json> --out <template.json> [options]
 

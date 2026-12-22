@@ -104,7 +104,7 @@ export const templateMountSchema = z.object({
   target: z.string().regex(/^\/[A-Za-z0-9._/-]+$/, 'An absolute container path'),
 });
 
-/** A file Hearth writes into the data folder before the first start. */
+/** A file Sett writes into the data folder before the first start. */
 export const templateSeedFileSchema = z.object({
   path: z
     .string()
@@ -205,7 +205,7 @@ export const gameTemplateSchema = z
     command: z.array(z.string().min(1)).optional(),
     /** Files written into the data folder before the first start. */
     seedFiles: z.array(templateSeedFileSchema).default([]),
-    /** `manual` means the image needs a one-time install step Hearth cannot run. */
+    /** `manual` means the image needs a one-time install step Sett cannot run. */
     install: z.enum(['auto', 'manual']).default('auto'),
     /** Where the template came from, for maintainers. Never shown in the UI. */
     source: z.string().max(500).optional(),

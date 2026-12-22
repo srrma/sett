@@ -13,7 +13,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, type ReactNode } from 'react';
 
-import type { GameSummary } from '@hearth/shared';
+import type { GameSummary } from '@sett/shared';
 
 import { useGames, useMe, useSetupStatus } from '../api/queries';
 import { Shell } from '../components/Shell';
@@ -79,7 +79,7 @@ export function Games() {
       <Stack gap="md">
         <Group justify="space-between">
           <div>
-            <h1 className="hearth-page-title">Game servers</h1>
+            <h1 className="sett-page-title">Game servers</h1>
           </div>
           {canOperate ? (
             <Button component={Link} to="/games/new">

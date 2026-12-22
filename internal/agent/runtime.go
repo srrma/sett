@@ -13,13 +13,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/srrma/hearth/internal/agent/collect"
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/agent/files"
-	"github.com/srrma/hearth/internal/agent/fsguard"
-	"github.com/srrma/hearth/internal/agent/games"
-	"github.com/srrma/hearth/internal/agent/rpc"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/collect"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/agent/files"
+	"github.com/srrma/sett/internal/agent/fsguard"
+	"github.com/srrma/sett/internal/agent/games"
+	"github.com/srrma/sett/internal/agent/rpc"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // Runtime answers the methods a remote agent serves. One runtime lives per
@@ -202,7 +202,7 @@ func fileFailure(err error) error {
 	case errors.Is(err, fs.ErrExist):
 		return rpc.Fail(rpc.Conflict, "Something is already there with that name.")
 	case errors.Is(err, fs.ErrPermission):
-		return rpc.Fail(rpc.UpstreamFailure, "Hearth is not allowed to change that. Check who owns it.")
+		return rpc.Fail(rpc.UpstreamFailure, "Sett is not allowed to change that. Check who owns it.")
 	case errors.Is(err, syscall.ENOTEMPTY):
 		return rpc.Fail(rpc.Conflict, "That folder is not empty.")
 	case errors.Is(err, syscall.EISDIR):

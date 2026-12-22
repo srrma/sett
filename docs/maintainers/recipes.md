@@ -45,7 +45,7 @@ settings are all driven by the fields below.
   ],
   "console": { "mode": "stdin" }, // or rcon (socket/exec), or log
   "players": { "method": "log", "joinRegex": "has joined", "leaveRegex": "has left" },
-  "answers": [{ "key": "worldName", "type": "text", "label": "World name", "default": "Hearth" }],
+  "answers": [{ "key": "worldName", "type": "text", "label": "World name", "default": "Sett" }],
 }
 ```
 
@@ -59,7 +59,7 @@ Field rules worth knowing before you invent one:
   is refused when the template loads.
 - `seedFiles` writes a file into the data folder before the first start (for example
   Factorio's `server-settings.json`). It is written once, never overwritten.
-- `dataOwner` makes Hearth give the data folder to the image's user (Factorio is 845). If the
+- `dataOwner` makes Sett give the data folder to the image's user (Factorio is 845). If the
   machine refuses, the user gets a plain permission message instead of a crash loop.
 - `console.mode`: `stdin` attaches to the container, `rcon` sends through either a loopback
   socket (`transport: "socket"`, port never published) or the image's own client
@@ -68,7 +68,7 @@ Field rules worth knowing before you invent one:
   the comma-separated names), `log` with `countRegex` or `joinRegex`+`leaveRegex` (always
   shown as estimated), or `none`.
 - `backup.before`/`after` bracket every archive with the game's save commands.
-- `install: "manual"` means the image needs a one-time step Hearth cannot run; the wizard
+- `install: "manual"` means the image needs a one-time step Sett cannot run; the wizard
   says so instead of pretending it will just start.
 
 The conformance test in `internal/gametemplates/template_test.go` generates and validates

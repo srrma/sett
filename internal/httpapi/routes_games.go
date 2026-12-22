@@ -5,11 +5,11 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/srrma/hearth/internal/agent/fsguard"
-	"github.com/srrma/hearth/internal/agent/rpc"
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/gametemplates"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/fsguard"
+	"github.com/srrma/sett/internal/agent/rpc"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/gametemplates"
+	"github.com/srrma/sett/internal/wire"
 )
 
 func (s *Server) localGames() (*core.GameService, error) {
@@ -111,7 +111,7 @@ func (s *Server) gameAction(w http.ResponseWriter, r *http.Request) error {
 	}
 	action := r.PathValue("action")
 	if action != "start" && action != "stop" && action != "restart" {
-		return notFound("Hearth has nothing at that address.")
+		return notFound("Sett has nothing at that address.")
 	}
 	games, err := s.localGames()
 	if err != nil {
@@ -609,7 +609,7 @@ func (s *Server) gameConfigWrite(w http.ResponseWriter, r *http.Request) error {
 		}
 	}
 	if chosen == nil {
-		return &core.GameInvalid{Message: "Hearth changes settings only in the files this game declares. Use the Files tab to edit other files."}
+		return &core.GameInvalid{Message: "Sett changes settings only in the files this game declares. Use the Files tab to edit other files."}
 	}
 	for key, value := range body.Values {
 		if len(key) > 200 || len(value) > 2000 {

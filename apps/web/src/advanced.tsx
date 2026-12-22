@@ -7,7 +7,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
  * another's.
  */
 
-const KEY = 'hearth.advanced';
+const KEY = 'sett.advanced';
 
 type AdvancedValue = { advanced: boolean; setAdvanced: (value: boolean) => void };
 

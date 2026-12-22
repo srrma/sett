@@ -19,7 +19,7 @@ import (
 
 // A backup is the whole data folder as one archive, written outside the stack
 // so a compose edit or a stack delete can never take the only copy with it.
-// Hearth writes the archive itself (tar + zstd in-process), so no separate
+// Sett writes the archive itself (tar + zstd in-process), so no separate
 // `tar` or `zstd` program has to be installed beside it.
 
 type BackupResult struct {
@@ -318,7 +318,7 @@ func RestoreBackup(archivePath, targetDir string, now func() int64, extract func
 	stamp := now()
 	staging := fmt.Sprintf("%s.restore-%d", targetDir, stamp)
 	if err := extract(archivePath, staging); err != nil {
-		// The staging folder is Hearth's own temporary copy, not user data.
+		// The staging folder is Sett's own temporary copy, not user data.
 		_ = os.RemoveAll(staging)
 		return nil, err
 	}

@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/srrma/hearth/internal/config"
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/config"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // App is everything a route needs. Built once at boot, never mutated after.
@@ -185,7 +185,7 @@ func (s *Server) routes() {
 // page route, and an honest 404 for a missing asset.
 func (s *Server) serveWeb(w http.ResponseWriter, r *http.Request) {
 	if strings.HasPrefix(r.URL.Path, "/api/") {
-		writeJSON(w, http.StatusNotFound, wire.NewAPIError("NOT_FOUND", "Hearth has nothing at that address."))
+		writeJSON(w, http.StatusNotFound, wire.NewAPIError("NOT_FOUND", "Sett has nothing at that address."))
 		return
 	}
 	webRoot := s.app.WebRoot
@@ -193,7 +193,7 @@ func (s *Server) serveWeb(w http.ResponseWriter, r *http.Request) {
 		// The dashboard has not been built (or this is a fresh source checkout).
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.WriteHeader(http.StatusServiceUnavailable)
-		_, _ = w.Write([]byte("The Hearth web app has not been built yet.\nRun \"pnpm build\" in the project folder, then start Hearth again.\n"))
+		_, _ = w.Write([]byte("The Sett web app has not been built yet.\nRun \"pnpm build\" in the project folder, then start Sett again.\n"))
 		return
 	}
 	cleaned := filepath.Clean(strings.TrimPrefix(r.URL.Path, "/"))

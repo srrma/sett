@@ -142,9 +142,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const hostSwitcher = (
     <Menu position="bottom-start" width={230} withArrow>
       <Menu.Target>
-        <UnstyledButton className="hearth-host-button" aria-label="Choose machine">
+        <UnstyledButton className="sett-host-button" aria-label="Choose machine">
           <span
-            className="hearth-dot"
+            className="sett-dot"
             data-state={
               selected?.status === 'online'
                 ? 'online'
@@ -156,10 +156,10 @@ export function Shell({ children }: { children: ReactNode }) {
             }
           />
           <span style={{ minWidth: 0, flex: 1 }}>
-            <span className="hearth-host-name" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span className="sett-host-name" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {selected?.name ?? 'This machine'}
             </span>
-            <span className="hearth-host-kind" style={{ display: 'block' }}>
+            <span className="sett-host-kind" style={{ display: 'block' }}>
               {selected?.kind === 'agent' ? 'Remote machine' : 'This machine'} · {selected?.status ?? 'unknown'}
             </span>
           </span>
@@ -174,7 +174,7 @@ export function Shell({ children }: { children: ReactNode }) {
             onClick={() => select(host.id)}
             leftSection={
               <span
-                className="hearth-dot"
+                className="sett-dot"
                 data-state={
                   host.status === 'online'
                     ? 'online'
@@ -219,7 +219,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   height: 16,
                   padding: '0 4px',
                   borderRadius: 999,
-                  background: 'var(--hearth-bad)',
+                  background: 'var(--sett-bad)',
                   color: '#fff',
                   fontSize: 10,
                   fontWeight: 700,
@@ -245,7 +245,7 @@ export function Shell({ children }: { children: ReactNode }) {
               key={`${alert.ruleId}:${alert.hostId}`}
               onClick={() => void navigate({ to: '/machines/$machineId', params: { machineId: alert.hostId } })}
               leftSection={
-                <span className="hearth-dot" data-state={alert.status === 'firing' ? 'down' : 'pending'} />
+                <span className="sett-dot" data-state={alert.status === 'firing' ? 'down' : 'pending'} />
               }
             >
               <Text size="sm">
@@ -293,15 +293,15 @@ export function Shell({ children }: { children: ReactNode }) {
       navbar={{ width: 248, breakpoint: 'md', collapsed: { mobile: true } }}
       padding={{ base: 'md', sm: 'lg' }}
     >
-      <AppShell.Navbar p="sm" style={{ background: 'var(--hearth-surface)' }}>
+      <AppShell.Navbar p="sm" style={{ background: 'var(--sett-surface)' }}>
         <AppShell.Section>
-          <Link to="/" className="hearth-brand">
+          <Link to="/" className="sett-brand">
             <Logo size={30} />
             <span>
-              <span className="hearth-brand-name" style={{ display: 'block' }}>
+              <span className="sett-brand-name" style={{ display: 'block' }}>
                 Sett
               </span>
-              <span className="hearth-brand-sub" style={{ display: 'block' }}>
+              <span className="sett-brand-sub" style={{ display: 'block' }}>
                 Homelab console
               </span>
             </span>
@@ -312,12 +312,12 @@ export function Shell({ children }: { children: ReactNode }) {
         <AppShell.Section grow component={ScrollArea} mt={6}>
           {NAV.map((group) => (
             <div key={group.group}>
-              <div className="hearth-nav-group">{group.group}</div>
+              <div className="sett-nav-group">{group.group}</div>
               {group.items.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="hearth-nav-link"
+                  className="sett-nav-link"
                   data-active={isCurrent(item.to)}
                   aria-current={isCurrent(item.to) ? 'page' : undefined}
                   activeOptions={{ exact: item.to === '/' }}
@@ -325,7 +325,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   {item.icon}
                   <span style={{ flex: 1 }}>{item.label}</span>
                   {item.to === '/monitors' && alertCount > 0 ? (
-                    <span className="hearth-nav-badge">{alertCount}</span>
+                    <span className="sett-nav-badge">{alertCount}</span>
                   ) : null}
                 </Link>
               ))}
@@ -333,14 +333,14 @@ export function Shell({ children }: { children: ReactNode }) {
           ))}
         </AppShell.Section>
 
-        <AppShell.Section className="hearth-nav-footer">
-          <Link to="/settings" className="hearth-nav-link" data-active={isCurrent('/settings')}>
+        <AppShell.Section className="sett-nav-footer">
+          <Link to="/settings" className="sett-nav-link" data-active={isCurrent('/settings')}>
             <IconSettings size={17} />
             <span style={{ flex: 1 }}>Settings</span>
           </Link>
           <Menu position="top-start" width={220} withArrow>
             <Menu.Target>
-              <UnstyledButton className="hearth-nav-link" style={{ width: '100%' }} aria-label="Account">
+              <UnstyledButton className="sett-nav-link" style={{ width: '100%' }} aria-label="Account">
                 <IconUser size={17} />
                 <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {me.data?.user.name ?? 'Account'}
@@ -371,11 +371,11 @@ export function Shell({ children }: { children: ReactNode }) {
       <AppShell.Header
         component="nav"
         aria-label="Top bar"
-        style={{ background: 'var(--hearth-surface)' }}
+        style={{ background: 'var(--sett-surface)' }}
       >
         <Group h="100%" px={{ base: 'sm', sm: 'md' }} gap="sm" wrap="nowrap" justify="space-between">
           <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
-            <span className="hearth-dot" data-state={selected?.status === 'online' ? 'online' : selected?.status ?? 'unknown'} />
+            <span className="sett-dot" data-state={selected?.status === 'online' ? 'online' : selected?.status ?? 'unknown'} />
             <Text size="sm" fw={600} style={{ whiteSpace: 'nowrap' }}>
               {sectionFor(pathname)}
             </Text>
@@ -405,11 +405,11 @@ export function Shell({ children }: { children: ReactNode }) {
         </Group>
       </AppShell.Header>
 
-      <AppShell.Main className="hearth-main">
-        <div className="hearth-page">{children}</div>
+      <AppShell.Main className="sett-main">
+        <div className="sett-page">{children}</div>
       </AppShell.Main>
 
-      <nav className="hearth-mobile-nav" aria-label="Main">
+      <nav className="sett-mobile-nav" aria-label="Main">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
@@ -424,7 +424,7 @@ export function Shell({ children }: { children: ReactNode }) {
               gap: 2,
               minHeight: 44,
               flex: 1,
-              color: isCurrent(item.to) ? 'var(--hearth-accent)' : 'inherit',
+              color: isCurrent(item.to) ? 'var(--sett-accent)' : 'inherit',
               textDecoration: 'none',
             }}
           >

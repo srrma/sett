@@ -1,5 +1,5 @@
 // Package agentlink is the outbound connection a remote machine's agent keeps
-// to Hearth: trust on first use for the hub key, an ed25519 identity, a
+// to Sett: trust on first use for the hub key, an ed25519 identity, a
 // handshake, then the RPC dispatcher.
 package agentlink
 
@@ -16,7 +16,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/srrma/hearth/internal/security"
+	"github.com/srrma/sett/internal/security"
 )
 
 type AgentKey struct {
@@ -111,13 +111,13 @@ func readSSHBytes(blob []byte, offset int) ([]byte, int) {
 }
 
 var ErrHubKeyChanged = errors.New(
-	"The hub key changed. If you reinstalled Hearth on purpose, run the install command again with --accept-new-hub.",
+	"The hub key changed. If you reinstalled Sett on purpose, run the install command again with --accept-new-hub.",
 )
 
 var ErrHubNotProven = errors.New(
-	"Hearth did not sign its challenge with the hub key, so this machine will not connect. " +
-		"Someone may be between this machine and Hearth. If Hearth itself is older than this " +
-		"agent, update Hearth.",
+	"Sett did not sign its challenge with the hub key, so this machine will not connect. " +
+		"Someone may be between this machine and Sett. If Sett itself is older than this " +
+		"agent, update Sett.",
 )
 
 type StatePaths struct {

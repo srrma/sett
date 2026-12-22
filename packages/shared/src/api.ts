@@ -292,7 +292,7 @@ export const appStatsSchema = z.object({
   points: z.array(appStatsPointSchema),
 });
 
-export const stackSourceSchema = z.enum(['hearth', 'imported', 'template']);
+export const stackSourceSchema = z.enum(['sett', 'imported', 'template']);
 
 export const stackServiceSchema = z.object({
   name: z.string(),

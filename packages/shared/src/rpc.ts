@@ -66,7 +66,7 @@ export type RpcError = z.infer<typeof rpcErrorSchema>;
 export type RpcResponse = z.infer<typeof rpcResponseSchema>;
 export type RpcMessage = z.infer<typeof rpcMessageSchema>;
 
-export const AGENT_SUBPROTOCOL = 'hearth-agent.v1';
+export const AGENT_SUBPROTOCOL = 'sett-agent.v1';
 
 /** What `host.info` returns, and what an agent sends when it pairs. */
 export const hostInfoSchema = z.object({

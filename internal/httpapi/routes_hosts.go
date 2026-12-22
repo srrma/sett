@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/gametemplates"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/gametemplates"
+	"github.com/srrma/sett/internal/wire"
 )
 
 func (s *Server) requireHost(r *http.Request, id string) (*core.Host, error) {
@@ -16,7 +16,7 @@ func (s *Server) requireHost(r *http.Request, id string) (*core.Host, error) {
 		return nil, err
 	}
 	if host == nil {
-		return nil, notFound("That machine is not one Hearth knows about.")
+		return nil, notFound("That machine is not one Sett knows about.")
 	}
 	return host, nil
 }
@@ -24,7 +24,7 @@ func (s *Server) requireHost(r *http.Request, id string) (*core.Host, error) {
 func (s *Server) requireHostServices(id string) (*core.HostServices, error) {
 	services := s.app.Registry.Get(id)
 	if services == nil {
-		return nil, apiError(http.StatusNotFound, "HOST_NOT_FOUND", "Hearth does not know that machine.")
+		return nil, apiError(http.StatusNotFound, "HOST_NOT_FOUND", "Sett does not know that machine.")
 	}
 	if !services.Connected {
 		return nil, apiError(http.StatusServiceUnavailable, "AGENT_OFFLINE", "That machine is not connected right now.")
@@ -35,7 +35,7 @@ func (s *Server) requireHostServices(id string) (*core.HostServices, error) {
 func (s *Server) requireAppServices(appID string) (*core.HostServices, error) {
 	services := s.app.Registry.ForApp(appID)
 	if services == nil {
-		return nil, apiError(http.StatusNotFound, "APP_NOT_FOUND", "Hearth does not know that app. It may have been removed.")
+		return nil, apiError(http.StatusNotFound, "APP_NOT_FOUND", "Sett does not know that app. It may have been removed.")
 	}
 	if !services.Connected {
 		return nil, apiError(http.StatusServiceUnavailable, "AGENT_OFFLINE", "That machine is not connected right now.")
@@ -167,7 +167,7 @@ func (s *Server) updateHost(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if updated == nil {
-		return notFound("That machine is not one Hearth knows about.")
+		return notFound("That machine is not one Sett knows about.")
 	}
 	detail := map[string]any{}
 	if body.Name != nil {
@@ -197,7 +197,7 @@ func (s *Server) removeHost(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if host.ID == core.LocalHostID {
-		return refused("LOCAL_HOST", "The machine Hearth runs on cannot be removed.", "")
+		return refused("LOCAL_HOST", "The machine Sett runs on cannot be removed.", "")
 	}
 	var stackCount int
 	if err := s.app.DB.QueryRow(`SELECT COUNT(*) FROM stacks WHERE host_id = ?`, host.ID).Scan(&stackCount); err != nil {

@@ -6,13 +6,13 @@ import (
 	"encoding/hex"
 	"time"
 
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/wire"
 )
 
 const (
-	SessionCookie = "hearth_sid"
-	CSRFCookie    = "hearth_csrf"
+	SessionCookie = "sett_sid"
+	CSRFCookie    = "sett_csrf"
 	SessionTTL    = 30 * 24 * time.Hour
 )
 

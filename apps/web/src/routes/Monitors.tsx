@@ -45,7 +45,7 @@ import type {
   Monitor,
   MonitorKind,
   UpdateMonitorRequest,
-} from '@hearth/shared';
+} from '@sett/shared';
 
 import {
   useActiveAlerts,
@@ -278,7 +278,7 @@ export function Monitors() {
       <Stack gap="lg">
         <Group justify="space-between">
           <div>
-            <h1 className="hearth-page-title">Monitors</h1>
+            <h1 className="sett-page-title">Monitors</h1>
           </div>
           {canOperate ? <Button onClick={() => openMonitor(null)}>Add monitor</Button> : null}
         </Group>

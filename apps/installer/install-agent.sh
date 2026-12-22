@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# Installs the Hearth agent on a second machine. Run with sudo:
+# Installs the Sett agent on a second machine. Run with sudo:
 #   curl -fsSL http://<hub>:8080/install-agent.sh | sudo bash -s -- \
 #     --hub http://<hub>:8080 --token <token> --key <hub-key>
 set -euo pipefail
 
-HUB="${HEARTH_AGENT_HUB:-}"
-TOKEN="${HEARTH_AGENT_TOKEN:-}"
-HUB_KEY="${HEARTH_AGENT_HUB_KEY:-}"
-ACCEPT_NEW_HUB="${HEARTH_AGENT_ACCEPT_NEW_HUB:-0}"
-DATA_DIR="${HEARTH_AGENT_DATA_DIR:-/var/lib/hearth-agent}"
-APP_DIR="/opt/hearth-agent"
-TARBALL_URL="${HEARTH_AGENT_TARBALL_URL:-}"
-AGENT_IMAGE="${HEARTH_AGENT_IMAGE:-ghcr.io/srrma/hearth-agent:0.1.0}"
+HUB="${SETT_AGENT_HUB:-}"
+TOKEN="${SETT_AGENT_TOKEN:-}"
+HUB_KEY="${SETT_AGENT_HUB_KEY:-}"
+ACCEPT_NEW_HUB="${SETT_AGENT_ACCEPT_NEW_HUB:-0}"
+DATA_DIR="${SETT_AGENT_DATA_DIR:-/var/lib/sett-agent}"
+APP_DIR="/opt/sett-agent"
+TARBALL_URL="${SETT_AGENT_TARBALL_URL:-}"
+AGENT_IMAGE="${SETT_AGENT_IMAGE:-ghcr.io/srrma/sett-agent:0.1.0}"
 MODE="auto"
 
-say() { printf 'hearth-agent installer: %s\n' "$*"; }
-fail() { printf 'hearth-agent installer: %s\n' "$*" >&2; exit 1; }
+say() { printf 'sett-agent installer: %s\n' "$*"; }
+fail() { printf 'sett-agent installer: %s\n' "$*" >&2; exit 1; }
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -32,11 +32,11 @@ while [ "$#" -gt 0 ]; do
 Usage: install-agent.sh --hub <url> --token <token> --key <hub-key> [options]
 
 Options:
-  --hub <url>          Hearth address, for example http://192.168.1.20:8080
+  --hub <url>          Sett address, for example http://192.168.1.20:8080
   --token <token>      one-use pairing token from the Add machine dialog
-  --key <hub-key>      Hearth public key shown in the install command
-  --accept-new-hub     trust a new Hearth key after reinstalling Hearth
-  --data-dir <dir>     agent state directory (default /var/lib/hearth-agent)
+  --key <hub-key>      Sett public key shown in the install command
+  --accept-new-hub     trust a new Sett key after reinstalling Sett
+  --data-dir <dir>     agent state directory (default /var/lib/sett-agent)
   --tarball <url|path> agent bundle to install
   --container          run the agent as a Docker container
   --systemd            run the agent as a systemd service
@@ -48,9 +48,9 @@ USAGE
 done
 
 [ "$(id -u)" -eq 0 ] || fail "run this command with sudo."
-[ -n "$HUB" ] || fail "say where Hearth is with --hub."
+[ -n "$HUB" ] || fail "say where Sett is with --hub."
 [ -n "$TOKEN" ] || fail "say which pairing token to use with --token."
-[ -n "$HUB_KEY" ] || fail "say which Hearth key to trust with --key."
+[ -n "$HUB_KEY" ] || fail "say which Sett key to trust with --key."
 
 case "$HUB" in
   http://*|https://*) ;;
@@ -65,31 +65,31 @@ case "$ARCH" in
 esac
 
 if [ -z "$TARBALL_URL" ]; then
-  TARBALL_URL="https://github.com/srrma/hearth/releases/latest/download/hearth-agent-linux-${AGENT_ARCH}.tar.gz"
+  TARBALL_URL="https://github.com/srrma/sett/releases/latest/download/sett-agent-linux-${AGENT_ARCH}.tar.gz"
 fi
 
 write_uninstaller() {
-  mkdir -p /opt/hearth-agent
-  cat > /opt/hearth-agent/uninstall.sh <<'UNINSTALL'
+  mkdir -p /opt/sett-agent
+  cat > /opt/sett-agent/uninstall.sh <<'UNINSTALL'
 #!/usr/bin/env bash
-# Stops and removes the Hearth agent. Your machine's containers are not touched.
+# Stops and removes the Sett agent. Your machine's containers are not touched.
 set -euo pipefail
 if [ "$(id -u)" -ne 0 ]; then
   printf 'Run this with sudo.\n' >&2
   exit 1
 fi
-if command -v systemctl >/dev/null 2>&1 && [ -f /etc/systemd/system/hearth-agent.service ]; then
-  systemctl disable --now hearth-agent >/dev/null 2>&1 || true
-  rm -f /etc/systemd/system/hearth-agent.service /etc/hearth-agent.env
+if command -v systemctl >/dev/null 2>&1 && [ -f /etc/systemd/system/sett-agent.service ]; then
+  systemctl disable --now sett-agent >/dev/null 2>&1 || true
+  rm -f /etc/systemd/system/sett-agent.service /etc/sett-agent.env
   systemctl daemon-reload || true
 fi
 if command -v docker >/dev/null 2>&1; then
-  docker rm -f hearth-agent >/dev/null 2>&1 || true
+  docker rm -f sett-agent >/dev/null 2>&1 || true
 fi
-rm -rf /opt/hearth-agent
-printf 'hearth-agent has been removed.\n'
+rm -rf /opt/sett-agent
+printf 'sett-agent has been removed.\n'
 UNINSTALL
-  chmod 755 /opt/hearth-agent/uninstall.sh
+  chmod 755 /opt/sett-agent/uninstall.sh
 }
 
 if [ "$MODE" = "auto" ]; then
@@ -108,25 +108,25 @@ if [ "$MODE" = "container" ]; then
   mkdir -p "$DATA_DIR"
   ACCEPT_FLAG=""
   if [ "$ACCEPT_NEW_HUB" = "1" ]; then ACCEPT_FLAG="--accept-new-hub"; fi
-  docker rm -f hearth-agent >/dev/null 2>&1 || true
+  docker rm -f sett-agent >/dev/null 2>&1 || true
   docker run -d \
-    --name hearth-agent \
+    --name sett-agent \
     --restart unless-stopped \
     --network host \
     -v /var/run/docker.sock:/var/run/docker.sock \
     -v /proc:/host/proc:ro \
     -v /sys:/host/sys:ro \
-    -v "${DATA_DIR}:/var/lib/hearth-agent" \
-    -e HEARTH_HOST_PROC=/host/proc \
-    -e HEARTH_HOST_SYS=/host/sys \
-    -e HEARTH_AGENT_DATA_DIR=/var/lib/hearth-agent \
-    -e "HEARTH_AGENT_HUB=${HUB}" \
-    -e "HEARTH_AGENT_TOKEN=${TOKEN}" \
-    -e "HEARTH_AGENT_HUB_KEY=${HUB_KEY}" \
-    -e "HEARTH_AGENT_ACCEPT_NEW_HUB=${ACCEPT_NEW_HUB}" \
+    -v "${DATA_DIR}:/var/lib/sett-agent" \
+    -e SETT_HOST_PROC=/host/proc \
+    -e SETT_HOST_SYS=/host/sys \
+    -e SETT_AGENT_DATA_DIR=/var/lib/sett-agent \
+    -e "SETT_AGENT_HUB=${HUB}" \
+    -e "SETT_AGENT_TOKEN=${TOKEN}" \
+    -e "SETT_AGENT_HUB_KEY=${HUB_KEY}" \
+    -e "SETT_AGENT_ACCEPT_NEW_HUB=${ACCEPT_NEW_HUB}" \
     "${AGENT_IMAGE}" ${ACCEPT_FLAG} >/dev/null
   write_uninstaller
-  say "container started. Check it with: docker logs hearth-agent"
+  say "container started. Check it with: docker logs sett-agent"
   exit 0
 fi
 
@@ -141,15 +141,15 @@ if ! command -v curl >/dev/null 2>&1; then
   fi
 fi
 
-if ! id hearth-agent >/dev/null 2>&1; then
-  useradd --system --home-dir "$DATA_DIR" --shell /usr/sbin/nologin hearth-agent
+if ! id sett-agent >/dev/null 2>&1; then
+  useradd --system --home-dir "$DATA_DIR" --shell /usr/sbin/nologin sett-agent
 fi
 if getent group docker >/dev/null 2>&1; then
-  usermod -aG docker hearth-agent || true
+  usermod -aG docker sett-agent || true
 fi
 
 mkdir -p "$APP_DIR" "$DATA_DIR"
-chown -R hearth-agent:hearth-agent "$DATA_DIR"
+chown -R sett-agent:sett-agent "$DATA_DIR"
 
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
@@ -165,18 +165,18 @@ if [ -d "$APP_DIR/app/package" ]; then
   cp -a "$APP_DIR/app/package/." "$APP_DIR/app/"
   rm -rf "$APP_DIR/app/package"
 fi
-[ -x "$APP_DIR/app/hearth-agent" ] || fail "the agent bundle does not contain the hearth-agent binary."
-chmod 0755 "$APP_DIR/app/hearth-agent"
+[ -x "$APP_DIR/app/sett-agent" ] || fail "the agent bundle does not contain the sett-agent binary."
+chmod 0755 "$APP_DIR/app/sett-agent"
 
-cat > /etc/hearth-agent.env <<EOF
-HEARTH_AGENT_DATA_DIR=${DATA_DIR}
-HEARTH_AGENT_HUB=${HUB}
-HEARTH_AGENT_TOKEN=${TOKEN}
-HEARTH_AGENT_HUB_KEY=${HUB_KEY}
-HEARTH_AGENT_ACCEPT_NEW_HUB=${ACCEPT_NEW_HUB}
+cat > /etc/sett-agent.env <<EOF
+SETT_AGENT_DATA_DIR=${DATA_DIR}
+SETT_AGENT_HUB=${HUB}
+SETT_AGENT_TOKEN=${TOKEN}
+SETT_AGENT_HUB_KEY=${HUB_KEY}
+SETT_AGENT_ACCEPT_NEW_HUB=${ACCEPT_NEW_HUB}
 EOF
-chmod 600 /etc/hearth-agent.env
-chown root:root /etc/hearth-agent.env
+chmod 600 /etc/sett-agent.env
+chown root:root /etc/sett-agent.env
 
 # systemd refuses to start a unit that names a group the machine does not have,
 # so the line is written only when the group is there.
@@ -186,19 +186,19 @@ else
   DOCKER_GROUP_LINE="# No docker group on this machine."
   echo "note: this machine has no 'docker' group, so the agent cannot reach Docker until one exists." >&2
 fi
-cat > /etc/systemd/system/hearth-agent.service <<EOF
+cat > /etc/systemd/system/sett-agent.service <<EOF
 [Unit]
-Description=Hearth remote agent
+Description=Sett remote agent
 After=network-online.target docker.service
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=hearth-agent
-Group=hearth-agent
+User=sett-agent
+Group=sett-agent
 ${DOCKER_GROUP_LINE}
-EnvironmentFile=/etc/hearth-agent.env
-ExecStart=${APP_DIR}/app/hearth-agent
+EnvironmentFile=/etc/sett-agent.env
+ExecStart=${APP_DIR}/app/sett-agent
 Restart=always
 RestartSec=3
 NoNewPrivileges=true
@@ -212,5 +212,5 @@ EOF
 write_uninstaller
 
 systemctl daemon-reload
-systemctl enable --now hearth-agent
-say "hearth-agent is running. It will appear in Hearth within a few seconds."
+systemctl enable --now sett-agent
+say "sett-agent is running. It will appear in Sett within a few seconds."

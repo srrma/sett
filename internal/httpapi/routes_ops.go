@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/wire"
 )
 
 var opsRanges = map[string]int64{"1h": 3_600_000, "24h": 86_400_000, "7d": 604_800_000}
@@ -170,7 +170,7 @@ func (s *Server) createAlertRule(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if !validAlertMetric(body.Metric) {
-		return badRequest("VALIDATION_FAILED", "That is not a metric Hearth watches.")
+		return badRequest("VALIDATION_FAILED", "That is not a metric Sett watches.")
 	}
 	if body.ForS != nil && (*body.ForS < 0 || *body.ForS > 86_400) {
 		return badRequest("VALIDATION_FAILED", "The pending window is 0 to 86400 seconds.")
@@ -204,7 +204,7 @@ func (s *Server) updateAlertRule(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if !validAlertMetric(body.Metric) {
-		return badRequest("VALIDATION_FAILED", "That is not a metric Hearth watches.")
+		return badRequest("VALIDATION_FAILED", "That is not a metric Sett watches.")
 	}
 	updated, err := s.app.Alerts.UpdateRule(r.PathValue("id"), body,
 		core.AlertMeta{UserID: &user.ID, IP: strPointer(s.clientIP(r))})
@@ -270,7 +270,7 @@ func (s *Server) createNotification(w http.ResponseWriter, r *http.Request) erro
 		return err
 	}
 	if !validNotificationKind(body.Kind) {
-		return badRequest("VALIDATION_FAILED", "That is not a kind of channel Hearth sends to.")
+		return badRequest("VALIDATION_FAILED", "That is not a kind of channel Sett sends to.")
 	}
 	if name := stringsTrim(body.Name); name == "" || len(name) > 80 {
 		return badRequest("VALIDATION_FAILED", "A channel name is 1 to 80 characters.")

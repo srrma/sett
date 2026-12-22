@@ -15,7 +15,7 @@ import { useState } from 'react';
 
 import { useApps, useGames, useHosts, useMe, useNotifications } from '../api/queries';
 
-const KEY = 'hearth.getting-started.dismissed';
+const KEY = 'sett.getting-started.dismissed';
 
 type Step = {
   id: string;
@@ -96,7 +96,7 @@ export function GettingStarted() {
   };
 
   return (
-    <Card withBorder radius="md" padding="md" className="hearth-in">
+    <Card withBorder radius="md" padding="md" className="sett-in">
       <Group justify="space-between" mb="xs" wrap="nowrap">
         <div>
           <Text fw={600}>Finish setting up</Text>

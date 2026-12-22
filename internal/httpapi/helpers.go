@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type requestIDKey struct{}
@@ -37,9 +37,9 @@ func readJSON[T any](r *http.Request) (T, error) {
 		var tooLarge *http.MaxBytesError
 		if errors.As(err, &tooLarge) {
 			return value, apiError(http.StatusRequestEntityTooLarge, "TOO_LARGE",
-				"That was too much for Hearth to take in one request. Send a smaller file.")
+				"That was too much for Sett to take in one request. Send a smaller file.")
 		}
-		return value, badRequest("VALIDATION_FAILED", "Some of the details Hearth received were not usable.")
+		return value, badRequest("VALIDATION_FAILED", "Some of the details Sett received were not usable.")
 	}
 	return value, nil
 }

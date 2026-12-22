@@ -63,7 +63,7 @@ test('advanced details are a view switch', async ({ page }) => {
 test('a phone gets the bottom bar', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await signIn(page);
-  await expect(page.locator('.hearth-mobile-nav')).toBeVisible();
+  await expect(page.locator('.sett-mobile-nav')).toBeVisible();
   await page.getByRole('link', { name: 'Games' }).last().click();
   await expect(page.getByRole('heading', { name: 'Game servers' })).toBeVisible();
 });

@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // NewCollector on a non-Linux machine is the development path: the product
-// itself runs on Linux, but `go run ./cmd/hearth` on a laptop should still show
+// itself runs on Linux, but `go run ./cmd/sett` on a laptop should still show
 // a live dashboard. It reads the same numbers through the platform's own tools.
 
 func NewCollector(paths Paths, warmup time.Duration) Collector {

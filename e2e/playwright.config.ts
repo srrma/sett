@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-/** `pnpm e2e` builds the dashboard, starts a throwaway Hearth on 18110 and runs these. */
+/** `pnpm e2e` builds the dashboard, starts a throwaway Sett on 18110 and runs these. */
 export default defineConfig({
   testDir: '.',
   timeout: 30_000,

@@ -341,7 +341,7 @@ describe('template additions for the other games', () => {
         ...base,
         mounts: [{ name: 'server', target: '/opt/server' }],
         command: ['-world', '/data/{worldName}.wld', '-port', '7777'],
-        answers: [{ key: 'worldName', type: 'text', label: 'World', default: 'Hearth' }],
+        answers: [{ key: 'worldName', type: 'text', label: 'World', default: 'Sett' }],
         seedFiles: [{ path: 'config/settings.json', content: '{}\n' }],
       },
       'x',
@@ -390,7 +390,7 @@ describe('template additions for the other games', () => {
     expect(
       generateGame({ template, slug: 'x', limits, gamePort: 27015, answers: { password: '12345' } })
         .compose,
-    ).toContain('hearth-x');
+    ).toContain('sett-x');
   });
 
   it('refuses log players with neither a count line nor join and leave', () => {
@@ -509,7 +509,7 @@ describe('loading from a directory', () => {
   });
 
   it('skips the schema file and sorts by id', () => {
-    dir = mkdtempSync(join(tmpdir(), 'hearth-templates-'));
+    dir = mkdtempSync(join(tmpdir(), 'sett-templates-'));
     writeFileSync(join(dir, 'template.schema.json'), '{}');
     writeFileSync(join(dir, 'b.json'), JSON.stringify({ ...base, id: 'b' }));
     writeFileSync(join(dir, 'a.json'), JSON.stringify({ ...base, id: 'a' }));
@@ -518,7 +518,7 @@ describe('loading from a directory', () => {
   });
 
   it('fails loudly on malformed JSON', () => {
-    dir = mkdtempSync(join(tmpdir(), 'hearth-templates-'));
+    dir = mkdtempSync(join(tmpdir(), 'sett-templates-'));
     writeFileSync(join(dir, 'bad.json'), '{ not json');
     try {
       loadTemplate('bad', dir);

@@ -8,9 +8,9 @@ breaks when they are broken.
 
 ## What this is
 
-Hearth manages a homelab from one web page: host metrics, Docker apps, game servers, uptime
-checks. One Go process (`cmd/hearth`) serves the UI and the API, and the same agent package
-(`internal/agent`) runs either in-process on the local host or as `hearth-agent` on a remote
+Sett manages a homelab from one web page: host metrics, Docker apps, game servers, uptime
+checks. One Go process (`cmd/sett`) serves the UI and the API, and the same agent package
+(`internal/agent`) runs either in-process on the local host or as `sett-agent` on a remote
 machine. Stacks are directories on disk. SQLite is an index, not a source of truth.
 
 The server is Go. The dashboard in `apps/web` is still the React/Vite app, built with pnpm
@@ -28,10 +28,10 @@ browser ──HTTP/WS──▶ core ──unix socket──▶ docker (local)
 go build ./...        # the server and the agent
 go vet ./... && go test ./...
 pnpm install          # the dashboard's dependencies
-pnpm --filter @hearth/web build
+pnpm --filter @sett/web build
 pnpm docs:check       # banned vocabulary + link check on the public pages
 pnpm licenses:check   # fail on a licence outside licence-allowlist.json
-pnpm e2e             # build the dashboard, start a throwaway Hearth, run Playwright
+pnpm e2e             # build the dashboard, start a throwaway Sett, run Playwright
 ```
 
 Nothing is done until `go vet ./... && go test ./...`, the dashboard build,
@@ -53,7 +53,7 @@ Breaking any of these is a security or data-loss bug, not a style issue.
    code path builds a command from user text.
 3. **The Docker socket is root.** Treat every route that mutates a container as privileged.
    `operator` is already a privileged role; do not add a mutating route under `viewer`.
-4. **Compose files are user files.** Write only inside `/opt/hearth/stacks/<name>/`, write to
+4. **Compose files are user files.** Write only inside `/opt/sett/stacks/<name>/`, write to
    a temp file and rename, and never reformat a file you did not author. Imported stacks stay
    read-only until adopted.
 5. **Never delete a volume or a game's data directory.** `compose down -v` does not exist in
@@ -104,7 +104,7 @@ agent call. Never add a frame or a field in a caller only.
 
 ## Two document sets, two audiences
 
-`docs/` is for the owner: the person running Hearth. `docs/ai/` is the same material
+`docs/` is for the owner: the person running Sett. `docs/ai/` is the same material
 written for the owner's agent, which acts for them when they would rather not read it
 themselves. `docs/maintainers/` is for whoever changes the code: reasoning, recipes,
 release steps. Do not put maintainer notes in `docs/ai/`, and do not paste the agent
@@ -137,18 +137,18 @@ dependencies: nothing in the repo requires them.
 - Prefer the repo's own commands (`pnpm ...`) over a tool's guess, and the committed e2e
   suite over a hand-driven browser when both can answer the question.
 
-## When the job is to set Hearth up, not change it
+## When the job is to set Sett up, not change it
 
-An agent is sometimes asked to install Hearth on someone's machine. Then the public set is
+An agent is sometimes asked to install Sett on someone's machine. Then the public set is
 the contract, not this file:
 
 - Follow `docs/install.md` and the messages the installer prints. Do not invent Docker
-  flags, ports or users, and never bind Hearth to the internet.
+  flags, ports or users, and never bind Sett to the internet.
 - Read the machine first: `/etc/os-release`, `uname -m`, `docker --version`, free disk
   (`df -h /`). Stop and say what is missing instead of forcing an unsupported system.
 - Destructive steps need the owner's explicit yes, in their own words: anything under
   `--remove-data`, `docker compose down -v`, deleting a stack folder, or removing a
-  machine. Hearth never deletes volumes or game worlds, and neither should you.
+  machine. Sett never deletes volumes or game worlds, and neither should you.
 - Prove it afterwards: `curl -s http://localhost:8080/api/v1/health`, then open the page.
   Report what worked and what only the owner can do (the first account, its password).
 - Keep the reasoning in `docs/maintainers/`; the owner gets plain sentences, not this file.

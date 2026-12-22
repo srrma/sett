@@ -331,7 +331,7 @@ func GenerateGame(input GenerateInput) (GeneratedGame, error) {
 	}
 
 	lines := []string{"services:", "  server:", "    image: " + yamlScalar(template.Image)}
-	lines = append(lines, "    container_name: "+yamlScalar("hearth-"+input.Slug))
+	lines = append(lines, "    container_name: "+yamlScalar("sett-"+input.Slug))
 	lines = append(lines, "    restart: unless-stopped")
 	lines = append(lines, `    security_opt: ["no-new-privileges:true"]`)
 	lines = append(lines, "    pids_limit: 512")
@@ -402,7 +402,7 @@ func GenerateGame(input GenerateInput) (GeneratedGame, error) {
 			lines = append(lines, "      - "+yamlScalar(host))
 		}
 	}
-	lines = append(lines, "    labels:", `      hearth.managed: "true"`)
+	lines = append(lines, "    labels:", `      sett.managed: "true"`)
 
 	return GeneratedGame{
 		Compose: strings.Join(lines, "\n") + "\n",

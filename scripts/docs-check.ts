@@ -72,7 +72,7 @@ const BUILT_UI_BANNED: { id: string; pattern: RegExp }[] = [
 ];
 
 const ALLOWED_COMMANDS = [
-  'hearth',
+  'sett',
   'docker',
   'curl',
   'sudo',

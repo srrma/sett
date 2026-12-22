@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/srrma/hearth/internal/agent/fsguard"
+	"github.com/srrma/sett/internal/agent/fsguard"
 )
 
 func newScope(t *testing.T) *fsguard.Scope {
@@ -122,7 +122,7 @@ func TestUploadRefusesPlantedStagingLink(t *testing.T) {
 	if err := os.Mkdir(outside, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.Symlink(outside, filepath.Join(scope.Root(), ".hearth-tmp")); err != nil {
+	if err := os.Symlink(outside, filepath.Join(scope.Root(), ".sett-tmp")); err != nil {
 		t.Fatal(err)
 	}
 	_, err := Upload(scope, "notes.txt", strings.NewReader("hello"), 0)
@@ -146,7 +146,7 @@ func TestUploadStagesAndCleans(t *testing.T) {
 	if string(data) != "hello world" {
 		t.Fatalf("content = %q", data)
 	}
-	entries, err := os.ReadDir(filepath.Join(scope.Root(), ".hearth-tmp"))
+	entries, err := os.ReadDir(filepath.Join(scope.Root(), ".sett-tmp"))
 	if err != nil || len(entries) != 0 {
 		t.Fatalf("staging left entries: %v %v", entries, err)
 	}

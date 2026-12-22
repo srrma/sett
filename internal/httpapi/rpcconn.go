@@ -10,7 +10,7 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // rpcConn is the hub's end of the agent link: JSON-RPC requests with

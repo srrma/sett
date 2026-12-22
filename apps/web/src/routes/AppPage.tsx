@@ -145,7 +145,7 @@ export function AppPage() {
 
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
-            <h1 className="hearth-page-title">{app.displayName ?? app.name}</h1>
+            <h1 className="sett-page-title">{app.displayName ?? app.name}</h1>
             <Group gap="sm">
               <StatusDot state={status.state} label={status.label} />
               <Text size="sm" c="dimmed">

@@ -20,20 +20,20 @@ of these, say so and offer the Docker path on a supported host; do not try to ma
 ## 2. Install (native, systemd)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/srrma/hearth/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/srrma/sett/main/install.sh | sudo bash
 # options, all optional:
 #   --port 8080  --listen 127.0.0.1:8080  --no-docker  --tarball <url|path>
 ```
 
 What it changes on the machine: apt packages (Docker Engine if missing, Node 22 if
-missing), the `hearth` user in the `docker` group, `/var/lib/hearth` (0750),
-`/opt/hearth/stacks`, `/opt/hearth/app`, `/etc/hearth/hearth.env`, and the
-`hearth.service` unit. It is safe to re-run: it keeps the data folder and the env file.
+missing), the `sett` user in the `docker` group, `/var/lib/sett` (0750),
+`/opt/sett/stacks`, `/opt/sett/app`, `/etc/sett/sett.env`, and the
+`sett.service` unit. It is safe to re-run: it keeps the data folder and the env file.
 
 Verify:
 
 ```bash
-systemctl is-active hearth
+systemctl is-active sett
 curl -s http://localhost:8080/api/v1/health   # {"status":"ok",...}
 ```
 
@@ -49,8 +49,8 @@ and tell them to change it), never a reused or guessable one.
 
 ## 3. Install with Docker instead
 
-The image is `ghcr.io/srrma/hearth:<version>`. The compose file is `deploy/docker-compose.yml`
-in the repository; it mounts the Docker socket, `/var/lib/hearth`, `/opt/hearth/stacks`,
+The image is `ghcr.io/srrma/sett:<version>`. The compose file is `deploy/docker-compose.yml`
+in the repository; it mounts the Docker socket, `/var/lib/sett`, `/opt/sett/stacks`,
 `/proc` and `/sys`.
 
 ```bash
@@ -65,7 +65,7 @@ container's. Do not remove them.
 
 ```bash
 # native
-curl -fsSL https://raw.githubusercontent.com/srrma/hearth/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/srrma/sett/main/install.sh | sudo bash
 # docker
 docker compose -f deploy/docker-compose.yml pull && docker compose -f deploy/docker-compose.yml up -d
 ```
@@ -75,8 +75,8 @@ Then check the health endpoint and reload the page. Data and settings survive.
 ## 5. Remove
 
 ```bash
-sudo /opt/hearth/app/uninstall.sh              # keeps /var/lib/hearth
-sudo /opt/hearth/app/uninstall.sh --remove-data
+sudo /opt/sett/app/uninstall.sh              # keeps /var/lib/sett
+sudo /opt/sett/app/uninstall.sh --remove-data
 ```
 
 Ask before `--remove-data`: it deletes the database, backups and the encryption key. The
@@ -86,10 +86,10 @@ uninstaller never touches containers, images, stacks or game worlds.
 
 | What you see                             | What it means                 | What to do                                                  |
 | ---------------------------------------- | ----------------------------- | ----------------------------------------------------------- |
-| `Hearth supports Debian and Ubuntu`      | unsupported system            | stop; name the system found                                 |
-| `Hearth needs 2 GB of free disk`         | disk full                     | free space and re-run                                       |
+| `Sett supports Debian and Ubuntu`      | unsupported system            | stop; name the system found                                 |
+| `Sett needs 2 GB of free disk`         | disk full                     | free space and re-run                                       |
 | `That port is already in use`            | 8080 taken                    | re-run with `--port 9090`                                   |
-| health says `"docker":"error"`           | daemon down or socket missing | `sudo systemctl start docker`; check `HEARTH_DOCKER_SOCKET` |
-| `systemctl is-active hearth` is `failed` | the service did not start     | `journalctl -u hearth -n 40` and report the first error     |
+| health says `"docker":"error"`           | daemon down or socket missing | `sudo systemctl start docker`; check `SETT_DOCKER_SOCKET` |
+| `systemctl is-active sett` is `failed` | the service did not start     | `journalctl -u sett -n 40` and report the first error     |
 
 More: `../troubleshooting.md` and `troubleshoot.md`.

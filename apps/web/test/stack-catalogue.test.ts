@@ -31,7 +31,7 @@ describe('the stack catalogue', () => {
     }
   });
 
-  it('never publishes the port Hearth itself listens on', () => {
+  it('never publishes the port Sett itself listens on', () => {
     for (const template of STACK_TEMPLATES) {
       for (const [service, entry] of Object.entries(servicesOf(template.id))) {
         for (const port of entry.ports ?? []) {

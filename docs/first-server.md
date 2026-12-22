@@ -5,7 +5,7 @@ from the browser.
 
 ## Create the server
 
-1. Open Hearth and choose **Game servers**.
+1. Open Sett and choose **Game servers**.
 2. Choose **Minecraft (Paper)**.
 3. Fill in three things:
    - **Name** — what you will see in the list. "Family server" is fine.
@@ -61,13 +61,13 @@ difficulty, maximum players, whether players must be invited. Change one and cho
 **Save**. Settings that need a restart say so, and offer the restart button.
 
 Anything not shown as a field is available under **Advanced → Edit raw file**. Your comments
-and any settings Hearth does not recognise are kept as they are.
+and any settings Sett does not recognise are kept as they are.
 
 ## Files
 
 Open **Files** to look inside the server's data folder. A folder opens with a click, and each
 row's menu offers **Open**, **Download**, **Rename** and **Delete**. **Upload** copies a file
-from your computer; you can also drop one onto the page. Deleting asks first, and Hearth's own
+from your computer; you can also drop one onto the page. Deleting asks first, and Sett's own
 temporary files never appear in the list. A deleted file is gone unless you have a backup.
 
 ## Set limits
@@ -86,16 +86,16 @@ playing.
 
 ## Stop it safely
 
-Choose **Stop**. Hearth tells the server to save the world, waits for the save to finish, and
+Choose **Stop**. Sett tells the server to save the world, waits for the save to finish, and
 then stops it. This takes a few seconds and the status shows **Stopping**. Do not power off
 the machine while a server is stopping.
 
 ## Back it up
 
 Open **Backups** and choose **Back up now**. The archive is written to
-`/var/lib/hearth/backups` on the machine.
+`/var/lib/sett/backups` on the machine.
 
-Turn on **Back up every day** and pick an hour if you want Hearth to keep one for you, and
+Turn on **Back up every day** and pick an hour if you want Sett to keep one for you, and
 choose how many to keep (1 to 20). **Restore** puts an old copy back: the server is stopped,
 the current folder is kept beside it as `data.pre-restore-…`, and the server starts again.
 Nothing is thrown away, so a wrong restore is undoable.

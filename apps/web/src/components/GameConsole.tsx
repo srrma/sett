@@ -17,7 +17,7 @@ import { Terminal as XTerm } from '@xterm/xterm';
 import { IconEraser } from '@tabler/icons-react';
 import { useEffect, useRef, useState } from 'react';
 
-import { decodeStreamFrame } from '@hearth/shared';
+import { decodeStreamFrame } from '@sett/shared';
 
 import { terminalSurface, xtermTheme } from '../terminal-theme';
 

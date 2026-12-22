@@ -2,7 +2,7 @@
 
 After this page you will know what the Apps list shows and what each button does.
 
-**Apps** lists the containers running on a machine Hearth manages. Hearth does not create
+**Apps** lists the containers running on a machine Sett manages. Sett does not create
 containers here yet; it shows what is already on the machine and lets you control it.
 
 ## What the list shows
@@ -26,7 +26,7 @@ reloading the page.
 | **Stopped**         | The container exited, and it exited cleanly.                              |
 | **Crashed**         | The container exited with an error. The row shows the exit code.          |
 
-A container that Hearth cannot reach is shown as **Not known yet**, never as stopped.
+A container that Sett cannot reach is shown as **Not known yet**, never as stopped.
 
 ## Working with an app
 

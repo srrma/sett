@@ -5,9 +5,9 @@ package wire
 
 const JSONRPCVersion = "2.0"
 
-const AgentSubprotocol = "hearth-agent.v1"
+const AgentSubprotocol = "sett-agent.v1"
 
-// JSON-RPC error codes Hearth uses on the agent link.
+// JSON-RPC error codes Sett uses on the agent link.
 const (
 	RPCParseError       = -32700
 	RPCInvalidRequest   = -32600

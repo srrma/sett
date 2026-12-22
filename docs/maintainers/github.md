@@ -2,13 +2,13 @@
 
 State as of 2026-12-22:
 
-- Repository: `srrma/hearth`, **private**, remote `origin` = `git@github.com:srrma/hearth.git`.
+- Repository: `srrma/sett`, **private**, remote `origin` = `git@github.com:srrma/sett.git`.
 - `main` and the annotated tag `v0.1.0` are pushed.
-- The Release workflow ran on that tag: it published `ghcr.io/srrma/hearth:0.1.0` and
-  `ghcr.io/srrma/hearth-agent:0.1.0` and created the GitHub release `v0.1.0` with
-  `hearth-0.1.0.tar.gz` attached.
+- The Release workflow ran on that tag: it published `ghcr.io/srrma/sett:0.1.0` and
+  `ghcr.io/srrma/sett-agent:0.1.0` and created the GitHub release `v0.1.0` with
+  `sett-0.1.0.tar.gz` attached.
 - The description and ten topics are set. `gh` is signed in as `srrma`. `gh` is signed in as the owner's account.
-- After the Go rewrite the Release workflow builds the Go binaries: the Hearth image, the agent image (the `agent` target of the same Dockerfile) and a native bundle carrying one binary per architecture plus the web app.
+- After the Go rewrite the Release workflow builds the Go binaries: the Sett image, the agent image (the `agent` target of the same Dockerfile) and a native bundle carrying one binary per architecture plus the web app.
 
 Everything below that is a setting is still done by a person in the web page.
 
@@ -16,7 +16,7 @@ Everything below that is a setting is still done by a person in the web page.
 
 ```bash
 # Badges render for everyone only once the repository is public.
-gh repo edit srrma/hearth --visibility public
+gh repo edit srrma/sett --visibility public
 
 # Then, in the web page:
 #   Settings > Branches: require the CI checks on main, no force pushes.
@@ -31,14 +31,14 @@ visibility is changed in the package settings page.
 ## Cutting the next release
 
 1. Bump the version in `internal/wire/version.go` (the one number for server, agent and
-   web), the root `package.json` and `install.sh`'s `HEARTH_VERSION` default, then
+   web), the root `package.json` and `install.sh`'s `SETT_VERSION` default, then
    `pnpm install` so the lockfile follows.
 2. Add a `CHANGELOG.md` section for the version.
-3. Run the whole gate: `go vet ./... && go test ./...`, `pnpm --filter @hearth/web typecheck test build`,
+3. Run the whole gate: `go vet ./... && go test ./...`, `pnpm --filter @sett/web typecheck test build`,
    `pnpm docs:check licenses:check` (and the Playwright suite when the interface changed).
 4. Commit, then tag the commit:
    ```bash
-   git tag -a vX.Y.Z -m "Hearth X.Y.Z"
+   git tag -a vX.Y.Z -m "Sett X.Y.Z"
    git push origin main
    git push origin vX.Y.Z
    ```

@@ -27,9 +27,9 @@ jobs:
         run: go test -timeout 300s ./...
       - name: Build for the supported architectures
         run: |
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/hearth-amd64 ./cmd/hearth
-          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o /tmp/hearth-arm64 ./cmd/hearth
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/hearth-agent-amd64 ./cmd/hearth-agent
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/sett-amd64 ./cmd/sett
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o /tmp/sett-arm64 ./cmd/sett
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/sett-agent-amd64 ./cmd/sett-agent
 
   web:
     name: dashboard typecheck, test, build
@@ -47,11 +47,11 @@ jobs:
       - name: Lint
         run: pnpm exec eslint apps/web
       - name: Typecheck
-        run: pnpm --filter @hearth/web typecheck
+        run: pnpm --filter @sett/web typecheck
       - name: Tests
-        run: pnpm --filter @hearth/web test
+        run: pnpm --filter @sett/web test
       - name: Build
-        run: pnpm --filter @hearth/web build
+        run: pnpm --filter @sett/web build
 
   licences:
     name: licence gate
@@ -89,7 +89,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build the interface so its text can be checked
-        run: pnpm --filter @hearth/web build
+        run: pnpm --filter @sett/web build
       - name: Public docs contain no build-process vocabulary
         run: pnpm docs:check
 

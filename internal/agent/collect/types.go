@@ -7,7 +7,7 @@ import (
 	"context"
 	"math"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // HostMetadata is what the agent reports about the machine itself, once per

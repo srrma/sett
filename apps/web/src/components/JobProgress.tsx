@@ -1,6 +1,6 @@
 import { Alert, Badge, Box, Group, List, Progress, Stack, Text } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
-import type { Job } from '@hearth/shared';
+import type { Job } from '@sett/shared';
 import { useEffect, useRef } from 'react';
 
 import { useEventBus } from '../hooks/useEventBus';

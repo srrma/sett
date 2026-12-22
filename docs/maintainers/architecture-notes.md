@@ -13,8 +13,8 @@ covered them; the git history keeps them if a behaviour needs a reference.
 
 | Concern | Go home |
 | --- | --- |
-| Server entry point | `cmd/hearth`, wiring in `internal/hub` |
-| Agent entry point | `cmd/hearth-agent`, link in `internal/agentlink` |
+| Server entry point | `cmd/sett`, wiring in `internal/hub` |
+| Agent entry point | `cmd/sett-agent`, link in `internal/agentlink` |
 | Agent work (collect, Docker, files, games, RPC) | `internal/agent` |
 | Domain services (hosts, apps, stacks, games, ops) | `internal/core` |
 | HTTP routes and WebSockets | `internal/httpapi` |
@@ -29,7 +29,7 @@ keep the product's promises; neither loosens a boundary.
 
 ## The local agent is in-process, on purpose
 
-`cmd/hearth` builds the local agent in-process (`internal/core/local_client.go`) over the
+`cmd/sett` builds the local agent in-process (`internal/core/local_client.go`) over the
 same runtime a remote agent runs (`internal/agent`). The obvious alternative - run the agent
 as a container and connect over `localhost` - fails in three predictable ways: the loopback
 address differs inside a container network, the agent's container view of `/proc` is not the
@@ -42,7 +42,7 @@ The abstraction that matters is `AgentClient`: one interface, two implementation
 
 ## Stacks are directories, SQLite is an index
 
-Every stack is `/opt/hearth/stacks/<name>/compose.yaml`. The database row exists so the UI can
+Every stack is `/opt/sett/stacks/<name>/compose.yaml`. The database row exists so the UI can
 list things without shelling out. If the database is deleted, a rescan rebuilds stacks from
 `docker ps` labels (`com.docker.compose.project`, `.working_dir`) and the containers keep
 running.
@@ -81,7 +81,7 @@ formula is the only one that matches `docker stats`.
 
 ## Imported stacks are read-only
 
-A stack that exists outside `/opt/hearth/stacks` is shown, controllable, and not editable
+A stack that exists outside `/opt/sett/stacks` is shown, controllable, and not editable
 until the user adopts it. This is deliberate: the most damaging thing a management UI can do
 is silently rewrite a file the user maintains by hand. Adoption records the path; it does not
 move or copy anything.
@@ -95,7 +95,7 @@ and a wizard. Do not add a second catalogue format for apps.
 ## No install scripts from imported catalogues
 
 A Pterodactyl-style egg can carry a bash install script that runs as root with network access.
-Hearth refuses them. Only images that install themselves — or templates we curated and
+Sett refuses them. Only images that install themselves — or templates we curated and
 reviewed — are shipped. If a future catalogue entry needs an install step, it becomes a
 curated template with a test that deploys it from scratch, not a runtime execution of
 upstream bash.
@@ -129,17 +129,17 @@ service themselves.
 `apps` is reconciled from `docker ps -a` on a timer, keyed by container id. The reconciliation
 runs inside one transaction, deletes rows whose container disappeared, and writes an
 `app.vanished` audit row. It updates the columns Docker knows and leaves `display_name` alone,
-so a name the owner typed survives every rescan. Restarting Hearth never restarts a container:
+so a name the owner typed survives every rescan. Restarting Sett never restarts a container:
 the service only reads Docker at boot and on the timer.
 
 A container is tied to a stack by its `com.docker.compose.project` label, never by a directory
-guess; `working_dir` only decides whether Hearth owns that stack. Containers without the label
+guess; `working_dir` only decides whether Sett owns that stack. Containers without the label
 are standalone. Removing a stack-managed container is refused unless forced, so the page cannot
 delete half a project behind the user's back.
 
 ## Docker facts live in two files
 
-`internal/agent/docker/map.go` turns Docker's raw shapes into Hearth shapes — status from
+`internal/agent/docker/map.go` turns Docker's raw shapes into Sett shapes — status from
 `State.Status`, health from the parenthesised text only `docker ps` carries, the cgroup v1/v2
 memory formula, CPU from the two counters. `internal/agent/docker/client.go` is a deliberately
 narrow wrapper with no raw-API escape hatch; removal never passes `v`, because volumes are the
@@ -152,7 +152,7 @@ chunks and a UTF-8 character split across chunks. Lines are decoded once, in one
 
 ## Per-app stats: a sample, not a history
 
-Hearth samples running containers on the same 60-second pass that refreshes the list and keeps
+Sett samples running containers on the same 60-second pass that refreshes the list and keeps
 24 hours of points in memory, rolled up into 5-minute buckets when the page asks. The first
 reading after boot reports zero rates, because one counter is not a rate. Nothing is written to
 `container_samples` yet: the history job owns that table, and writing samples now would need a
@@ -161,7 +161,7 @@ schema and retention story before the scheduler exists.
 The same honesty rule as host metrics applies: `memLimit` is `null` when Docker reports no
 limit, and the UI says "No limit" rather than inventing the host total.
 
-## A wedged Docker must not wedge Hearth
+## A wedged Docker must not wedge Sett
 
 Every non-streaming Docker call in the agent wrapper is bounded. A daemon that accepts the
 connection and never answers would otherwise hold an app action lock forever and, because
@@ -191,7 +191,7 @@ A compose `up`, `pull` or `update` can take minutes. The HTTP request starts the
 returns `{ jobId }`; a second action on the same stack gets `409 STACK_BUSY` instead of two
 Compose processes fighting over the same project. The lock is released in the job's `finally`,
 so a Docker failure releases it too. Job records live in memory (last 200, logs trimmed);
-restarting Hearth forgets the progress view but the `audit_log` rows remain. Do not move
+restarting Sett forgets the progress view but the `audit_log` rows remain. Do not move
 compose actions back into the request handler or drop the per-stack lock.
 
 ## Port checks happen before writing
@@ -205,7 +205,7 @@ truth at `up` time. On a non-Linux development host only Docker's published port
 
 ## Stack files are written beside the originals
 
-Create writes into a `.hearth-tmp-*` folder under the stacks root, validates with
+Create writes into a `.sett-tmp-*` folder under the stacks root, validates with
 `docker compose config -q` using that temp compose file, then renames the folder into place.
 Edit writes dot-prefixed temp files inside the stack directory (relative paths and build
 contexts stay valid), validates, then renames over the originals, cleaning leftovers in
@@ -258,12 +258,12 @@ socket with the replaced flag, and never inserts a second host. Removing a host 
 rows and closes its socket; a later connection with the revoked token gets HTTP 401 before
 the WebSocket upgrade.
 
-The agent stores its ed25519 key in `$HEARTH_AGENT_DATA_DIR/agent/agent.key`, the TOFU hub
+The agent stores its ed25519 key in `$SETT_AGENT_DATA_DIR/agent/agent.key`, the TOFU hub
 pin in `agent/hub.pub`, and the issued host token in `agent/host.token`. The hub key is
-written at `$HEARTH_DATA_DIR/hub.key`; the install command carries it in the compact
+written at `$SETT_DATA_DIR/hub.key`; the install command carries it in the compact
 `ssh-ed25519<base64>` form so the shell sees one token. `--accept-new-hub` bypasses both the
 pin mismatch and the baked-in key check, and only a human should pass it after reinstalling
-Hearth.
+Sett.
 
 The agent multiplexes JSON-RPC 2.0 control frames and 4-byte channel binary frames on the
 socket. At most 8 non-stream requests run at once; streams are exempt from the 30 s timeout
@@ -285,7 +285,7 @@ requires that signature whenever it has a key it trusts (the install command's k
 pin). First contact, with no trusted key at all, pins as before. An unproven challenge is a
 terminal `unauthorized`, like a changed key: nothing changes by retrying. When core and an
 older agent meet, the extra field is ignored; when a new agent meets an older hub, the
-agent refuses and its message says to update Hearth. The TypeScript build had an adversarial relay test for this; it has not been ported to the
+agent refuses and its message says to update Sett. The TypeScript build had an adversarial relay test for this; it has not been ported to the
 Go tests yet, so a change to the handshake in `internal/agentlink` or
 `internal/httpapi/agenthub.go` needs a careful manual relay check.
 
@@ -315,7 +315,7 @@ decision and it was left alone.
 `readFile` opens the file and reads exactly `min(size, maxBytes)`; the old
 `readFileSync(...).subarray` read the whole world first. Over a remote link core asks for
 128 KiB (`REMOTE_READ_BYTES`) because one reply must fit one 1 MiB link message. Uploads
-stage in `<root>/.hearth-tmp`, which must be a real directory whose realpath is itself: the
+stage in `<root>/.sett-tmp`, which must be a real directory whose realpath is itself: the
 game can write in its data folder, so a link of that name is a plausible escape. Temp names
 carry 8 random bytes and are opened with `wx`. `atomicWriteInScope` refuses a target that
 is a directory (it used to rotate the directory to `.bak.1` and put a file in its place)
@@ -323,7 +323,7 @@ and fsyncs before the rename.
 
 ## Host ports come from one function
 
-`hostPorts(template, gamePort)` in `@hearth/game-templates` is the only place a host port
+`hostPorts(template, gamePort)` in `@sett/game-templates` is the only place a host port
 is chosen: the first port takes the game port, each further distinct container port takes
 the next number, and a tcp/udp pair shares one. `game-service` reads `generated.ports`
 instead of recomputing `gamePort + index`. The pre-check for a taken port is the stack
@@ -345,7 +345,7 @@ separately and core writes them to `.env`.
 `createAgentHost`. The Go server keeps one SQLite connection, so statements serialize; the
 consume-before-create order stays correct even if a future change adds concurrency between them.
 
-## Backups are written by Hearth, not with `tar --zstd`
+## Backups are written by Sett, not with `tar --zstd`
 
 `tar --zstd` shells out to a `zstd` program that a fresh Debian does not install and
 a fresh Debian does not install and the agent container does not carry.
@@ -376,7 +376,7 @@ would both handle `upgrade` and route it twice. The limit is therefore one numbe
 sockets and the agent link together: 1 MiB. The agent keeps its own output under it (log
 lines are cut at 64 KiB in `demux.go`, remote file reads at 128 KiB).
 
-## Monitors run in Hearth, not in the browser
+## Monitors run in Sett, not in the browser
 
 `monitor-service` owns a 15-second scheduler in core; each monitor's own interval decides
 whether it is due. A probe is one promise with a timeout (fetch, a TCP connect, `ping` as an

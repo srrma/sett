@@ -79,7 +79,7 @@ export function Machines() {
       <Stack gap="md">
         <Group justify="space-between">
           <div>
-            <h1 className="hearth-page-title">Machines</h1>
+            <h1 className="sett-page-title">Machines</h1>
           </div>
           {canAdmin ? <Button onClick={() => setAdding(true)}>Add machine</Button> : null}
         </Group>

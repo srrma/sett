@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/srrma/hearth/internal/security"
+	"github.com/srrma/sett/internal/security"
 )
 
 type RetentionOptions struct {

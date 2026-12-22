@@ -11,10 +11,10 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type streamQuery struct {
@@ -217,7 +217,7 @@ func (s *Server) handleGameConsole(socket *streamSocket, user *security.SessionU
 		return
 	}
 	var childID string
-	if err := s.app.DB.QueryRow(`SELECT id FROM apps WHERE stack_id = ? AND name = ?`, stack.ID, "hearth-"+stack.Name).Scan(&childID); err != nil {
+	if err := s.app.DB.QueryRow(`SELECT id FROM apps WHERE stack_id = ? AND name = ?`, stack.ID, "sett-"+stack.Name).Scan(&childID); err != nil {
 		socket.close(4404, "That game has no server container yet.")
 		return
 	}

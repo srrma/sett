@@ -1,4 +1,4 @@
-import type { AppSummary } from '@hearth/shared';
+import type { AppSummary } from '@sett/shared';
 
 import type { DotState } from './StatusDot';
 

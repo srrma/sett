@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // Handler answers one JSON-RPC method. Params is the raw request params.

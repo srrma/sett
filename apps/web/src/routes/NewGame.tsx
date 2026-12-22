@@ -16,7 +16,7 @@ import {
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 
-import type { CreateGameResponse, TemplateSummary } from '@hearth/shared';
+import type { CreateGameResponse, TemplateSummary } from '@sett/shared';
 
 import { useCreateGame, useGameTemplates, useHosts, useMe, useSetupStatus } from '../api/queries';
 import { JobProgress } from '../components/JobProgress';

@@ -2,7 +2,7 @@ package docker
 
 import (
 	"encoding/binary"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 	"testing"
 )
 

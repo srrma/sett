@@ -19,7 +19,7 @@ import { Link, useNavigate, useParams } from '@tanstack/react-router';
 import { IconCopy } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 
-import type { MetricSample } from '@hearth/shared';
+import type { MetricSample } from '@sett/shared';
 
 import { ApiError } from '../api/client';
 import {
@@ -199,7 +199,7 @@ export function MachinePage() {
 
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
-            <h1 className="hearth-page-title">{detail.name}</h1>
+            <h1 className="sett-page-title">{detail.name}</h1>
             <Group gap="sm">
               <StatusDot state={dotState(detail.status)} />
               <Text size="sm" c="dimmed">
@@ -236,9 +236,9 @@ export function MachinePage() {
             Waiting for the first reading from this machine.
           </Text>
         ) : (
-          <div className="hearth-card">
-            <div className="hearth-card-head">
-              <span className="hearth-card-title">Right now</span>
+          <div className="sett-card">
+            <div className="sett-card-head">
+              <span className="sett-card-title">Right now</span>
               <Text size="xs" c="dimmed">
                 Uptime {formatUptime(sample.uptimeSec)}
               </Text>
@@ -248,16 +248,16 @@ export function MachinePage() {
                 <UsageBar label="Memory" used={sample.mem.used} total={sample.mem.total} />
                 {sample.swap === null ? (
                   <div>
-                    <div className="hearth-fact-label">Swap</div>
-                    <div className="hearth-fact-sub">None configured on this machine</div>
+                    <div className="sett-fact-label">Swap</div>
+                    <div className="sett-fact-sub">None configured on this machine</div>
                   </div>
                 ) : (
                   <UsageBar label="Swap" used={sample.swap?.used} total={sample.swap?.total} />
                 )}
                 {fullest === null ? (
                   <div>
-                    <div className="hearth-fact-label">Storage</div>
-                    <div className="hearth-fact-sub">No fixed disks reported</div>
+                    <div className="sett-fact-label">Storage</div>
+                    <div className="sett-fact-sub">No fixed disks reported</div>
                   </div>
                 ) : (
                   <UsageBar
@@ -284,24 +284,24 @@ export function MachinePage() {
                 </details>
               ) : null}
 
-              <div className="hearth-facts" style={{ marginTop: 14 }}>
+              <div className="sett-facts" style={{ marginTop: 14 }}>
                 <div>
-                  <div className="hearth-fact-label">CPU now</div>
-                  <div className="hearth-fact-value">{formatPercent(sample.cpu.pct)}</div>
-                  <div className="hearth-fact-sub">
+                  <div className="sett-fact-label">CPU now</div>
+                  <div className="sett-fact-value">{formatPercent(sample.cpu.pct)}</div>
+                  <div className="sett-fact-sub">
                     {sample.cpu.cores} {sample.cpu.cores === 1 ? 'core' : 'cores'}
                     {sample.cpu.load1 !== undefined ? ` · load ${sample.cpu.load1.toFixed(2)}` : ''}
                   </div>
                 </div>
                 <div>
-                  <div className="hearth-fact-label">Network</div>
-                  <div className="hearth-fact-value">↓ {formatRate(sample.net.rxBps)}</div>
-                  <div className="hearth-fact-sub">↑ {formatRate(sample.net.txBps)}</div>
+                  <div className="sett-fact-label">Network</div>
+                  <div className="sett-fact-value">↓ {formatRate(sample.net.rxBps)}</div>
+                  <div className="sett-fact-sub">↑ {formatRate(sample.net.txBps)}</div>
                 </div>
                 <div>
-                  <div className="hearth-fact-label">Temperature</div>
-                  <div className="hearth-fact-value">{temperatureText(sample.tempC)}</div>
-                  <div className="hearth-fact-sub">
+                  <div className="sett-fact-label">Temperature</div>
+                  <div className="sett-fact-value">{temperatureText(sample.tempC)}</div>
+                  <div className="sett-fact-sub">
                     {unavailable.includes('tempC') ? 'not reported' : 'hottest sensor'}
                   </div>
                 </div>

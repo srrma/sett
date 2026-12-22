@@ -8,11 +8,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/agent/games"
-	"github.com/srrma/hearth/internal/agent/rpc"
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/agent/games"
+	"github.com/srrma/sett/internal/agent/rpc"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // The most text a remote read asks for, so the reply stays under the message

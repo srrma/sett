@@ -50,14 +50,14 @@
       "key": "serverName",
       "type": "text",
       "label": "Name in the server list",
-      "default": "A Hearth server",
+      "default": "A Sett server",
       "maxLength": 60
     },
     {
       "key": "worldName",
       "type": "text",
       "label": "World name",
-      "default": "Hearth",
+      "default": "Sett",
       "maxLength": 40
     },
     {

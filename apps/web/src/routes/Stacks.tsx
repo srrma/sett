@@ -13,7 +13,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, type ReactNode } from 'react';
 
-import type { StackSummary } from '@hearth/shared';
+import type { StackSummary } from '@sett/shared';
 
 import { useMe, useSetupStatus, useStacks, useUpdates } from '../api/queries';
 import { Shell } from '../components/Shell';
@@ -74,7 +74,7 @@ export function Stacks() {
       <Stack gap="md">
         <Group justify="space-between">
           <div>
-            <h1 className="hearth-page-title">Stacks</h1>
+            <h1 className="sett-page-title">Stacks</h1>
           </div>
           {canOperate ? (
             <Button component={Link} to="/stacks/new">

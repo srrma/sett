@@ -4,7 +4,7 @@ Find the message you see. Each entry names the cause and the fix.
 
 ## "Docker is not answering on this machine"
 
-Docker is stopped, or Hearth cannot reach its socket.
+Docker is stopped, or Sett cannot reach its socket.
 
 ```bash
 sudo systemctl status docker
@@ -24,11 +24,11 @@ Reload the page. Metrics keep working while Docker is down; app and game control
 The other machine's agent is not connected.
 
 ```bash
-ssh <that-machine> 'systemctl status hearth-agent'
-ssh <that-machine> 'journalctl -u hearth-agent -n 30'
+ssh <that-machine> 'systemctl status sett-agent'
+ssh <that-machine> 'journalctl -u sett-agent -n 30'
 ```
 
-The common causes are a changed address for Hearth, a changed key, or a stopped agent.
+The common causes are a changed address for Sett, a changed key, or a stopped agent.
 Re-running the install command from **Machines → Add machine** is safe.
 
 ## "That port is already used by <app>"
@@ -62,20 +62,20 @@ dashboard's memory card.
 The Factorio image runs as user 845 and needs to own its folder:
 
 ```bash
-sudo chown -R 845:845 /opt/hearth/stacks/<server-name>/data
+sudo chown -R 845:845 /opt/sett/stacks/<server-name>/data
 ```
 
 Then start the server again.
 
-## "Hearth refused this machine (401)"
+## "Sett refused this machine (401)"
 
 The pairing token for adding a machine works once and lasts 15 minutes. It also stops working
-after the machine is removed from Hearth. Add the machine again and copy the new command.
-On the machine itself, `journalctl -u hearth-agent -n 30` shows the same line.
+after the machine is removed from Sett. Add the machine again and copy the new command.
+On the machine itself, `journalctl -u sett-agent -n 30` shows the same line.
 
 ## "The hub key changed"
 
-The agent was paired with a different Hearth installation (reinstalled, moved, or renamed).
+The agent was paired with a different Sett installation (reinstalled, moved, or renamed).
 Copy a new command from **Machines → Add machine** and append `--accept-new-hub` if you trust
 the new address.
 
@@ -85,7 +85,7 @@ Uploads are limited to 1 GB per file. For larger worlds, copy them with `scp` or
 the server's folder on the machine:
 
 ```bash
-rsync -av ./MyWorld/ user@server:/opt/hearth/stacks/<server-name>/data/world/
+rsync -av ./MyWorld/ user@server:/opt/sett/stacks/<server-name>/data/world/
 ```
 
 ## "Insufficient disk space for a backup"
@@ -94,23 +94,23 @@ A backup needs free space roughly equal to the server's data folder. Free space,
 backups:
 
 ```bash
-du -sh /var/lib/hearth/backups/*
+du -sh /var/lib/sett/backups/*
 ```
 
 ## The console connects but no output appears
 
 The container is running without an attached terminal. Recreate it from its template so it
-gets one. Existing servers created outside Hearth are shown read-only for this reason.
+gets one. Existing servers created outside Sett are shown read-only for this reason.
 
-## "Hearth did not sign its challenge with the hub key"
+## "Sett did not sign its challenge with the hub key"
 
 The agent received a challenge that named the right key but was not signed with it, so it
-cannot tell that it is talking to the real Hearth. It stays disconnected on purpose.
+cannot tell that it is talking to the real Sett. It stays disconnected on purpose.
 
-- If Hearth is older than the agent, update Hearth: older versions did not sign.
+- If Sett is older than the agent, update Sett: older versions did not sign.
 - If both are current, treat it as a warning: something may be between this machine and
-  Hearth. Check the reverse proxy and the certificate in front of Hearth.
-- After reinstalling Hearth, run the install command again with `--accept-new-hub`.
+  Sett. Check the reverse proxy and the certificate in front of Sett.
+- After reinstalling Sett, run the install command again with `--accept-new-hub`.
 
 ## The agent prints its help text and exits
 
@@ -118,20 +118,20 @@ An older agent started with no arguments looked for settings on the command line
 Update the agent, then check that its settings file has a hub address and a token:
 
 ```bash
-sudo systemctl status hearth-agent
-sudo cat /etc/hearth-agent.env
+sudo systemctl status sett-agent
+sudo cat /etc/sett-agent.env
 ```
 
-Both `HEARTH_AGENT_HUB=` and `HEARTH_AGENT_TOKEN=` need a value after the `=`.
+Both `SETT_AGENT_HUB=` and `SETT_AGENT_TOKEN=` need a value after the `=`.
 
 ## This machine's readings are all zero
 
-`HEARTH_HOST_PROC` or `HEARTH_HOST_SYS` was set to nothing, which older versions read as an
-empty folder name. Update Hearth, then either remove the two lines from Hearth's env file or
+`SETT_HOST_PROC` or `SETT_HOST_SYS` was set to nothing, which older versions read as an
+empty folder name. Update Sett, then either remove the two lines from Sett's env file or
 give them the real paths:
 
 ```bash
-sudo grep HEARTH_HOST /etc/hearth/hearth.env
+sudo grep SETT_HOST /etc/sett/sett.env
 ```
 
 ## "Your account can watch this console but cannot type into it"
@@ -145,8 +145,8 @@ Give it a few seconds. The first sample after boot is taken immediately, then ev
 seconds. If it stays empty:
 
 ```bash
-sudo systemctl restart hearth
-journalctl -u hearth -n 50
+sudo systemctl restart sett
+journalctl -u sett -n 50
 ```
 
 ## Login fails and the password is correct
@@ -162,13 +162,13 @@ If two-factor is enabled and the authenticator is lost, use a recovery code, or 
 the machine:
 
 ```bash
-sudo hearth user unlock you@home.lan
+sudo sett user unlock you@home.lan
 ```
 
-## Hearth will not start after an upgrade
+## Sett will not start after an upgrade
 
 ```bash
-sudo hearth doctor
+sudo sett doctor
 ```
 
 This prints the operating system, Docker version, socket reachability, folder permissions,
@@ -176,9 +176,9 @@ free disk and database integrity. If the database is damaged, restore the most r
 automatic backup:
 
 ```bash
-sudo hearth db restore /var/lib/hearth/backups/hearth-<timestamp>.db
+sudo sett db restore /var/lib/sett/backups/sett-<timestamp>.db
 ```
 
 ## If your message is not here
 
-Open an issue at <https://github.com/srrma/hearth/issues> with the exact message, what you did, and your system. Do not paste secrets, tokens or passwords.
+Open an issue at <https://github.com/srrma/sett/issues> with the exact message, what you did, and your system. Do not paste secrets, tokens or passwords.

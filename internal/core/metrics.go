@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // Points per range, from the metric document: 360, 1440, 2016, 1440.

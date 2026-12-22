@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type AppAction string
@@ -291,7 +291,7 @@ func (s *AppService) runSync(ctx context.Context) error {
 			inside := dir != "" && (dir == s.stacksDir || strings.HasPrefix(dir, s.stacksDir+"/"))
 			source, managed := "imported", 0
 			if inside {
-				source, managed = "hearth", 1
+				source, managed = "sett", 1
 			}
 			if _, err := s.db.Exec(
 				`INSERT INTO stacks (id, host_id, name, path, compose_file, source, managed, created_at, updated_at)
@@ -442,7 +442,7 @@ func (s *AppService) runSync(ctx context.Context) error {
 		})
 	}
 
-	// An imported stack with nothing left in it is gone. A stack Hearth owns
+	// An imported stack with nothing left in it is gone. A stack Sett owns
 	// keeps its directory and row until the user deletes it.
 	liveStackIDs := map[string]bool{}
 	stackRows, err := s.db.Query(`SELECT DISTINCT stack_id FROM apps WHERE host_id = ? AND stack_id IS NOT NULL`, s.hostID)
@@ -527,7 +527,7 @@ func (s *AppService) requireRow(id string) (*appRow, error) {
 		return nil, err
 	}
 	if row == nil {
-		return nil, &AppNotFound{Message: "Hearth does not know that app. It may have been removed."}
+		return nil, &AppNotFound{Message: "Sett does not know that app. It may have been removed."}
 	}
 	return row, nil
 }

@@ -1,4 +1,4 @@
-// Command hearth-agent connects a machine to Hearth. It never listens: it
+// Command sett-agent connects a machine to Sett. It never listens: it
 // dials out to the hub, so a homelab needs no inbound port.
 package main
 
@@ -10,11 +10,11 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/srrma/hearth/internal/agent"
-	"github.com/srrma/hearth/internal/agent/collect"
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/agentlink"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent"
+	"github.com/srrma/sett/internal/agent/collect"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/agentlink"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type command struct {
@@ -40,7 +40,7 @@ func envOr(key, fallback string) string {
 // arguments and everything in the environment; with neither, there is nothing
 // to do.
 func parseArgs(argv []string) command {
-	if len(argv) == 0 && envValue("HEARTH_AGENT_HUB") == "" {
+	if len(argv) == 0 && envValue("SETT_AGENT_HUB") == "" {
 		return command{kind: "help"}
 	}
 	for _, arg := range argv {
@@ -54,11 +54,11 @@ func parseArgs(argv []string) command {
 		}
 	}
 	result := command{
-		hub:          envValue("HEARTH_AGENT_HUB"),
-		token:        envValue("HEARTH_AGENT_TOKEN"),
-		hubKey:       envValue("HEARTH_AGENT_HUB_KEY"),
-		dataDir:      envOr("HEARTH_AGENT_DATA_DIR", "/var/lib/hearth-agent"),
-		acceptNewHub: os.Getenv("HEARTH_AGENT_ACCEPT_NEW_HUB") == "1",
+		hub:          envValue("SETT_AGENT_HUB"),
+		token:        envValue("SETT_AGENT_TOKEN"),
+		hubKey:       envValue("SETT_AGENT_HUB_KEY"),
+		dataDir:      envOr("SETT_AGENT_DATA_DIR", "/var/lib/sett-agent"),
+		acceptNewHub: os.Getenv("SETT_AGENT_ACCEPT_NEW_HUB") == "1",
 	}
 	for index := 0; index < len(argv); index++ {
 		arg := argv[index]
@@ -86,7 +86,7 @@ func parseArgs(argv []string) command {
 		}
 	}
 	if result.hub == "" {
-		return command{kind: "error", message: "Say where Hearth is with --hub, for example --hub http://192.168.1.20:8080."}
+		return command{kind: "error", message: "Say where Sett is with --hub, for example --hub http://192.168.1.20:8080."}
 	}
 	if result.token == "" {
 		return command{kind: "error", message: "Say which pairing token to use with --token."}
@@ -95,22 +95,22 @@ func parseArgs(argv []string) command {
 	return result
 }
 
-const helpText = `Hearth agent
+const helpText = `Sett agent
 
 Usage:
-  hearth-agent --hub <url> --token <token> [--key <hub-key>] [--accept-new-hub]
+  sett-agent --hub <url> --token <token> [--key <hub-key>] [--accept-new-hub]
 
 Options:
-  --hub <url>         address of Hearth, for example http://192.168.1.20:8080
+  --hub <url>         address of Sett, for example http://192.168.1.20:8080
   --token <token>     one-use pairing token from the Add machine dialog
-  --key <key>         Hearth's public key shown in the install command
-  --accept-new-hub    trust a new hub key after reinstalling Hearth
-  --data-dir <dir>    where the agent keeps its key (default /var/lib/hearth-agent)
+  --key <key>         Sett's public key shown in the install command
+  --accept-new-hub    trust a new hub key after reinstalling Sett
+  --data-dir <dir>    where the agent keeps its key (default /var/lib/sett-agent)
   -v, --version       show the agent version
   -h, --help          show this message`
 
 func banner() string {
-	return fmt.Sprintf("hearth-agent %s (agent protocol %d)", wire.Version, wire.AgentProtocol)
+	return fmt.Sprintf("sett-agent %s (agent protocol %d)", wire.Version, wire.AgentProtocol)
 }
 
 func main() {
@@ -134,9 +134,9 @@ func run(argv []string) int {
 }
 
 func runAgent(parsed command) int {
-	socketPath := envValue("HEARTH_DOCKER_SOCKET")
+	socketPath := envValue("SETT_DOCKER_SOCKET")
 	dockerOptions := docker.Options{SocketPath: socketPath}
-	stacksDir := envOr("HEARTH_STACKS_DIR", "/opt/hearth/stacks")
+	stacksDir := envOr("SETT_STACKS_DIR", "/opt/sett/stacks")
 	runtimeFactory := func() *agent.Runtime {
 		return agent.NewRuntime(agent.RuntimeOptions{
 			Collector: collect.NewCollector(collect.DefaultPaths(), 0),
@@ -151,7 +151,7 @@ func runAgent(parsed command) int {
 	link, err := agentlink.New(agentlink.Options{
 		Hub: parsed.hub, Token: parsed.token, HubKey: parsed.hubKey, DataDir: parsed.dataDir,
 		AcceptNewHub: parsed.acceptNewHub, Runtime: runtimeFactory,
-		Log:       func(line string) { fmt.Println("hearth-agent: " + line) },
+		Log:       func(line string) { fmt.Println("sett-agent: " + line) },
 		Reconnect: true,
 	})
 	if err != nil {

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/srrma/hearth/internal/agent/fsguard"
+	"github.com/srrma/sett/internal/agent/fsguard"
 )
 
 type capture struct {

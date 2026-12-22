@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 const (

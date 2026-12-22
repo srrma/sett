@@ -14,11 +14,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/agent/games"
-	"github.com/srrma/hearth/internal/gametemplates"
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/games"
+	"github.com/srrma/sett/internal/gametemplates"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type GameMeta struct {
@@ -256,7 +256,7 @@ func (s *GameService) containerFor(game *gameRow) *gameContainer {
 	if err != nil {
 		return nil
 	}
-	expected := "hearth-" + stack.Name
+	expected := "sett-" + stack.Name
 	var container gameContainer
 	var startedAt sql.NullInt64
 	err = s.db.QueryRow(
@@ -342,7 +342,7 @@ func (s *GameService) rconTarget(game *gameRow) (games.RconTarget, error) {
 	}
 	password, err := security.DecryptSecret(s.secretKey, *game.RconSecret)
 	if err != nil {
-		return games.RconTarget{}, &GameInvalid{Message: "Hearth cannot read the console password for this server: it was saved under a different secret key. The server still runs; only its console is closed."}
+		return games.RconTarget{}, &GameInvalid{Message: "Sett cannot read the console password for this server: it was saved under a different secret key. The server still runs; only its console is closed."}
 	}
 	host := "127.0.0.1"
 	if game.RconHost != nil {
@@ -649,7 +649,7 @@ func (s *GameService) Create(ctx context.Context, input CreateGameInput, meta Ga
 		}
 	}
 	if template.DataOwner != nil {
-		// Some images run as a fixed user. If Hearth is not allowed to give the
+		// Some images run as a fixed user. If Sett is not allowed to give the
 		// folder to it, say so now instead of letting the game crash-loop.
 		ownerErr := os.Chown(dataDir, template.DataOwner.UID, template.DataOwner.GID)
 		if ownerErr == nil {
@@ -661,7 +661,7 @@ func (s *GameService) Create(ctx context.Context, input CreateGameInput, meta Ga
 		}
 		if ownerErr != nil {
 			cleanup()
-			return wire.CreateGameResponse{}, &GameInvalid{Message: "Cannot prepare the " + template.Name + " data folder (permission denied). Hearth runs as its own user and could not give the folder to the user the game runs as."}
+			return wire.CreateGameResponse{}, &GameInvalid{Message: "Cannot prepare the " + template.Name + " data folder (permission denied). Sett runs as its own user and could not give the folder to the user the game runs as."}
 		}
 	}
 
@@ -1036,7 +1036,7 @@ func (s *GameService) SetLimits(ctx context.Context, id string, limits gametempl
 		if passwordKey := consolePasswordKey(template); passwordKey != "" && game.RconSecret != nil {
 			password, err := security.DecryptSecret(s.secretKey, *game.RconSecret)
 			if err != nil {
-				return &GameInvalid{Message: "Hearth cannot read the console password for this server: it was saved under a different secret key. Change the limits in the compose file instead."}
+				return &GameInvalid{Message: "Sett cannot read the console password for this server: it was saved under a different secret key. Change the limits in the compose file instead."}
 			}
 			secrets[passwordKey] = password
 		}
@@ -1045,7 +1045,7 @@ func (s *GameService) SetLimits(ctx context.Context, id string, limits gametempl
 			gamePort = *game.GamePort
 		}
 		// Compose files are user files: one edited by hand is not overwritten.
-		// The file on disk is compared with what Hearth itself would write.
+		// The file on disk is compared with what Sett itself would write.
 		pristine, err := gametemplates.GenerateGame(gametemplates.GenerateInput{
 			Template: template, Slug: stack.Name, Answers: s.settingsOf(game),
 			Limits: s.limitsOf(game), GamePort: gamePort, Secrets: secrets,
@@ -1058,7 +1058,7 @@ func (s *GameService) SetLimits(ctx context.Context, id string, limits gametempl
 			return err
 		}
 		if strings.ReplaceAll(onDisk.Compose, "\r\n", "\n") != pristine.Compose {
-			return &GameInvalid{Message: "This server's compose file was edited by hand, so Hearth will not overwrite it. Change the limits in the file itself instead."}
+			return &GameInvalid{Message: "This server's compose file was edited by hand, so Sett will not overwrite it. Change the limits in the file itself instead."}
 		}
 		applied, err := gametemplates.GenerateGame(gametemplates.GenerateInput{
 			Template: template, Slug: stack.Name, Answers: s.settingsOf(game),

@@ -1,5 +1,5 @@
 // Package hub wires the server together: the database, the local agent, every
-// service and the HTTP listener. It is what `hearth` runs.
+// service and the HTTP listener. It is what `sett` runs.
 package hub
 
 import (
@@ -15,16 +15,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/agent"
-	"github.com/srrma/hearth/internal/agent/collect"
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/config"
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/db"
-	"github.com/srrma/hearth/internal/gametemplates"
-	"github.com/srrma/hearth/internal/httpapi"
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent"
+	"github.com/srrma/sett/internal/agent/collect"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/config"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/db"
+	"github.com/srrma/sett/internal/gametemplates"
+	"github.com/srrma/sett/internal/httpapi"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type Options struct {
@@ -61,7 +61,7 @@ func Start(ctx context.Context, options Options) (*Hub, error) {
 	if err := os.MkdirAll(cfg.DataDir, 0o750); err != nil {
 		return nil, err
 	}
-	conn, err := db.Open(filepath.Join(cfg.DataDir, "hearth.db"))
+	conn, err := db.Open(filepath.Join(cfg.DataDir, "sett.db"))
 	if err != nil {
 		return nil, err
 	}
@@ -228,7 +228,7 @@ func Start(ctx context.Context, options Options) (*Hub, error) {
 	h.URL = "http://" + net.JoinHostPort(displayHost, strconv.Itoa(listen.Port))
 	loopback := listen.Host == "127.0.0.1" || listen.Host == "::1" || listen.Host == "localhost"
 	if !loopback {
-		logger.Warn("Hearth is answering on " + listen.Host + ":" + strconv.Itoa(listen.Port) +
+		logger.Warn("Sett is answering on " + listen.Host + ":" + strconv.Itoa(listen.Port) +
 			" without TLS. Keep it on your network or put a reverse proxy in front.")
 	}
 	return h, nil

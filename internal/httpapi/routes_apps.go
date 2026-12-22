@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // translateAgent maps a Docker or agent failure to its documented answer.
@@ -81,7 +81,7 @@ func (s *Server) appAction(w http.ResponseWriter, r *http.Request) error {
 	}
 	action, ok := appActions[r.PathValue("action")]
 	if !ok {
-		return notFound("Hearth has nothing at that address.")
+		return notFound("Sett has nothing at that address.")
 	}
 	var body wire.AppActionRequest
 	if r.ContentLength != 0 {
@@ -204,7 +204,7 @@ func (s *Server) updateApp(w http.ResponseWriter, r *http.Request) error {
 		return notFound("That app is not here. It may have been removed.")
 	}
 	if app.StackID == nil || app.ComposeService == nil {
-		return conflict("APP_STANDALONE", "This app was not started from a Compose file, so Hearth cannot update it. Update it with the tool that made it.")
+		return conflict("APP_STANDALONE", "This app was not started from a Compose file, so Sett cannot update it. Update it with the tool that made it.")
 	}
 	if err := s.app.Updates.RememberRollback(*app.StackID); err != nil {
 		return err

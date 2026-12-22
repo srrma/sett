@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
-// The fields of Docker's list and inspect responses that Hearth uses.
+// The fields of Docker's list and inspect responses that Sett uses.
 
 type rawContainer struct {
 	ID     string   `json:"Id"`

@@ -1,11 +1,11 @@
-// Package core is the Hearth server: the services behind the web page, the
+// Package core is the Sett server: the services behind the web page, the
 // agent registry and the HTTP API.
 package core
 
 import (
 	"sync"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type eventSubscriber struct {

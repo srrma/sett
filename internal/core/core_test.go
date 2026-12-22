@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/srrma/hearth/internal/gametemplates"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/gametemplates"
+	"github.com/srrma/sett/internal/wire"
 )
 
 func TestMaskAndMergeEnv(t *testing.T) {

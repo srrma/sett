@@ -4,10 +4,10 @@ import (
 	"context"
 	"io"
 
-	"github.com/srrma/hearth/internal/agent/collect"
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/agent/games"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/collect"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/agent/games"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // GameConfigRead is a config file as the agent read it: raw text plus the

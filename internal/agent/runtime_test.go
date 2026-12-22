@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/srrma/hearth/internal/agent/rpc"
+	"github.com/srrma/sett/internal/agent/rpc"
 )
 
 type frameCapture struct {

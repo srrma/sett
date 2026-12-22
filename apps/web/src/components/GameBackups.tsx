@@ -14,7 +14,7 @@ import {
 } from '@mantine/core';
 import { useState, useEffect } from 'react';
 
-import type { GameDetail } from '@hearth/shared';
+import type { GameDetail } from '@sett/shared';
 
 import { formatBytes } from '../format';
 import { ApiError } from '../api/client';

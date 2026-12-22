@@ -1,4 +1,4 @@
-import { wsEventSchema, type WsEvent } from '@hearth/shared';
+import { wsEventSchema, type WsEvent } from '@sett/shared';
 import { useEffect, useRef, useState } from 'react';
 
 export type EventBusState = 'connecting' | 'live' | 'disconnected';

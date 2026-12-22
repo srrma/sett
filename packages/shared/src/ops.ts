@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * The operations half of Hearth: uptime monitors, alert rules over metrics,
+ * The operations half of Sett: uptime monitors, alert rules over metrics,
  * notification channels and image update checks. Same rule as the rest of the
  * wire: this file is the contract, the routes and the page follow it.
  */

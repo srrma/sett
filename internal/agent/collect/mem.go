@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // /proc/meminfo. `used` is total minus available, never free's "used" column,

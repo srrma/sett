@@ -42,7 +42,7 @@
       "key": "worldName",
       "type": "text",
       "label": "World name",
-      "default": "Hearth",
+      "default": "Sett",
       "maxLength": 40
     },
     {

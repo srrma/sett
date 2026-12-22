@@ -22,7 +22,7 @@ import { IconDots, IconPencil, IconSend, IconTrash } from '@tabler/icons-react';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 
-import type { CreateNotificationRequest, Notification, NotificationKind } from '@hearth/shared';
+import type { CreateNotificationRequest, Notification, NotificationKind } from '@sett/shared';
 
 import {
   useChangePassword,
@@ -54,7 +54,7 @@ const FIELDS: Record<NotificationKind, Field[]> = {
       label: 'Topic URL',
       secret: true,
       required: true,
-      placeholder: 'https://ntfy.sh/my-hearth-topic',
+      placeholder: 'https://ntfy.sh/my-sett-topic',
     },
   ],
   discord: [
@@ -81,13 +81,13 @@ const FIELDS: Record<NotificationKind, Field[]> = {
       label: 'URL',
       secret: true,
       required: true,
-      placeholder: 'https://example.lan/hooks/hearth',
+      placeholder: 'https://example.lan/hooks/sett',
     },
   ],
   smtp: [
     { key: 'host', label: 'Mail server', required: true, placeholder: 'smtp.example.lan' },
     { key: 'port', label: 'Port', placeholder: '587' },
-    { key: 'from', label: 'From address', required: true, placeholder: 'hearth@example.lan' },
+    { key: 'from', label: 'From address', required: true, placeholder: 'sett@example.lan' },
     { key: 'to', label: 'To address', required: true, placeholder: 'you@example.lan' },
     { key: 'user', label: 'User name' },
     { key: 'pass', label: 'Password', secret: true },
@@ -98,7 +98,7 @@ const FIELDS: Record<NotificationKind, Field[]> = {
       label: 'Apprise URL',
       secret: true,
       required: true,
-      placeholder: 'http://apprise:8000/notify/hearth',
+      placeholder: 'http://apprise:8000/notify/sett',
     },
   ],
   telegram: [
@@ -265,7 +265,7 @@ export function Settings() {
     <Shell>
       <Stack gap="lg">
         <div>
-          <h1 className="hearth-page-title">Settings</h1>
+          <h1 className="sett-page-title">Settings</h1>
         </div>
 
         <Card withBorder radius="md" padding="md">

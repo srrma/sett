@@ -191,7 +191,7 @@ function goModules(): GoModule[] {
   if (go.status !== 0) return [];
   const listed = spawnSync(
     'go',
-    ['list', '-deps', '-f', '{{with .Module}}{{.Path}}@{{.Version}}{{end}}', './cmd/hearth', './cmd/hearth-agent'],
+    ['list', '-deps', '-f', '{{with .Module}}{{.Path}}@{{.Version}}{{end}}', './cmd/sett', './cmd/sett-agent'],
     { cwd: root, encoding: 'utf8' },
   );
   if (listed.status !== 0) return [];
@@ -200,7 +200,7 @@ function goModules(): GoModule[] {
   const modules: GoModule[] = [];
   for (const line of listed.stdout.split('\n')) {
     const entry = line.trim();
-    if (!entry || entry.startsWith('github.com/srrma/hearth')) continue;
+    if (!entry || entry.startsWith('github.com/srrma/sett')) continue;
     if (seen.has(entry)) continue;
     seen.add(entry);
     const [path, version] = entry.split('@');
@@ -271,7 +271,7 @@ function write(entries: PackageEntry[], allowlist: Allowlist): void {
   const lines: string[] = [
     '# Third-party licences',
     '',
-    'Hearth is released under the Apache License 2.0 (see LICENSE and NOTICE). The packages below are',
+    'Sett is released under the Apache License 2.0 (see LICENSE and NOTICE). The packages below are',
     'included in this build. Each one is used under the licence shown, and the full',
     'text of that licence is reproduced once per licence.',
     '',

@@ -6,7 +6,7 @@ import (
 )
 
 func TestOpenMigratesOnce(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "hearth.db")
+	path := filepath.Join(t.TempDir(), "sett.db")
 	conn, err := Open(path)
 	if err != nil {
 		t.Fatal(err)

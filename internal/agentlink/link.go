@@ -14,10 +14,10 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/srrma/hearth/internal/agent"
-	"github.com/srrma/hearth/internal/agent/rpc"
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent"
+	"github.com/srrma/sett/internal/agent/rpc"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 const (
@@ -106,7 +106,7 @@ func hubURL(hub string) (string, error) {
 	case strings.HasPrefix(trimmed, "ws://"), strings.HasPrefix(trimmed, "wss://"):
 		return trimmed + "/api/v1/agent", nil
 	}
-	return "", fmt.Errorf("Hearth cannot use %q as a hub address. Use http:// or https://.", hub)
+	return "", fmt.Errorf("Sett cannot use %q as a hub address. Use http:// or https://.", hub)
 }
 
 func (l *Link) Start() {
@@ -166,9 +166,9 @@ func (l *Link) run(ctx context.Context) {
 					l.token = stored
 					continue
 				}
-				l.log("Hearth refused this machine (401). Add the machine again to get a new token.")
+				l.log("Sett refused this machine (401). Add the machine again to get a new token.")
 				l.setState(StateUnauthorized)
-				l.settleReady(errors.New("Hearth refused this machine (401)."))
+				l.settleReady(errors.New("Sett refused this machine (401)."))
 				return
 			}
 			l.settleReady(err)
@@ -177,7 +177,7 @@ func (l *Link) run(ctx context.Context) {
 			}
 			delay := rpc.ReconnectDelay(attempt, nil)
 			attempt++
-			l.log(fmt.Sprintf("Hearth is not reachable right now. Trying again in %d s.", int(delay.Seconds())))
+			l.log(fmt.Sprintf("Sett is not reachable right now. Trying again in %d s.", int(delay.Seconds())))
 			select {
 			case <-ctx.Done():
 				return
@@ -201,7 +201,7 @@ func (l *Link) run(ctx context.Context) {
 		}
 		attempt++
 		delay := rpc.ReconnectDelay(attempt, nil)
-		l.log(fmt.Sprintf("Hearth is not reachable right now. Trying again in %d s.", int(delay.Seconds())))
+		l.log(fmt.Sprintf("Sett is not reachable right now. Trying again in %d s.", int(delay.Seconds())))
 		select {
 		case <-ctx.Done():
 			return
@@ -222,9 +222,9 @@ func (l *Link) settleReady(err error) {
 
 func (l *Link) dial(ctx context.Context, url string) (*websocket.Conn, int, error) {
 	header := http.Header{}
-	header.Set("x-hearth-token", l.token)
-	header.Set("x-hearth-agent-key", l.key.PublicKeyBase64)
-	header.Set("x-hearth-protocol", strconv.Itoa(wire.AgentProtocol))
+	header.Set("x-sett-token", l.token)
+	header.Set("x-sett-agent-key", l.key.PublicKeyBase64)
+	header.Set("x-sett-protocol", strconv.Itoa(wire.AgentProtocol))
 	dialCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
 	conn, response, err := websocket.Dial(dialCtx, url, &websocket.DialOptions{
@@ -291,10 +291,10 @@ func (l *Link) session(ctx context.Context, conn *websocket.Conn) error {
 	}
 	var challenge handshakeFrame
 	if err := json.Unmarshal(data, &challenge); err != nil || challenge.Type != "challenge" {
-		return errors.New("Hearth sent an incomplete challenge.")
+		return errors.New("Sett sent an incomplete challenge.")
 	}
 	if challenge.Nonce == "" || challenge.HubKey == "" {
-		return errors.New("Hearth sent an incomplete challenge.")
+		return errors.New("Sett sent an incomplete challenge.")
 	}
 	challengeKey, err := HubKeyObject(challenge.HubKey)
 	if err != nil {
@@ -357,11 +357,11 @@ func (l *Link) session(ctx context.Context, conn *websocket.Conn) error {
 	}
 	var ready handshakeFrame
 	if err := json.Unmarshal(data, &ready); err != nil || ready.Type != "ready" {
-		return errors.New("Hearth sent an unexpected handshake message.")
+		return errors.New("Sett sent an unexpected handshake message.")
 	}
 	if ready.Protocol != wire.AgentProtocol {
 		return fmt.Errorf(
-			"This agent speaks protocol %d, but Hearth answered with %d. Update one of them.",
+			"This agent speaks protocol %d, but Sett answered with %d. Update one of them.",
 			wire.AgentProtocol, ready.Protocol,
 		)
 	}
@@ -434,7 +434,7 @@ func (l *Link) WaitForReady(ctx context.Context, timeout time.Duration) error {
 	case err := <-waiter:
 		return err
 	case <-timer.C:
-		return errors.New("Timed out waiting for Hearth.")
+		return errors.New("Timed out waiting for Sett.")
 	case <-ctx.Done():
 		return ctx.Err()
 	}

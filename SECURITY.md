@@ -17,4 +17,4 @@ The newest release gets fixes. Older tags are not patched; upgrade instead.
 
 ## The posture, in one paragraph
 
-Hearth drives the Docker socket, which is root-equivalent: anyone who can sign in can control the machine. It is meant for your own network or a VPN, never for the open internet. Passwords are Argon2id hashes, sessions are stored hashed, secrets are encrypted with a key that lives beside the database, and file paths from the browser are checked against the game's data folder. The full description is in [docs/security.md](docs/security.md).
+Sett drives the Docker socket, which is root-equivalent: anyone who can sign in can control the machine. It is meant for your own network or a VPN, never for the open internet. Passwords are Argon2id hashes, sessions are stored hashed, secrets are encrypted with a key that lives beside the database, and file paths from the browser are checked against the game's data folder. The full description is in [docs/security.md](docs/security.md).

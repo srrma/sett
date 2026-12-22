@@ -21,14 +21,14 @@ type HubKey struct {
 	PublicKeySSH string
 }
 
-// LoadOrCreateHubKey reads $HEARTH_DATA_DIR/hub.key, creating a PKCS8 PEM
+// LoadOrCreateHubKey reads $SETT_DATA_DIR/hub.key, creating a PKCS8 PEM
 // ed25519 key with mode 0600 on first boot.
 func LoadOrCreateHubKey(dataDir string) (HubKey, error) {
 	path := filepath.Join(dataDir, "hub.key")
 	if data, err := os.ReadFile(path); err == nil {
 		block, _ := pem.Decode(data)
 		if block == nil {
-			return HubKey{}, fmt.Errorf("the Hearth key at %s is not a PEM key", path)
+			return HubKey{}, fmt.Errorf("the Sett key at %s is not a PEM key", path)
 		}
 		parsed, err := x509.ParsePKCS8PrivateKey(block.Bytes)
 		if err != nil {
@@ -36,7 +36,7 @@ func LoadOrCreateHubKey(dataDir string) (HubKey, error) {
 		}
 		key, ok := parsed.(ed25519.PrivateKey)
 		if !ok {
-			return HubKey{}, fmt.Errorf("the Hearth key at %s is not an ed25519 key", path)
+			return HubKey{}, fmt.Errorf("the Sett key at %s is not an ed25519 key", path)
 		}
 		return hubKeyFromPrivate(key)
 	} else if !os.IsNotExist(err) {

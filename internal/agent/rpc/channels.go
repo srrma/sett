@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
-// JSON-RPC error codes Hearth uses on the agent link.
+// JSON-RPC error codes Sett uses on the agent link.
 const (
 	ParseError       = wire.RPCParseError
 	InvalidRequest   = wire.RPCInvalidRequest

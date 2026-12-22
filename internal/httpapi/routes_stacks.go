@@ -3,8 +3,8 @@ package httpapi
 import (
 	"net/http"
 
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/wire"
 )
 
 func (s *Server) resolveStackService(id string) (*core.StackService, error) {
@@ -115,7 +115,7 @@ func (s *Server) stackAction(w http.ResponseWriter, r *http.Request) error {
 	}
 	action, ok := stackActions[r.PathValue("action")]
 	if !ok {
-		return notFound("Hearth has nothing at that address.")
+		return notFound("Sett has nothing at that address.")
 	}
 	confirm := false
 	if action == core.StackDown {

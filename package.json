@@ -1,5 +1,5 @@
 {
-  "name": "hearth",
+  "name": "sett",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @hearth/web dev",
+    "dev": "pnpm --filter @sett/web dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
@@ -19,14 +19,14 @@
     "licenses:check": "node scripts/licenses.ts check",
     "licenses:write": "node scripts/licenses.ts write",
     "docs:check": "node scripts/docs-check.ts",
-    "e2e": "pnpm --filter @hearth/web build && playwright test -c e2e/playwright.config.ts",
-    "serve": "go run ./cmd/hearth",
+    "e2e": "pnpm --filter @sett/web build && playwright test -c e2e/playwright.config.ts",
+    "serve": "go run ./cmd/sett",
     "go:vet": "go vet ./...",
     "go:test": "go test ./..."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@hearth/game-templates": "workspace:*",
+    "@sett/game-templates": "workspace:*",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",

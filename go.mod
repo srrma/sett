@@ -1,4 +1,4 @@
-module github.com/srrma/hearth
+module github.com/srrma/sett
 
 go 1.27.4
 

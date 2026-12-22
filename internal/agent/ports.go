@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // A listening socket in /proc/net/tcp (or tcp6/udp): the local address is hex,

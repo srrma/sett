@@ -1,4 +1,4 @@
-import type { AppSummary } from '@hearth/shared';
+import type { AppSummary } from '@sett/shared';
 import { describe, expect, it } from 'vitest';
 
 import { appStatus } from '../src/components/app-status.js';

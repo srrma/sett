@@ -1,6 +1,6 @@
 # Install
 
-After this page you will have Hearth running on a Debian or Ubuntu machine, reachable from
+After this page you will have Sett running on a Debian or Ubuntu machine, reachable from
 your browser, with an account only you can use.
 
 ## Before you start
@@ -27,15 +27,15 @@ You want at least 2 GB free.
 ## Install
 
 ```bash
-curl -fsSL https://get.hearth.sh/install.sh | sudo bash
+curl -fsSL https://get.sett.sh/install.sh | sudo bash
 ```
 
 The installer:
 
 1. checks the system and stops with an explanation if it is unsupported;
 2. installs Docker Engine and the Compose plugin if they are not already present;
-3. creates the `hearth` user and the folders `/var/lib/hearth` and `/opt/hearth/stacks`;
-4. installs and starts the `hearth` service;
+3. creates the `sett` user and the folders `/var/lib/sett` and `/opt/sett/stacks`;
+4. installs and starts the `sett` service;
 5. prints the address to open.
 
 Open the printed address in a browser, for example `http://192.168.1.20:8080`. Create your
@@ -43,39 +43,39 @@ account on the page that appears.
 
 ## Install with Docker instead
 
-If you prefer to run Hearth as a container, create a folder and one file:
+If you prefer to run Sett as a container, create a folder and one file:
 
 ```bash
-mkdir -p ~/hearth && cd ~/hearth
+mkdir -p ~/sett && cd ~/sett
 ```
 
 ```yaml
 # compose.yaml
 services:
-  hearth:
-    image: ghcr.io/srrma/hearth:0.1.0
+  sett:
+    image: ghcr.io/srrma/sett:0.1.0
     restart: unless-stopped
     ports:
       - '8080:8080'
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - hearth-data:/var/lib/hearth
-      - /opt/hearth/stacks:/opt/hearth/stacks
+      - sett-data:/var/lib/sett
+      - /opt/sett/stacks:/opt/sett/stacks
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
     environment:
-      HEARTH_HOST_PROC: /host/proc
-      HEARTH_HOST_SYS: /host/sys
+      SETT_HOST_PROC: /host/proc
+      SETT_HOST_SYS: /host/sys
 
 volumes:
-  hearth-data:
+  sett-data:
 ```
 
 ```bash
 docker compose up -d
 ```
 
-The `/proc` and `/sys` mounts are what let Hearth report the machine's real CPU and memory
+The `/proc` and `/sys` mounts are what let Sett report the machine's real CPU and memory
 instead of the container's. Leave them in place.
 
 ## Open the firewall, if you have one
@@ -91,7 +91,7 @@ If you use a reverse proxy, terminate TLS there and forward to port 8080.
 ## Check it worked
 
 ```bash
-systemctl is-active hearth
+systemctl is-active sett
 curl -s http://localhost:8080/api/v1/health
 ```
 
@@ -100,23 +100,23 @@ The first command prints `active`. The second prints a JSON object containing
 
 ## Choose your own address
 
-To serve Hearth on a different port:
+To serve Sett on a different port:
 
 ```bash
-sudo hearth config set listen :9000
-sudo systemctl restart hearth
+sudo sett config set listen :9000
+sudo systemctl restart sett
 ```
 
 To keep it on localhost only, for use behind a reverse proxy:
 
 ```bash
-sudo hearth config set bind_lan false
-sudo systemctl restart hearth
+sudo sett config set bind_lan false
+sudo systemctl restart sett
 ```
 
 ## If it didn't work
 
-**`Hearth supports Debian and Ubuntu` during install.** The system is not a supported
+**`Sett supports Debian and Ubuntu` during install.** The system is not a supported
 distribution. Use Debian 12/13 or Ubuntu 22.04/24.04/26.04, or the Docker method above on a
 supported system.
 

@@ -4,11 +4,11 @@ After this page the second machine's CPU, memory, disks, apps and game servers a
 same dashboard as the first one.
 
 You do not need to open a port on the second machine, and you do not need a public address
-for it. It connects outward to Hearth.
+for it. It connects outward to Sett.
 
 ## Add the machine
 
-1. On Hearth, open **Machines** and choose **Add machine**.
+1. On Sett, open **Machines** and choose **Add machine**.
 2. Give it a name you will recognise, for example `nas`.
 3. Copy the command shown on the screen. It looks like this:
 
@@ -27,28 +27,28 @@ dialog and add the machine again.
 
 ## What gets installed
 
-The command installs a small service called `hearth-agent` and starts it. The agent:
+The command installs a small service called `sett-agent` and starts it. The agent:
 
 - reads CPU, memory, disk and network figures from the machine;
 - talks to Docker on that machine;
-- connects out to Hearth and stays connected.
+- connects out to Sett and stays connected.
 
 It opens no listening port. Check it is running:
 
 ```bash
-systemctl status hearth-agent
+systemctl status sett-agent
 ```
 
 On a machine without systemd it runs as a container instead; check it with:
 
 ```bash
-docker logs hearth-agent
+docker logs sett-agent
 ```
 
 ## What you can do on the new machine
 
 Metrics, app start, stop, restart, logs and app consoles work the same way as on the machine
-Hearth runs on. Stack editing and game servers stay on the machine Hearth runs on, and a stack
+Sett runs on. Stack editing and game servers stay on the machine Sett runs on, and a stack
 request against another machine says that stacks are not available there.
 
 ## When the machine goes offline
@@ -64,12 +64,12 @@ To take a machine out of the dashboard without uninstalling anything:
 2. On that machine, run:
 
 ```bash
-sudo bash /opt/hearth-agent/uninstall.sh
+sudo bash /opt/sett-agent/uninstall.sh
 ```
 
 ## If it didn't work
 
-**The dialog never changes from "waiting".** The second machine cannot reach Hearth. From
+**The dialog never changes from "waiting".** The second machine cannot reach Sett. From
 that machine:
 
 ```bash
@@ -77,13 +77,13 @@ curl -sS http://192.168.1.20:8080/api/v1/health
 ```
 
 If this fails, the two machines are on different networks, or a firewall blocks port 8080
-between them. If it succeeds, check `journalctl -u hearth-agent -n 50` for the reason.
+between them. If it succeeds, check `journalctl -u sett-agent -n 50` for the reason.
 
-**`Hearth refused this machine (401)`.** The token was used already, more than 15 minutes
-passed, or the machine was removed from Hearth. Add the machine again and use the new command.
+**`Sett refused this machine (401)`.** The token was used already, more than 15 minutes
+passed, or the machine was removed from Sett. Add the machine again and use the new command.
 
-**`hub key changed`.** The agent remembers which Hearth it was paired with. If you reinstalled
-Hearth or moved it to a new address, run the same command again with
+**`hub key changed`.** The agent remembers which Sett it was paired with. If you reinstalled
+Sett or moved it to a new address, run the same command again with
 `--accept-new-hub` appended.
 
 **The machine shows online but has no containers.** Docker is not running on that machine:

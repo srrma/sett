@@ -15,7 +15,7 @@ import {
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState, type FormEvent } from 'react';
 
-import type { CreateStackResponse } from '@hearth/shared';
+import type { CreateStackResponse } from '@sett/shared';
 
 import { useCreateStack, useHosts, useMe, useSetupStatus } from '../api/queries';
 import { Editor } from '../components/Editor';

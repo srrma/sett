@@ -16,10 +16,10 @@ import (
 	"github.com/coder/websocket"
 	"golang.org/x/sys/unix"
 
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type userRow struct {
@@ -154,7 +154,7 @@ func (s *Server) setupChecks(w http.ResponseWriter, r *http.Request) error {
 
 	writable := false
 	if err := os.MkdirAll(s.app.Config.StacksDir, 0o755); err == nil {
-		if probe, err := os.CreateTemp(s.app.Config.StacksDir, ".hearth-write-"); err == nil {
+		if probe, err := os.CreateTemp(s.app.Config.StacksDir, ".sett-write-"); err == nil {
 			writable = true
 			probe.Close()
 			_ = os.Remove(probe.Name())
@@ -163,7 +163,7 @@ func (s *Server) setupChecks(w http.ResponseWriter, r *http.Request) error {
 	check = setupCheck{ID: "stacks", Label: "The stacks folder can be written", OK: writable,
 		Detail: s.app.Config.StacksDir}
 	if !writable {
-		check.Fix = "Create it and give it to Hearth: sudo install -d -o hearth -g hearth " + s.app.Config.StacksDir
+		check.Fix = "Create it and give it to Sett: sudo install -d -o sett -g sett " + s.app.Config.StacksDir
 	}
 	checks = append(checks, check)
 
@@ -176,11 +176,11 @@ func (s *Server) setupChecks(w http.ResponseWriter, r *http.Request) error {
 	check = setupCheck{ID: "disk", Label: "Enough disk space", OK: free >= twoGb,
 		Detail: fmtGb(free) + " GB free."}
 	if free < twoGb {
-		check.Fix = "Free at least 2 GB on the disk Hearth uses."
+		check.Fix = "Free at least 2 GB on the disk Sett uses."
 	}
 	checks = append(checks, check)
 
-	checks = append(checks, setupCheck{ID: "port", Label: "Hearth is answering", OK: true,
+	checks = append(checks, setupCheck{ID: "port", Label: "Sett is answering", OK: true,
 		Detail: "On " + s.app.Config.Listen + "."})
 
 	writeJSON(w, http.StatusOK, map[string]any{"checks": checks})
@@ -266,7 +266,7 @@ var placeholderHash string
 // gives nothing away.
 func placeholder() string {
 	placeholderOnce.Do(func() {
-		placeholderHash, _ = security.HashPassword("hearth-placeholder-not-a-real-account")
+		placeholderHash, _ = security.HashPassword("sett-placeholder-not-a-real-account")
 	})
 	return placeholderHash
 }
@@ -414,7 +414,7 @@ func (s *Server) getJob(w http.ResponseWriter, r *http.Request) error {
 	job := s.app.Jobs.Find(r.PathValue("id"))
 	if job == nil {
 		return apiError(http.StatusNotFound, "JOB_NOT_FOUND",
-			"That job is not here. It may have finished before Hearth restarted.")
+			"That job is not here. It may have finished before Sett restarted.")
 	}
 	writeJSON(w, http.StatusOK, job)
 	return nil
@@ -500,9 +500,9 @@ func decodeBody(r *http.Request, target any) error {
 		var tooLarge *http.MaxBytesError
 		if errors.As(err, &tooLarge) {
 			return apiError(http.StatusRequestEntityTooLarge, "TOO_LARGE",
-				"That was too much for Hearth to take in one request. Send a smaller file.")
+				"That was too much for Sett to take in one request. Send a smaller file.")
 		}
-		return badRequest("VALIDATION_FAILED", "Some of the details Hearth received were not usable.")
+		return badRequest("VALIDATION_FAILED", "Some of the details Sett received were not usable.")
 	}
 	return nil
 }

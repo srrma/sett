@@ -34,7 +34,7 @@ func TestGenerateMinecraft(t *testing.T) {
 	host := HostCapacity{Cores: 8, MemTotal: 32 * 1024 * 1024 * 1024}
 	generated, err := GenerateGame(GenerateInput{
 		Template: template, Slug: "minecraft",
-		Answers:  Answers{"motd": "Hearth", "maxPlayers": 10, "difficulty": "hard"},
+		Answers:  Answers{"motd": "Sett", "maxPlayers": 10, "difficulty": "hard"},
 		Limits:   Limits{CPUs: 2, MemoryMb: 4096},
 		GamePort: 25565, Host: &host,
 	})
@@ -42,7 +42,7 @@ func TestGenerateMinecraft(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, want := range []string{
-		"container_name: hearth-minecraft",
+		"container_name: sett-minecraft",
 		`- "25565:25565/tcp"`,
 		`- "127.0.0.1:25566:25575/tcp"`,
 		"mem_limit: 4096M",

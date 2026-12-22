@@ -7,8 +7,8 @@ session cookie; a browser page is the normal path, and the CLI below covers the 
 
 ## Add another machine
 
-**Do:** on the owner's Hearth, open **Machines → Add machine**, copy the one-line command,
-and run it with `sudo` on the other Linux machine. It installs `hearth-agent` and pairs it.
+**Do:** on the owner's Sett, open **Machines → Add machine**, copy the one-line command,
+and run it with `sudo` on the other Linux machine. It installs `sett-agent` and pairs it.
 **Verify:** the machine shows as Online within 10 s and its CPU/memory appear.
 **Stop and ask** if the other machine is not Debian/Ubuntu or is on a different network.
 
@@ -17,16 +17,16 @@ and run it with `sudo` on the other Linux machine. It installs `hearth-agent` an
 **Do:** **Stacks → New stack → Browse catalogue**, choose the app, read its ports and
 folders, then **Use this template** and **Save stack**.
 **Verify:** the stack page shows its services running, and the app answers on its port.
-**Stop and ask** before installing anything that repeats Hearth's own job (Portainer,
+**Stop and ask** before installing anything that repeats Sett's own job (Portainer,
 Watchtower, Uptime Kuma): the catalogue warns, but the choice is the owner's.
 
 ## Write a custom stack
 
 **Do:** **Stacks → New stack → Start empty**, paste the Compose file (or write it), set a
-stack name, and save. Hearth validates with Docker Compose before keeping anything.
+stack name, and save. Sett validates with Docker Compose before keeping anything.
 **Verify:** the services appear with a running state.
-**Notes:** only one stack may hold a given host port; Hearth names the app that holds it.
-Stacks live in `/opt/hearth/stacks/<name>` with a 0644 `compose.yaml` and a 0600 `.env`.
+**Notes:** only one stack may hold a given host port; Sett names the app that holds it.
+Stacks live in `/opt/sett/stacks/<name>` with a 0644 `compose.yaml` and a 0600 `.env`.
 
 ## Create a game server
 
@@ -50,7 +50,7 @@ silently.
 ## Back up and restore
 
 **Do:** game page → **Backups → Back up now**. The archive is in
-`/var/lib/hearth/backups/<game id>/`. Restore with **Restore** and confirm.
+`/var/lib/sett/backups/<game id>/`. Restore with **Restore** and confirm.
 **Verify:** the archive exists (`ls -lh`) and a restore leaves `data.pre-restore-<ts>`
 beside the data folder.
 **Stop and ask** before deleting an archive: there may be no other copy.
@@ -75,9 +75,9 @@ offers **Go back to the previous version**.
 ## The CLI, when the page is not enough
 
 ```bash
-hearth --version                 # print, or "version" for core/web/protocol
-hearth db backup                 # copy the DB to /var/lib/hearth/backups
-hearth db restore <file>          # refuses while Hearth runs
-hearth user unlock <email>        # re-enable a disabled account
-hearth config set listen :9000    # one setting in /etc/hearth/hearth.env
+sett --version                 # print, or "version" for core/web/protocol
+sett db backup                 # copy the DB to /var/lib/sett/backups
+sett db restore <file>          # refuses while Sett runs
+sett user unlock <email>        # re-enable a disabled account
+sett config set listen :9000    # one setting in /etc/sett/sett.env
 ```

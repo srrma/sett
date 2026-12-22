@@ -143,7 +143,7 @@ function pickPort(egg: Egg, options: EggImportOptions): number {
 function splitStartup(startup: string, values: Map<string, string>): string[] {
   if (/[;&|<>`]|\$\(/.test(startup)) {
     throw new EggImportRefused(
-      'The startup line is a shell command with pipes, redirects or substitutions, which Hearth cannot express safely.',
+      'The startup line is a shell command with pipes, redirects or substitutions, which Sett cannot express safely.',
     );
   }
   return startup
@@ -244,7 +244,7 @@ export function convertEgg(raw: unknown, options: EggImportOptions = {}): GameTe
   const script = egg.scripts?.installation?.script?.trim() ?? '';
   if (script.length > 0 && options.curate !== true) {
     throw new EggImportRefused(
-      'This egg runs an install script, which Hearth will not run. Use --curate to write a template that asks for the install step by hand.',
+      'This egg runs an install script, which Sett will not run. Use --curate to write a template that asks for the install step by hand.',
       script,
     );
   }

@@ -1,6 +1,6 @@
 package wire
 
-// The operations half of Hearth: uptime monitors, alert rules over metrics,
+// The operations half of Sett: uptime monitors, alert rules over metrics,
 // notification channels and image update checks.
 
 type MonitorKind string

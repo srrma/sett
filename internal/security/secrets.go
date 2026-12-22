@@ -74,7 +74,7 @@ func EncryptSecret(key []byte, plaintext string) (string, error) {
 	), nil
 }
 
-var ErrUnreadableSecret = errors.New("this secret was written by a newer version of Hearth and cannot be read here")
+var ErrUnreadableSecret = errors.New("this secret was written by a newer version of Sett and cannot be read here")
 
 func DecryptSecret(key []byte, stored string) (string, error) {
 	parts := strings.Split(stored, ":")

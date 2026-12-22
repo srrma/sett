@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type MonitorMeta struct {

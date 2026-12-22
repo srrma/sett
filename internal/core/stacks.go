@@ -16,10 +16,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/agent/docker"
-	"github.com/srrma/hearth/internal/agent/fsguard"
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/docker"
+	"github.com/srrma/sett/internal/agent/fsguard"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/wire"
 	"gopkg.in/yaml.v3"
 )
 
@@ -42,7 +42,7 @@ type StackNotFound struct{ Message string }
 
 func (e *StackNotFound) Error() string {
 	if e.Message == "" {
-		return "Hearth does not know that stack. It may have been removed."
+		return "Sett does not know that stack. It may have been removed."
 	}
 	return e.Message
 }
@@ -132,7 +132,7 @@ func ParsePublishedPorts(composeText string) ([]PublishedPort, error) {
 	}
 	if problem := rejectCustomTags(&root); problem != "" {
 		return nil, &StackInvalid{
-			Message: "The compose file uses a custom tag Hearth does not allow.",
+			Message: "The compose file uses a custom tag Sett does not allow.",
 			Detail:  problem,
 		}
 	}
@@ -458,7 +458,7 @@ func (s *StackService) reconcileFromDisk() {
 		}
 		if _, err := s.db.Exec(
 			`INSERT INTO stacks (id, host_id, name, path, compose_file, env_file, source, managed, created_at, updated_at)
-			 VALUES (?, ?, ?, ?, ?, ?, 'hearth', 1, ?, ?)`,
+			 VALUES (?, ?, ?, ?, ?, ?, 'sett', 1, ?, ?)`,
 			ids.NewID(), s.hostID, entry.Name(), dir, composeName, envFile, timestamp, timestamp,
 		); err == nil {
 			existing[entry.Name()] = &stackRow{Name: entry.Name()}
@@ -879,7 +879,7 @@ func (s *StackService) Create(ctx context.Context, input StackCreateInput, meta 
 			return wire.StackDetail{}, nil, err
 		}
 	}
-	tempDir := filepath.Join(rootDir, ".hearth-tmp-"+randomHexToken(6))
+	tempDir := filepath.Join(rootDir, ".sett-tmp-"+randomHexToken(6))
 	if err := os.Mkdir(tempDir, 0o755); err != nil {
 		return wire.StackDetail{}, nil, err
 	}
@@ -912,7 +912,7 @@ func (s *StackService) Create(ctx context.Context, input StackCreateInput, meta 
 	timestamp := s.now()
 	row := &stackRow{
 		ID: ids.NewID(), HostID: s.hostID, Name: name, Path: finalDir, ComposeFile: "compose.yaml",
-		Source: "hearth", Managed: true, CreatedAt: timestamp, UpdatedAt: timestamp,
+		Source: "sett", Managed: true, CreatedAt: timestamp, UpdatedAt: timestamp,
 	}
 	var envFile any
 	if input.Env != nil && *input.Env != "" {
@@ -920,7 +920,7 @@ func (s *StackService) Create(ctx context.Context, input StackCreateInput, meta 
 	}
 	if _, err := s.db.Exec(
 		`INSERT INTO stacks (id, host_id, name, path, compose_file, env_file, source, managed, created_at, updated_at)
-		 VALUES (?, ?, ?, ?, 'compose.yaml', ?, 'hearth', 1, ?, ?)`,
+		 VALUES (?, ?, ?, ?, 'compose.yaml', ?, 'sett', 1, ?, ?)`,
 		row.ID, s.hostID, name, finalDir, envFile, timestamp, timestamp,
 	); err != nil {
 		return wire.StackDetail{}, nil, err
@@ -971,8 +971,8 @@ func (s *StackService) Update(ctx context.Context, id string, composeText, envTe
 	}
 	existingEnv, _ := readStackText(row.Path, ".env")
 	suffix := randomHexToken(4)
-	composeRel := "." + composeName + ".hearth-tmp-" + suffix
-	envRel := ".env.hearth-tmp-" + suffix
+	composeRel := "." + composeName + ".sett-tmp-" + suffix
+	envRel := ".env.sett-tmp-" + suffix
 	scope, err := fsguard.OpenScope(rootDir)
 	if err != nil {
 		return wire.StackDetail{}, err

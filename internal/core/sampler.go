@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 // Sampler is one timer per host, writing every 10 s. If a collection takes

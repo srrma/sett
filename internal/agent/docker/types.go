@@ -1,9 +1,9 @@
-// Package docker is Hearth's deliberately narrow wrapper around the Docker
+// Package docker is Sett's deliberately narrow wrapper around the Docker
 // Engine API. The socket is root-equivalent: only the operations the app page
 // needs are exposed, and there is no raw-API escape hatch.
 package docker
 
-import "github.com/srrma/hearth/internal/wire"
+import "github.com/srrma/sett/internal/wire"
 
 type ContainerSummary struct {
 	ID          string

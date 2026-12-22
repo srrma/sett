@@ -9,5 +9,5 @@ test-results/
 playwright-report/
 
 # Go build output
-/hearth
-/hearth-agent
+/sett
+/sett-agent

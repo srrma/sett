@@ -14,7 +14,7 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="hearth-page-head">
+    <div className="sett-page-head">
       <div>
         {eyebrow ? (
           <div
@@ -23,15 +23,15 @@ export function PageHeader({
               fontWeight: 650,
               letterSpacing: '0.09em',
               textTransform: 'uppercase',
-              color: 'var(--hearth-accent)',
+              color: 'var(--sett-accent)',
               marginBottom: 4,
             }}
           >
             {eyebrow}
           </div>
         ) : null}
-        <h1 className="hearth-page-title">{title}</h1>
-        {lede ? <div className="hearth-page-lede">{lede}</div> : null}
+        <h1 className="sett-page-title">{title}</h1>
+        {lede ? <div className="sett-page-lede">{lede}</div> : null}
       </div>
       {actions ? (
         <Group gap="xs" wrap="wrap">

@@ -1,0 +1,26 @@
+[Unit]
+Description=Sett homelab dashboard
+Documentation=https://get.sett.sh
+# Docker is wanted, not required: Sett must still start, and say so in the
+# dashboard, when Docker is down or not installed yet.
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=simple
+User=sett
+Group=sett
+# Access to /var/run/docker.sock comes from the docker group, not from root.
+SupplementaryGroups=docker
+WorkingDirectory=/opt/sett/app
+EnvironmentFile=-/etc/sett/sett.env
+Environment=SETT_WEB_ROOT=/opt/sett/app/web/dist
+ExecStart=/opt/sett/app/sett
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/sett /opt/sett/stacks
+
+[Install]
+WantedBy=multi-user.target

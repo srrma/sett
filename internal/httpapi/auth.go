@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/srrma/hearth/internal/security"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/security"
+	"github.com/srrma/sett/internal/wire"
 )
 
 var roleRank = map[wire.Role]int{
@@ -49,7 +49,7 @@ func requireCSRF(r *http.Request) error {
 		return forbidden("Refresh the page and try again.")
 	}
 	cookie, err := r.Cookie(security.CSRFCookie)
-	if err != nil || cookie.Value == "" || r.Header.Get("X-Hearth-CSRF") != "1" {
+	if err != nil || cookie.Value == "" || r.Header.Get("X-Sett-CSRF") != "1" {
 		return forbidden("Refresh the page and try again.")
 	}
 	return nil

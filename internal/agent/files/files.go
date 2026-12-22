@@ -18,14 +18,14 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/srrma/hearth/internal/agent/fsguard"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/agent/fsguard"
+	"github.com/srrma/sett/internal/wire"
 )
 
 const (
 	MaxReadBytes   = 2 * 1024 * 1024
 	MaxUploadBytes = 1024 * 1024 * 1024
-	stagingName    = ".hearth-tmp"
+	stagingName    = ".sett-tmp"
 )
 
 // FileOperationError is a file problem in a sentence the person can act on.
@@ -91,7 +91,7 @@ func List(scope *fsguard.Scope, rel string) ([]wire.FileEntry, error) {
 	}
 	out := make([]wire.FileEntry, 0, len(entries))
 	for _, entry := range entries {
-		// .hearth-tmp is Hearth's own upload staging: not user content, not shown.
+		// .sett-tmp is Sett's own upload staging: not user content, not shown.
 		if entry.Name() == stagingName {
 			continue
 		}
@@ -181,7 +181,7 @@ func Write(scope *fsguard.Scope, rel, content string, createBackup bool) (*strin
 	}
 	dir := path.Dir(name)
 	base := path.Base(name)
-	temp := path.Join(dir, fmt.Sprintf(".%s.hearth-tmp-%s", base, randomHex(6)))
+	temp := path.Join(dir, fmt.Sprintf(".%s.sett-tmp-%s", base, randomHex(6)))
 	if err := writeSync(scope.OS(), temp, []byte(content), 0o644); err != nil {
 		return nil, err
 	}
@@ -278,7 +278,7 @@ func Remove(scope *fsguard.Scope, rel string) error {
 	return scope.OS().Remove(name)
 }
 
-// Upload stages a file under .hearth-tmp and renames it into place, so a
+// Upload stages a file under .sett-tmp and renames it into place, so a
 // reader never sees half a file and a temp name that exists already is never
 // written through.
 func Upload(scope *fsguard.Scope, rel string, source io.Reader, maxBytes int64) (int64, error) {
@@ -317,7 +317,7 @@ func Upload(scope *fsguard.Scope, rel string, source io.Reader, maxBytes int64) 
 	return written, nil
 }
 
-// StagingDir is <root>/.hearth-tmp, made sure to be a real folder inside the
+// StagingDir is <root>/.sett-tmp, made sure to be a real folder inside the
 // scope. The data folder is writable by the game, so a link of that name could
 // otherwise send every upload somewhere else on the disk.
 func StagingDir(scope *fsguard.Scope) (string, error) {
@@ -325,7 +325,7 @@ func StagingDir(scope *fsguard.Scope) (string, error) {
 	if err == nil {
 		if !info.IsDir() {
 			return "", &fsguard.ForbiddenPathError{
-				Message: ".hearth-tmp is not a folder, so a file cannot be staged there.",
+				Message: ".sett-tmp is not a folder, so a file cannot be staged there.",
 			}
 		}
 	} else if err := scope.OS().Mkdir(stagingName, 0o700); err != nil {
@@ -355,7 +355,7 @@ func Download(scope *fsguard.Scope, rel string) (io.ReadCloser, int64, error) {
 	return file, info.Size(), nil
 }
 
-// ZipDir archives a folder as a .tar.gz, written by Hearth itself instead of
+// ZipDir archives a folder as a .tar.gz, written by Sett itself instead of
 // shelling out to tar.
 func ZipDir(scope *fsguard.Scope, rel, to string) error {
 	source, err := scope.Rel(rel)

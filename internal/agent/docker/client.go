@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/wire"
 )
 
 type Options struct {
@@ -42,7 +42,7 @@ type LogFollower interface {
 	Stop()
 }
 
-// Client is Hearth's whole view of Docker. Every call is bounded except the
+// Client is Sett's whole view of Docker. Every call is bounded except the
 // deliberately streaming ones (follow logs, attach).
 type Client struct {
 	http    *http.Client
@@ -375,7 +375,7 @@ func (c *Client) StatsOnce(ctx context.Context, id string) (ContainerStat, error
 	now := time.Now().UnixMilli()
 	c.mu.Lock()
 	for key, value := range c.totals {
-		// A container removed outside Hearth never calls Remove(), so drop
+		// A container removed outside Sett never calls Remove(), so drop
 		// counters nobody has read for an hour.
 		if now-value.ts > 60*60*1000 {
 			delete(c.totals, key)

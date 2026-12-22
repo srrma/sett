@@ -1,4 +1,4 @@
-// Package httpapi is the Hearth web server: REST routes, the browser event
+// Package httpapi is the Sett web server: REST routes, the browser event
 // socket and the agent hub.
 package httpapi
 
@@ -6,8 +6,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/srrma/hearth/internal/core"
-	"github.com/srrma/hearth/internal/security"
+	"github.com/srrma/sett/internal/core"
+	"github.com/srrma/sett/internal/security"
 )
 
 // APIError is a failure with a machine code, a sentence a person can act on
@@ -39,7 +39,7 @@ func forbidden(message string) *APIError {
 
 func notFound(message string) *APIError {
 	if message == "" {
-		message = "Hearth has nothing with that name."
+		message = "Sett has nothing with that name."
 	}
 	return apiError(http.StatusNotFound, "NOT_FOUND", message)
 }

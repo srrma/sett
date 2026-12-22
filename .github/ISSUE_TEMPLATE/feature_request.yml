@@ -1,12 +1,12 @@
 name: Feature request
-description: Something Hearth could do better
+description: Something Sett could do better
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
     attributes:
       label: The problem
-      description: What are you trying to do, and where does Hearth get in the way?
+      description: What are you trying to do, and where does Sett get in the way?
     validations:
       required: true
   - type: textarea

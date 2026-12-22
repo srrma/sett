@@ -37,7 +37,7 @@
     { "key": "RCON_PASSWORD", "generate": "secret32", "secret": true, "fixed": true },
     { "key": "STOP_DURATION", "value": "60" },
     { "key": "TZ", "from": "answer:timezone", "default": "Etc/UTC" },
-    { "key": "MOTD", "from": "answer:motd", "default": "A Hearth server" },
+    { "key": "MOTD", "from": "answer:motd", "default": "A Sett server" },
     { "key": "MAX_PLAYERS", "from": "answer:maxPlayers", "default": "20" },
     { "key": "DIFFICULTY", "from": "answer:difficulty", "default": "normal" }
   ],
@@ -62,7 +62,7 @@
       "key": "motd",
       "type": "text",
       "label": "Server name shown in the game list",
-      "default": "A Hearth server",
+      "default": "A Sett server",
       "maxLength": 60
     },
     {
@@ -87,7 +87,7 @@
     { "key": "timezone", "type": "timezone", "label": "Time zone", "default": "Etc/UTC" }
   ],
   "notes": [
-    "You must accept Mojang's EULA to run this server. Hearth sets EULA=TRUE because you agreed on the previous screen.",
+    "You must accept Mojang's EULA to run this server. Sett sets EULA=TRUE because you agreed on the previous screen.",
     "Memory: the Java heap is set slightly below the container limit so the game cannot be killed by the kernel."
   ],
   "firstStartSeconds": 90,

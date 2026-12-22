@@ -1,6 +1,6 @@
-// Package db opens Hearth's SQLite database and applies the numbered
+// Package db opens Sett's SQLite database and applies the numbered
 // migrations. The schema is the same one the TypeScript build created, so a Go
-// server can take over an existing /var/lib/hearth/hearth.db.
+// server can take over an existing /var/lib/sett/sett.db.
 package db
 
 import (
@@ -19,7 +19,7 @@ import (
 //go:embed migrations/*.sql
 var migrationFiles embed.FS
 
-// Open opens the database at path, sets Hearth's pragmas and migrates it.
+// Open opens the database at path, sets Sett's pragmas and migrates it.
 func Open(path string) (*sql.DB, error) {
 	if dir := filepath.Dir(path); dir != "." {
 		if err := os.MkdirAll(dir, 0o750); err != nil {

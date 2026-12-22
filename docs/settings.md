@@ -2,7 +2,7 @@
 
 After this page you will know what the Settings page changes and how to send a test notification.
 
-**Settings** holds the choices that are about Hearth itself rather than one machine.
+**Settings** holds the choices that are about Sett itself rather than one machine.
 
 ## Advanced details
 
@@ -17,12 +17,12 @@ Your role still decides what you can do. A viewer does not gain the shell by tur
 
 ## Notification channels
 
-Hearth tells you when a monitor changes or an alert fires. Add a channel for each place you
+Sett tells you when a monitor changes or an alert fires. Add a channel for each place you
 want the message:
 
 | Kind                     | What you need                                                                                |
 | ------------------------ | -------------------------------------------------------------------------------------------- |
-| **ntfy**                 | The topic URL, for example `https://ntfy.sh/my-hearth-topic`                                 |
+| **ntfy**                 | The topic URL, for example `https://ntfy.sh/my-sett-topic`                                 |
 | **Discord** or **Slack** | The webhook URL from that service                                                            |
 | **Webhook**              | A URL that accepts a JSON POST                                                               |
 | **Email (SMTP)**         | Mail server, port, from address, to address, and a user and password if the server needs one |

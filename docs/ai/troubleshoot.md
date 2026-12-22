@@ -7,10 +7,10 @@ Read the exact message first, then the row. The API answers `{ "error": { "code"
 
 ```bash
 curl -s http://localhost:8080/api/v1/health   # db, docker, agents: ok|error
-systemctl is-active hearth
-journalctl -u hearth -n 60 --no-pager
+systemctl is-active sett
+journalctl -u sett -n 60 --no-pager
 docker ps -a --format '{{.Names}}\t{{.Status}}'
-df -h /var/lib/hearth /opt/hearth/stacks
+df -h /var/lib/sett /opt/sett/stacks
 ```
 
 The `requestId` in the error body matches the log line: search the journal for it.
@@ -43,11 +43,11 @@ The `requestId` in the error body matches the log line: search the journal for i
 | `WRONG_PASSWORD` (422)                                                                                                                             | the current password is wrong                      | retry with the right one                                                           |
 | `MONITOR_INVALID`, `NOTIFICATION_INVALID` (422)                                                                                                    | a target or a required field is wrong              | read the sentence                                                                  |
 | `RATE_LIMITED` (429)                                                                                                                               | too many attempts (sign-in, commands, file writes) | wait for `Retry-After`                                                             |
-| `INTERNAL_ERROR` (500)                                                                                                                             | a bug in Hearth                                    | keep the `requestId` and the log lines; report it                                  |
-| `DOCKER_UNREACHABLE` (502)                                                                                                                         | the daemon is down or the socket is wrong          | `sudo systemctl start docker`; check `HEARTH_DOCKER_SOCKET`                        |
-| `AGENT_OFFLINE` (503)                                                                                                                              | the remote machine's agent is not connected        | start `hearth-agent` there; see `../adding-a-machine.md`                           |
+| `INTERNAL_ERROR` (500)                                                                                                                             | a bug in Sett                                    | keep the `requestId` and the log lines; report it                                  |
+| `DOCKER_UNREACHABLE` (502)                                                                                                                         | the daemon is down or the socket is wrong          | `sudo systemctl start docker`; check `SETT_DOCKER_SOCKET`                        |
+| `AGENT_OFFLINE` (503)                                                                                                                              | the remote machine's agent is not connected        | start `sett-agent` there; see `../adding-a-machine.md`                           |
 | `GAMES_UNAVAILABLE`, `OPS_UNAVAILABLE` (503)                                                                                                       | that part failed to start                          | read the journal at boot                                                           |
-| `STACKS_UNSUPPORTED`, `GAMES_UNSUPPORTED` (501)                                                                                                    | the host has no such service (remote hosts today)  | use the machine Hearth runs on                                                     |
+| `STACKS_UNSUPPORTED`, `GAMES_UNSUPPORTED` (501)                                                                                                    | the host has no such service (remote hosts today)  | use the machine Sett runs on                                                     |
 
 ## Symptoms without a code
 
@@ -56,7 +56,7 @@ The `requestId` in the error body matches the log line: search the journal for i
 | Page loads, everything empty | `health` says `"docker":"error"`             | start Docker; the socket path must exist                            |
 | Blank page after a rebuild   | the browser asked for an old asset name      | reload; a running core serves the assets it saw at boot, restart it |
 | Sign-in refused              | five wrong passwords                         | wait a minute (per address), then retry                             |
-| Agent disconnects            | `journalctl -u hearth-agent` on that machine | re-run the install command from Machines                            |
-| Disk full                    | `df -h`                                      | remove old backups in `/var/lib/hearth/backups`                     |
+| Agent disconnects            | `journalctl -u sett-agent` on that machine | re-run the install command from Machines                            |
+| Disk full                    | `df -h`                                      | remove old backups in `/var/lib/sett/backups`                     |
 | Stack fails to start         | the job log on the stack page                | usually a port or a bad image name; Compose's own sentence is shown |
 | Game crashes                 | game page, exit code and console             | 137 = memory limit; raise it                                        |

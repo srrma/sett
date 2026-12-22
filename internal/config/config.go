@@ -27,27 +27,27 @@ type Config struct {
 }
 
 // Load reads the environment. Empty values are treated as absent, so a line
-// like HEARTH_LISTEN= in an env file cannot stop Hearth from starting.
+// like SETT_LISTEN= in an env file cannot stop Sett from starting.
 func Load() (Config, error) {
 	cfg := Config{
-		DataDir:      text(os.Getenv("HEARTH_DATA_DIR"), "/var/lib/hearth"),
-		StacksDir:    text(os.Getenv("HEARTH_STACKS_DIR"), "/opt/hearth/stacks"),
-		Listen:       text(os.Getenv("HEARTH_LISTEN"), ":8080"),
-		DockerSocket: text(os.Getenv("HEARTH_DOCKER_SOCKET"), "/var/run/docker.sock"),
-		HostProc:     optionalText(os.Getenv("HEARTH_HOST_PROC")),
-		HostSys:      optionalText(os.Getenv("HEARTH_HOST_SYS")),
-		BindLAN:      boolean(os.Getenv("HEARTH_BIND_LAN"), true),
-		TrustProxy:   boolean(os.Getenv("HEARTH_TRUST_PROXY"), false),
-		UpdateCheck:  boolean(os.Getenv("HEARTH_UPDATE_CHECK"), false),
-		WebRoot:      optionalText(os.Getenv("HEARTH_WEB_ROOT")),
+		DataDir:      text(os.Getenv("SETT_DATA_DIR"), "/var/lib/sett"),
+		StacksDir:    text(os.Getenv("SETT_STACKS_DIR"), "/opt/sett/stacks"),
+		Listen:       text(os.Getenv("SETT_LISTEN"), ":8080"),
+		DockerSocket: text(os.Getenv("SETT_DOCKER_SOCKET"), "/var/run/docker.sock"),
+		HostProc:     optionalText(os.Getenv("SETT_HOST_PROC")),
+		HostSys:      optionalText(os.Getenv("SETT_HOST_SYS")),
+		BindLAN:      boolean(os.Getenv("SETT_BIND_LAN"), true),
+		TrustProxy:   boolean(os.Getenv("SETT_TRUST_PROXY"), false),
+		UpdateCheck:  boolean(os.Getenv("SETT_UPDATE_CHECK"), false),
+		WebRoot:      optionalText(os.Getenv("SETT_WEB_ROOT")),
 	}
 
 	var err error
-	cfg.RetentionRaw, err = ParseDuration(text(os.Getenv("HEARTH_RETENTION_RAW"), "7d"))
+	cfg.RetentionRaw, err = ParseDuration(text(os.Getenv("SETT_RETENTION_RAW"), "7d"))
 	if err != nil {
 		return Config{}, err
 	}
-	cfg.RetentionRollup, err = ParseDuration(text(os.Getenv("HEARTH_RETENTION_ROLLUP"), "90d"))
+	cfg.RetentionRollup, err = ParseDuration(text(os.Getenv("SETT_RETENTION_ROLLUP"), "90d"))
 	if err != nil {
 		return Config{}, err
 	}
@@ -77,7 +77,7 @@ func ParseListen(listen string, bindLAN bool) (ListenAddress, error) {
 	}
 	port, err := strconv.Atoi(strings.TrimSpace(portPart))
 	if err != nil || port <= 0 || port > 65535 {
-		return ListenAddress{}, fmt.Errorf("Hearth cannot use %q as a listen address. Use a port such as \":8080\".", listen)
+		return ListenAddress{}, fmt.Errorf("Sett cannot use %q as a listen address. Use a port such as \":8080\".", listen)
 	}
 
 	host := strings.TrimSpace(hostPart)
@@ -116,7 +116,7 @@ func ParseDuration(value string) (time.Duration, error) {
 }
 
 func badDuration(value string) error {
-	return fmt.Errorf("Hearth cannot read %q as a duration. Use a value such as \"7d\".", value)
+	return fmt.Errorf("Sett cannot read %q as a duration. Use a value such as \"7d\".", value)
 }
 
 func boolean(value string, fallback bool) bool {

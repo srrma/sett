@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/srrma/hearth/internal/ids"
-	"github.com/srrma/hearth/internal/wire"
+	"github.com/srrma/sett/internal/ids"
+	"github.com/srrma/sett/internal/wire"
 )
 
 func timeNow() time.Time { return time.Now() }
@@ -55,7 +55,7 @@ type AuditEntry struct {
 	IP     *string
 }
 
-// WriteAudit: every change made through Hearth leaves one row. Secrets never go
+// WriteAudit: every change made through Sett leaves one row. Secrets never go
 // in Detail: callers pass ids and state, not env or command output.
 func WriteAudit(db DB, entry AuditEntry) error {
 	var detail *string

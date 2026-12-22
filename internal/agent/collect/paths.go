@@ -15,8 +15,8 @@ type Paths struct {
 
 func DefaultPaths() Paths {
 	return Paths{
-		Proc: envOr("HEARTH_HOST_PROC", "/proc"),
-		Sys:  envOr("HEARTH_HOST_SYS", "/sys"),
+		Proc: envOr("SETT_HOST_PROC", "/proc"),
+		Sys:  envOr("SETT_HOST_SYS", "/sys"),
 	}
 }
 

@@ -40,7 +40,7 @@ import {
 } from '@tabler/icons-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
 
-import type { FileEntry } from '@hearth/shared';
+import type { FileEntry } from '@sett/shared';
 
 import { ApiError, apiGet, apiPost, apiPut } from '../api/client';
 import {
@@ -198,7 +198,7 @@ export function GamePage() {
         <Group justify="space-between" align="flex-start">
           <Stack gap={4}>
             <Group gap="xs">
-              <h1 className="hearth-page-title">{game.name}</h1>
+              <h1 className="sett-page-title">{game.name}</h1>
               <Badge
                 variant="light"
                 color={running ? 'green' : game.state === 'starting' ? 'blue' : 'gray'}
@@ -824,7 +824,7 @@ function GameFiles({ gameId, readOnly }: { gameId: string; readOnly: boolean }) 
           `/api/v1/games/${gameId}/files/upload?path=${encodeURIComponent(target)}`,
         );
         request.setRequestHeader('content-type', 'application/octet-stream');
-        request.setRequestHeader('x-hearth-csrf', '1');
+        request.setRequestHeader('x-sett-csrf', '1');
         request.upload.onprogress = (event) => {
           if (event.lengthComputable) {
             setUploading({ name: file.name, pct: Math.round((event.loaded / event.total) * 100) });
