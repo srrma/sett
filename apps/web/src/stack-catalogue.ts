@@ -1051,6 +1051,60 @@ volumes:
     restart: unless-stopped
 `,
   },
+  {
+    id: 'changedetection',
+    label: 'Changedetection.io',
+    category: 'Monitoring',
+    icon: 'globe',
+    homepage: 'https://changedetection.io',
+    tags: ['web monitoring', 'watch', 'notifications'],
+    overlap: 'Sett watches machines; this watches web pages. Useful together.',
+    description: 'Watch a web page and get told when it changes.',
+    about:
+      'Give it a URL, choose what part matters, and it checks on a schedule and tells you (mail, ntfy, Discord, webhook) when the text changes. Handy for restock pages, docs and price lists, and everything it saw is kept in one data folder.',
+    name: 'changedetection',
+    compose: `services:
+  changedetection:
+    image: dgtlmoon/changedetection.io:0.71.5
+    ports:
+      - "5000:5000"
+    environment:
+      - TZ=Etc/UTC
+    volumes:
+      - ./data:/datastore
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'transmission',
+    label: 'Transmission',
+    category: 'Downloads',
+    icon: 'download',
+    homepage: 'https://transmissionbt.com',
+    tags: ['torrent', 'bittorrent', 'magnet'],
+    description: 'The familiar BitTorrent client, with its web page.',
+    about:
+      'A lightweight downloader for torrents and magnet links, reachable at port 9091. Drop a file in the watch folder and it starts; the settings live in one config folder you can back up.',
+    requires: 'Port 51413 open (tcp and udp) for peers to reach you.',
+    name: 'transmission',
+    compose: `services:
+  transmission:
+    image: linuxserver/transmission:4.1.5
+    ports:
+      - "9091:9091"
+      - "51413:51413"
+      - "51413:51413/udp"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+      - ./watch:/watch
+    restart: unless-stopped
+`,
+  },
 ];
 
 export function templateById(id: string | null): StackTemplate | null {

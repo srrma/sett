@@ -11,7 +11,7 @@ ACCEPT_NEW_HUB="${SETT_AGENT_ACCEPT_NEW_HUB:-0}"
 DATA_DIR="${SETT_AGENT_DATA_DIR:-/var/lib/sett-agent}"
 APP_DIR="/opt/sett-agent"
 TARBALL_URL="${SETT_AGENT_TARBALL_URL:-}"
-AGENT_IMAGE="${SETT_AGENT_IMAGE:-ghcr.io/srrma/sett-agent:0.3.5}"
+AGENT_IMAGE="${SETT_AGENT_IMAGE:-ghcr.io/srrma/sett-agent:0.3.6}"
 MODE="auto"
 
 say() { printf 'sett-agent installer: %s\n' "$*"; }

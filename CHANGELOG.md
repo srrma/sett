@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.6 - 2026-12-23
+
+- **Two more catalogue apps from the Homarr integration list**, each with a registry-verified pinned image: Changedetection.io (watch a page, get told when it changes) and Transmission (the familiar BitTorrent client with its web UI).
+
 ## 0.3.5 - 2026-12-23
 
 - The copy buttons work when Sett is opened over plain HTTP. The clipboard API only exists in a secure context, so the click used to throw before any promise existed; the old copy path is the fallback now, and the button says whether it copied.

@@ -53,7 +53,7 @@ mkdir -p ~/sett && cd ~/sett
 # compose.yaml
 services:
   sett:
-    image: ghcr.io/srrma/sett:0.3.5
+    image: ghcr.io/srrma/sett:0.3.6
     restart: unless-stopped
     ports:
       - '8080:8080'
