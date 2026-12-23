@@ -1105,6 +1105,110 @@ volumes:
     restart: unless-stopped
 `,
   },
+  {
+    id: 'bazarr',
+    label: 'Bazarr',
+    category: 'Downloads',
+    icon: 'tv',
+    homepage: 'https://www.bazarr.media',
+    tags: ['subtitles', 'media', 'sonarr', 'radarr'],
+    description: 'Finds subtitles for everything Sonarr and Radarr bring in.',
+    about:
+      'Connects to your series and film managers, searches subtitle providers in your languages, and drops the right file beside each video. One page on 6767, one config folder, and it keeps working in the background.',
+    requires: 'Sonarr or Radarr for the library it follows.',
+    name: 'bazarr',
+    compose: `services:
+  bazarr:
+    image: linuxserver/bazarr:1.6.3
+    ports:
+      - "6767:6767"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./media:/media
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'lidarr',
+    label: 'Lidarr',
+    category: 'Downloads',
+    icon: 'music',
+    homepage: 'https://lidarr.audio',
+    tags: ['music', 'library', 'downloads'],
+    description: 'Watches for albums and keeps your music library tidy.',
+    about:
+      'The Sonarr of music: it follows the artists you add, searches indexers for releases, and renames and files what arrives. Its page is on 8686, and the library, config and downloads are three folders you choose.',
+    name: 'lidarr',
+    compose: `services:
+  lidarr:
+    image: linuxserver/lidarr:3.1.6
+    ports:
+      - "8686:8686"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./music:/music
+      - ./downloads:/downloads
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'jackett',
+    label: 'Jackett',
+    category: 'Downloads',
+    icon: 'globe',
+    homepage: 'https://github.com/Jackett/Jackett',
+    tags: ['indexer', 'torznab', 'search'],
+    description: 'One indexer proxy for the download managers.',
+    about:
+      'Speaks to hundreds of trackers and Usenet indexers and hands them to Sonarr, Radarr, Lidarr and the rest as one clean Torznab feed. Its page is on 9117; add your indexers there once.',
+    name: 'jackett',
+    compose: `services:
+  jackett:
+    image: linuxserver/jackett:0.25.242
+    ports:
+      - "9117:9117"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'komga',
+    label: 'Komga',
+    category: 'Files',
+    icon: 'book',
+    homepage: 'https://komga.org',
+    tags: ['comics', 'manga', 'ebooks', 'reader'],
+    description: 'A shelf and reader for comics, manga and ebooks.',
+    about:
+      'Point it at a folder of CBZ, CBR, EPUB or PDF files and it fetches covers and series names, then reads them in the browser or in a phone app. On 25600, with the library and its own database in two folders.',
+    name: 'komga',
+    compose: `services:
+  komga:
+    image: gotson/komga:1.30.3
+    ports:
+      - "25600:25600"
+    environment:
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./data:/data
+    restart: unless-stopped
+`,
+  },
 ];
 
 export function templateById(id: string | null): StackTemplate | null {

@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.7 - 2026-12-23
+
+- **Four more catalogue apps** from the Homarr list, each registry-verified: Bazarr (subtitles), Lidarr (music), Jackett (indexer proxy) and Komga (comics and manga server).
+
 ## 0.3.6 - 2026-12-23
 
 - **Two more catalogue apps from the Homarr integration list**, each with a registry-verified pinned image: Changedetection.io (watch a page, get told when it changes) and Transmission (the familiar BitTorrent client with its web UI).
