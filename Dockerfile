@@ -23,7 +23,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/sett ./cmd/sett \
 # The remote agent on its own: one static binary, no web app, no Docker CLI.
 # Build it with `docker build --target agent -t sett-agent .`. It stays before
 # the server stage because Docker builds the LAST stage by default.
-FROM alpine:3.22 AS agent
+FROM alpine:3.25 AS agent
 # The agent runs `docker exec` for RCON and reads the daemon's versions, so it
 # carries the CLI (and the Compose plugin, so version detection is honest).
 RUN apk add --no-cache ca-certificates docker-cli docker-cli-compose
@@ -36,7 +36,7 @@ VOLUME ["/var/lib/sett-agent"]
 ENTRYPOINT ["/usr/local/bin/sett-agent"]
 
 # The server is the default target: `docker build .` makes this image.
-FROM alpine:3.22
+FROM alpine:3.25
 # It runs as root on purpose: it drives the Docker socket, which is
 # root-equivalent already. The deploy file does not mount anything else.
 # The Docker CLI and Compose plugin are here because stack actions run
