@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.10 - 2026-12-23
+
+- Four catalogue entries show their official logo instead of a drawn one: Changedetection.io, Transmission, Deluge and Emby. Every app that publishes a logo now uses it.
+
 ## 0.3.9 - 2026-12-23
 
 - **Three more catalogue apps**, each checked against its registry: Deluge (torrents), NZBGet (Usenet) and Emby (media).

@@ -28,6 +28,10 @@ import {
 import {
   siAdguard,
   siCaddy,
+  siEmby,
+  siDeluge,
+  siTransmission,
+  siChangedetection,
   siAudiobookshelf,
   siGitea,
   siFreshrss,
@@ -98,6 +102,10 @@ const BRAND: Record<string, BrandIcon> = {
   portainer: siPortainer,
   watchtower: siWatchtower,
   caddy: siCaddy,
+  emby: siEmby,
+  deluge: siDeluge,
+  transmission: siTransmission,
+  changedetection: siChangedetection,
 };
 
 /**
