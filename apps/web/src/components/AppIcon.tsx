@@ -27,6 +27,7 @@ import {
 } from '@tabler/icons-react';
 import {
   siAdguard,
+  siCaddy,
   siAudiobookshelf,
   siGitea,
   siFreshrss,
@@ -96,6 +97,7 @@ const BRAND: Record<string, BrandIcon> = {
   traefik: siTraefikproxy,
   portainer: siPortainer,
   watchtower: siWatchtower,
+  caddy: siCaddy,
 };
 
 /**

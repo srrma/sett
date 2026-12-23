@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.3 - 2026-12-23
+
+- **Caddy in the catalogue** (verified `caddy:2.11.9`, official logo): a reverse proxy with automatic HTTPS. It starts with a working Caddyfile on port 80, editable from the Files tab.
+
 ## 0.3.2 - 2026-12-23
 
 - **Three more catalogue apps**, each with a registry-verified pinned image: IT-Tools (a page of small developer utilities), Linkding (searchable bookmarks with an archive) and Stirling PDF (merge, split, compress and OCR locally). Linkding generates its admin password per install.

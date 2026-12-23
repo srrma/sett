@@ -1014,6 +1014,43 @@ volumes:
     restart: unless-stopped
 `,
   },
+  {
+    id: 'caddy',
+    label: 'Caddy',
+    category: 'Network',
+    icon: 'proxy',
+    homepage: 'https://caddyserver.com',
+    tags: ['reverse proxy', 'https', 'web server'],
+    overlap: 'Sett is meant to sit behind your proxy, not replace it. This installs one.',
+    description: 'A small web server and reverse proxy with automatic HTTPS.',
+    about:
+      'Serves files and puts apps behind one address, getting and renewing TLS certificates on its own once a domain points here. A starter Caddyfile answers on port 80; edit caddy/Caddyfile from the Files tab to add sites, then restart the stack.',
+    requires: 'Ports 80 and 443 free. A domain pointing at this machine for automatic HTTPS.',
+    name: 'caddy',
+    compose: `services:
+  caddy:
+    image: caddy:2.11.9
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    command:
+      - sh
+      - -c
+      - |
+        if [ ! -f /etc/caddy/Caddyfile ]; then
+          echo ':80 {' > /etc/caddy/Caddyfile
+          echo '  respond "Sett is here. Edit caddy/Caddyfile." 200' >> /etc/caddy/Caddyfile
+          echo '}' >> /etc/caddy/Caddyfile
+        fi
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    volumes:
+      - ./caddy:/etc/caddy
+      - ./data:/data
+      - ./config:/config
+    restart: unless-stopped
+`,
+  },
 ];
 
 export function templateById(id: string | null): StackTemplate | null {
