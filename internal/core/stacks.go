@@ -566,6 +566,12 @@ func (s *StackService) toSummary(row *stackRow) (wire.StackSummary, error) {
 	if err != nil {
 		return wire.StackSummary{}, err
 	}
+	return summarizeStack(row, children), nil
+}
+
+// summarizeStack is the one mapping from a row and its app rows to the page's
+// summary, shared by the local and the remote stack services.
+func summarizeStack(row *stackRow, children []childApp) wire.StackSummary {
 	services := map[string]*wire.StackService{}
 	var order []string
 	running := 0
@@ -596,7 +602,7 @@ func (s *StackService) toSummary(row *stackRow) (wire.StackSummary, error) {
 		ComposeFile: row.ComposeFile, Source: wire.StackSource(row.Source),
 		Managed: row.Managed, Editable: row.Managed, Services: list,
 		Running: running, Total: len(children), CreatedAt: row.CreatedAt, UpdatedAt: row.UpdatedAt,
-	}, nil
+	}
 }
 
 func (s *StackService) toDetail(row *stackRow) (wire.StackDetail, error) {

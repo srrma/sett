@@ -1,11 +1,44 @@
 package httpapi
 
 import (
+	"context"
 	"net/http"
 
 	"github.com/srrma/sett/internal/core"
 	"github.com/srrma/sett/internal/wire"
 )
+
+// stackOps is what the stack routes need; the local service and the remote
+// manager both satisfy it.
+type stackOps interface {
+	List(context.Context) ([]wire.StackSummary, error)
+	Detail(context.Context, string) (wire.StackDetail, error)
+	Action(context.Context, string, core.StackAction, core.StackMeta, bool) (wire.Job, error)
+	Logs(context.Context, string, int) (wire.StackLogs, error)
+	Remove(context.Context, string, bool, bool, core.StackMeta) error
+}
+
+func (s *Server) hostStackOps(hostID string) (stackOps, error) {
+	services := s.app.Registry.Get(hostID)
+	if services == nil {
+		return nil, apiError(http.StatusNotFound, "HOST_NOT_FOUND", "Sett does not know that machine.")
+	}
+	if services.Stacks != nil {
+		return services.Stacks, nil
+	}
+	if services.RemoteStacks != nil {
+		return services.RemoteStacks, nil
+	}
+	return nil, apiError(http.StatusNotImplemented, "STACKS_UNSUPPORTED", "Managing stacks on that machine is not available yet.")
+}
+
+func (s *Server) resolveStackOps(id string) (stackOps, error) {
+	var hostID string
+	if err := s.app.DB.QueryRow(`SELECT host_id FROM stacks WHERE id = ?`, id).Scan(&hostID); err != nil {
+		return nil, &core.StackNotFound{}
+	}
+	return s.hostStackOps(hostID)
+}
 
 func (s *Server) resolveStackService(id string) (*core.StackService, error) {
 	var hostID string
@@ -33,7 +66,7 @@ func (s *Server) getStack(w http.ResponseWriter, r *http.Request) error {
 	if _, err := s.requireUser(r, wire.RoleViewer); err != nil {
 		return err
 	}
-	stacks, err := s.resolveStackService(r.PathValue("id"))
+	stacks, err := s.resolveStackOps(r.PathValue("id"))
 	if err != nil {
 		return err
 	}
@@ -127,7 +160,7 @@ func (s *Server) stackAction(w http.ResponseWriter, r *http.Request) error {
 		}
 		confirm = body.Confirm
 	}
-	stacks, err := s.resolveStackService(r.PathValue("id"))
+	stacks, err := s.resolveStackOps(r.PathValue("id"))
 	if err != nil {
 		return err
 	}
@@ -153,7 +186,7 @@ func (s *Server) stackLogs(w http.ResponseWriter, r *http.Request) error {
 	if requested, ok := atoi(r.URL.Query().Get("tail")); ok {
 		tail = min(5000, max(1, requested))
 	}
-	stacks, err := s.resolveStackService(r.PathValue("id"))
+	stacks, err := s.resolveStackOps(r.PathValue("id"))
 	if err != nil {
 		return err
 	}
@@ -186,7 +219,7 @@ func (s *Server) deleteStack(w http.ResponseWriter, r *http.Request) error {
 	if err := s.app.DB.QueryRow(`SELECT display_name FROM games WHERE stack_id = ?`, r.PathValue("id")).Scan(&gameName); err == nil {
 		return conflict("STACK_HAS_GAME", "This stack runs the server \""+gameName+"\". Delete it from the server's own page instead.")
 	}
-	stacks, err := s.resolveStackService(r.PathValue("id"))
+	stacks, err := s.resolveStackOps(r.PathValue("id"))
 	if err != nil {
 		return err
 	}

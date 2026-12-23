@@ -10,14 +10,17 @@ import (
 // hosts both provide an AgentClient, so features ask the registry for a host
 // instead of asking which kind of host it is.
 type HostServices struct {
-	HostID    string
-	Client    AgentClient
-	Apps      *AppService
-	Stacks    *StackService
-	Games     *GameService
-	Sampler   *Sampler
-	AppSync   func()
-	Connected bool
+	HostID string
+	Client AgentClient
+	Apps   *AppService
+	Stacks *StackService
+	// RemoteStacks is set for an agent host, where the files and Compose live
+	// on that machine.
+	RemoteStacks *RemoteStacks
+	Games        *GameService
+	Sampler      *Sampler
+	AppSync      func()
+	Connected    bool
 
 	stopOnce sync.Once
 	stop     func()
@@ -74,7 +77,8 @@ func (r *HostRegistry) RegisterRemote(hostID string, client AgentClient) *HostSe
 	samplerCtx, samplerCancel := context.WithCancel(context.Background())
 	entry := &HostServices{
 		HostID: hostID, Client: client, Apps: apps, Sampler: sampler,
-		AppSync: appSync, Connected: true,
+		RemoteStacks: NewRemoteStacks(r.db, client, hostID, r.jobs, r.events),
+		AppSync:      appSync, Connected: true,
 	}
 	entry.stop = func() {
 		samplerCancel()

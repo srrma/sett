@@ -27,7 +27,7 @@ export function Stacks() {
   const queryClient = useQueryClient();
   const setup = useSetupStatus();
   const me = useMe();
-  const { selected, localHost: host, select } = useSelectedHost();
+  const { selected: host } = useSelectedHost();
   const stacks = useStacks(host?.id ?? null);
   const [search, setSearch] = useState('');
 
@@ -97,15 +97,6 @@ export function Stacks() {
             ) : null}
           </Group>
         </Group>
-
-        {selected && host && selected.id !== host.id ? (
-          <Alert color="gray" title={`Showing ${host.name}`}>
-            <Text size="sm">Stacks on {selected.name} are not managed yet.</Text>
-            <Button size="xs" variant="default" mt="sm" onClick={() => select(host.id)}>
-              Switch back to {host.name}
-            </Button>
-          </Alert>
-        ) : null}
 
         {stacks.isError ? (
           <Alert color="red" title="The stack list could not load">
