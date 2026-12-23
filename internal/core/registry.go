@@ -39,12 +39,14 @@ type HostRegistry struct {
 	events    *EventBus
 	jobs      *JobService
 	stacksDir string
+	// samplerInterval is a field so a test can sample without waiting a minute.
+	samplerInterval time.Duration
 }
 
 func NewHostRegistry(db DB, metrics *MetricsService, events *EventBus, jobs *JobService, stacksDir string) *HostRegistry {
 	return &HostRegistry{
 		services: map[string]*HostServices{}, db: db, metrics: metrics, events: events,
-		jobs: jobs, stacksDir: stacksDir,
+		jobs: jobs, stacksDir: stacksDir, samplerInterval: 10 * time.Second,
 	}
 }
 
@@ -69,14 +71,13 @@ func (r *HostRegistry) RegisterRemote(hostID string, client AgentClient) *HostSe
 	apps := NewAppService(r.db, client, hostID, r.stacksDir, r.events)
 	sampler := StartSampler(client, r.db, r.metrics, hostID, r.events)
 	appSync := apps.StartSync(context.Background(), time.Minute, nil)
+	samplerCtx, samplerCancel := context.WithCancel(context.Background())
 	entry := &HostServices{
 		HostID: hostID, Client: client, Apps: apps, Sampler: sampler,
 		AppSync: appSync, Connected: true,
 	}
 	entry.stop = func() {
-		if entry.Sampler != nil {
-			entry.Sampler = nil
-		}
+		samplerCancel()
 		if entry.AppSync != nil {
 			entry.AppSync()
 			entry.AppSync = nil
@@ -85,9 +86,12 @@ func (r *HostRegistry) RegisterRemote(hostID string, client AgentClient) *HostSe
 	r.mu.Lock()
 	r.services[hostID] = entry
 	r.mu.Unlock()
+	// The remote host needs the same repeating sample the local one has; without
+	// it its status decays to degraded and then offline while the agent is fine.
+	go sampler.Run(samplerCtx, r.samplerInterval)
 	// Never block the connection's read loop: the first sample is a request
 	// over the same socket that only that loop can answer.
-	go func() { _ = sampler.CollectNow(context.Background()) }()
+	go func() { _ = sampler.CollectNow(samplerCtx) }()
 	return entry
 }
 
@@ -99,13 +103,7 @@ func (r *HostRegistry) Disconnect(hostID string) {
 		return
 	}
 	entry.Connected = false
-	if entry.Sampler != nil {
-		entry.Sampler = nil
-	}
-	if entry.AppSync != nil {
-		entry.AppSync()
-		entry.AppSync = nil
-	}
+	entry.Stop()
 }
 
 func (r *HostRegistry) Remove(hostID string) {

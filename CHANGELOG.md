@@ -2,6 +2,11 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.3 - 2026-12-23
+
+- A remote machine keeps reporting after it connects: the sampler for an agent host was created but never started, so its status went to "needs attention" and then offline about a minute after pairing. A registry test now proves the sampler runs and stops with the connection.
+- The agent installer asks for the `amd64` release asset instead of the Node-era `x64` name, so adding a machine from an x86_64 host no longer answers 404.
+
 ## 0.2.2 - 2026-12-22
 
 - The agent installer ships with the server again: `/install-agent.sh` answers on a native install and in the container instead of returning 404, because the script is now in the release bundle and the image, and the server also looks for it beside its own binary.

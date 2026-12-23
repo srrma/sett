@@ -11,7 +11,7 @@ ACCEPT_NEW_HUB="${SETT_AGENT_ACCEPT_NEW_HUB:-0}"
 DATA_DIR="${SETT_AGENT_DATA_DIR:-/var/lib/sett-agent}"
 APP_DIR="/opt/sett-agent"
 TARBALL_URL="${SETT_AGENT_TARBALL_URL:-}"
-AGENT_IMAGE="${SETT_AGENT_IMAGE:-ghcr.io/srrma/sett-agent:0.2.2}"
+AGENT_IMAGE="${SETT_AGENT_IMAGE:-ghcr.io/srrma/sett-agent:0.2.3}"
 MODE="auto"
 
 say() { printf 'sett-agent installer: %s\n' "$*"; }
@@ -59,7 +59,7 @@ esac
 
 ARCH="$(uname -m)"
 case "$ARCH" in
-  x86_64|amd64) AGENT_ARCH="x64" ;;
+  x86_64|amd64) AGENT_ARCH="amd64" ;;
   aarch64|arm64) AGENT_ARCH="arm64" ;;
   *) fail "this machine's processor ($ARCH) is not supported by the agent package." ;;
 esac
