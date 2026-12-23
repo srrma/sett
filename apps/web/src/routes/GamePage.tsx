@@ -83,6 +83,7 @@ export function GamePage() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmText, setConfirmText] = useState('');
   const [deleteData, setDeleteData] = useState(false);
+  const [eraseData, setEraseData] = useState(false);
   const [limitsMemory, setLimitsMemory] = useState<number | null>(null);
   const [limitsCpus, setLimitsCpus] = useState<number | null>(null);
   const [confirmLimits, setConfirmLimits] = useState(false);
@@ -179,7 +180,7 @@ export function GamePage() {
     try {
       await remove.mutateAsync({
         gameId,
-        input: { confirm: true, confirmText, deleteData },
+        input: { confirm: true, confirmText, deleteData, eraseData },
       });
       void navigate({ to: '/games' });
     } catch (failure) {
@@ -501,6 +502,15 @@ export function GamePage() {
             label="Also remove the world and settings"
             description="Without this the data folder is kept where an administrator can find it."
           />
+          {deleteData ? (
+            <Checkbox
+              checked={eraseData}
+              onChange={(event) => setEraseData(event.currentTarget.checked)}
+              color="red"
+              label="Erase it permanently"
+              description="Deletes the world and this server's backups for good. This cannot be undone."
+            />
+          ) : null}
         </Stack>
         <Group justify="flex-end" mt="lg">
           <Button variant="default" onClick={() => setConfirmDelete(false)}>

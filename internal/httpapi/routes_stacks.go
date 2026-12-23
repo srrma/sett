@@ -190,7 +190,7 @@ func (s *Server) deleteStack(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if err := stacks.Remove(r.Context(), r.PathValue("id"), body.DeleteFiles,
+	if err := stacks.Remove(r.Context(), r.PathValue("id"), body.DeleteFiles, body.EraseFiles,
 		core.StackMeta{UserID: &user.ID, IP: strPointer(s.clientIP(r))}); err != nil {
 		return err
 	}

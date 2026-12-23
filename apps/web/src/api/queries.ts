@@ -262,8 +262,15 @@ export function useAdoptStack() {
 export function useDeleteStack() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ stackId, deleteFiles }: { stackId: string; deleteFiles: boolean }) =>
-      apiDelete<void>(`/stacks/${stackId}`, { confirm: true, deleteFiles }),
+    mutationFn: ({
+      stackId,
+      deleteFiles,
+      eraseFiles,
+    }: {
+      stackId: string;
+      deleteFiles: boolean;
+      eraseFiles?: boolean;
+    }) => apiDelete<void>(`/stacks/${stackId}`, { confirm: true, deleteFiles, eraseFiles }),
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ['stacks'] });
       void queryClient.invalidateQueries({ queryKey: ['apps'] });

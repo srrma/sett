@@ -150,6 +150,7 @@ type GameService struct {
 	ordered   []*gametemplates.Template
 	stacks    *StackService
 	stacksDir string
+	dataDir   string
 	agent     AgentClient
 	hostID    string
 	events    *EventBus
@@ -172,7 +173,7 @@ type cachedCapacity struct {
 	At    int64
 }
 
-func NewGameService(db DB, secretKey []byte, templates []*gametemplates.Template, stacks *StackService, stacksDir string, agent AgentClient, hostID string, events *EventBus, commandLimit int) *GameService {
+func NewGameService(db DB, secretKey []byte, templates []*gametemplates.Template, stacks *StackService, stacksDir, dataDir string, agent AgentClient, hostID string, events *EventBus, commandLimit int) *GameService {
 	byID := map[string]*gametemplates.Template{}
 	for _, template := range templates {
 		byID[template.ID] = template
@@ -182,7 +183,7 @@ func NewGameService(db DB, secretKey []byte, templates []*gametemplates.Template
 	}
 	return &GameService{
 		db: db, secretKey: secretKey, templates: byID, ordered: templates, stacks: stacks,
-		stacksDir: stacksDir, agent: agent, hostID: hostID, events: events,
+		stacksDir: stacksDir, dataDir: dataDir, agent: agent, hostID: hostID, events: events,
 		now: defaultNowMs, limiter: security.NewWindowLimiter(commandLimit, time.Minute, nil),
 		busy: map[string]bool{}, playerCache: map[string]cachedPlayers{},
 	}
@@ -634,7 +635,7 @@ func (s *GameService) Create(ctx context.Context, input CreateGameInput, meta Ga
 	stackID := created.ID
 	cleanup := func() {
 		_, _ = s.db.Exec(`DELETE FROM games WHERE id = ?`, id)
-		_ = s.stacks.Remove(context.Background(), stackID, true, StackMeta{UserID: meta.UserID, IP: meta.IP})
+		_ = s.stacks.Remove(context.Background(), stackID, true, false, StackMeta{UserID: meta.UserID, IP: meta.IP})
 	}
 	dataDir := filepath.Join(created.Path, "data")
 	if err := os.MkdirAll(dataDir, 0o755); err != nil {
@@ -1129,8 +1130,9 @@ func (s *GameService) Remove(ctx context.Context, id string, input wire.DeleteGa
 			return err
 		}
 		// The compose file goes too: with it still there the next scan would
-		// offer this folder as a stack again. The data folder is never deleted.
-		if err := s.stacks.Remove(ctx, stack.ID, true, StackMeta{UserID: meta.UserID, IP: meta.IP}); err != nil {
+		// offer this folder as a stack again. The data folder is kept unless
+		// the person explicitly chose to erase it below.
+		if err := s.stacks.Remove(ctx, stack.ID, true, false, StackMeta{UserID: meta.UserID, IP: meta.IP}); err != nil {
 			return err
 		}
 		if _, err := s.db.Exec(`DELETE FROM backups WHERE game_id = ?`, id); err != nil {
@@ -1139,8 +1141,19 @@ func (s *GameService) Remove(ctx context.Context, id string, input wire.DeleteGa
 		if _, err := s.db.Exec(`DELETE FROM games WHERE id = ?`, id); err != nil {
 			return err
 		}
-		if input.DeleteData {
-			// Still not a delete: the data is moved aside so it can be found.
+		if input.EraseData {
+			// The explicit choice behind the toggle: the world and the
+			// archives kept for this game go for good.
+			dataDir := filepath.Join(stack.Path, "data")
+			if err := os.RemoveAll(dataDir); err != nil {
+				return err
+			}
+			if err := os.RemoveAll(filepath.Join(s.dataDir, "backups", id)); err != nil {
+				return err
+			}
+			_ = os.Remove(stack.Path)
+		} else if input.DeleteData {
+			// Not a delete: the data is moved aside so it can be found.
 			dataDir := filepath.Join(stack.Path, "data")
 			if _, err := os.Stat(dataDir); err == nil {
 				if err := os.Rename(dataDir, dataDir+".deleted-"+strconv.FormatInt(s.now(), 10)); err != nil {
@@ -1152,7 +1165,7 @@ func (s *GameService) Remove(ctx context.Context, id string, input wire.DeleteGa
 		target := game.DisplayName
 		return WriteAudit(s.db, AuditEntry{
 			UserID: meta.UserID, HostID: &hostID, Action: "game.remove", Target: &target,
-			Detail: map[string]any{"gameId": id, "deleteData": input.DeleteData}, IP: meta.IP,
+			Detail: map[string]any{"gameId": id, "deleteData": input.DeleteData, "eraseData": input.EraseData}, IP: meta.IP,
 		})
 	})
 }

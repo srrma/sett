@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.0 - 2026-12-23
+
+- **Erase on purpose, not by accident.** Deleting a game server can now permanently erase its world and backups instead of moving the world aside, and deleting a stack Sett made can erase the whole stack folder. Both are unchecked by default, red, and state that they cannot be undone. `uninstall.sh --purge` is the third: it removes the stacks folder with the data. Two tests pin the destructive paths, including the guard that an imported stack outside Sett's root is never erased.
+
 ## 0.2.9 - 2026-12-23
 
 - The built-in settings editor works when Sett runs as its own user and the game image owns the data folder. A new game's data folder gets a default ACL for the Sett user (when `setfacl` is available), which survives the image's chown; an existing server can be fixed once with `sudo setfacl -R -m u:sett:rwx <data> && sudo setfacl -R -d -m u:sett:rwx <data>`.

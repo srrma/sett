@@ -17,7 +17,7 @@ func TestGameListDoesNotDeadlock(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	service := NewGameService(db, make([]byte, 32), templates, nil, t.TempDir(), nil,
+	service := NewGameService(db, make([]byte, 32), templates, nil, t.TempDir(), t.TempDir(), nil,
 		LocalHostID, NewEventBus(nil), 0)
 
 	if _, err := db.Exec(

@@ -72,6 +72,7 @@ export function StackPage() {
   const [env, setEnv] = useState('');
   const [confirmKind, setConfirmKind] = useState<ConfirmKind>(null);
   const [deleteFiles, setDeleteFiles] = useState(false);
+  const [eraseFiles, setEraseFiles] = useState(false);
   const [activeJob, setActiveJob] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const loadedId = useRef<string | null>(null);
@@ -210,7 +211,7 @@ export function StackPage() {
   async function doDelete(): Promise<void> {
     setError(null);
     try {
-      await remove.mutateAsync({ stackId, deleteFiles });
+      await remove.mutateAsync({ stackId, deleteFiles, eraseFiles });
       void navigate({ to: '/stacks' });
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Sett could not remove that stack.');
@@ -667,6 +668,13 @@ export function StackPage() {
             onChange={(event) => setDeleteFiles(event.currentTarget.checked)}
             label="Also delete the compose and env files Sett manages"
             description="Other files and data folders in the stack folder are kept."
+          />
+          <Checkbox
+            checked={eraseFiles}
+            onChange={(event) => setEraseFiles(event.currentTarget.checked)}
+            color="red"
+            label="Erase the whole stack folder"
+            description="Deletes everything under the stack folder, data included. Only a stack Sett created can be erased, and this cannot be undone."
           />
         </Stack>
         <Group justify="flex-end" mt="lg">

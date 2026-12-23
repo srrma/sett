@@ -370,6 +370,8 @@ type StackConfirmRequest struct {
 type StackDeleteRequest struct {
 	Confirm     bool `json:"confirm"`
 	DeleteFiles bool `json:"deleteFiles"`
+	// EraseFiles removes the whole stack folder, data included.
+	EraseFiles bool `json:"eraseFiles,omitempty"`
 }
 
 type StackActionResponse struct {

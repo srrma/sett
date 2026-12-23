@@ -185,6 +185,9 @@ type DeleteGameRequest struct {
 	Confirm     bool   `json:"confirm"`
 	ConfirmText string `json:"confirmText"`
 	DeleteData  bool   `json:"deleteData"`
+	// EraseData destroys the world and the game's backup archives instead of
+	// moving the data aside. It is the one irreversible choice in the product.
+	EraseData bool `json:"eraseData,omitempty"`
 }
 
 type FileEntry struct {

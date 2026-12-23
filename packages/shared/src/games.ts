@@ -191,6 +191,7 @@ export const deleteGameRequestSchema = z.object({
   confirm: z.literal(true),
   confirmText: z.string().min(1),
   deleteData: z.boolean(),
+  eraseData: z.boolean().optional(),
 });
 
 export const fileEntrySchema = z.object({

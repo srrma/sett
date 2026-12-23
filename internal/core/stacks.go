@@ -1197,10 +1197,23 @@ func (s *StackService) UpdateService(ctx context.Context, id, service string, me
 	return job, nil
 }
 
-func (s *StackService) Remove(ctx context.Context, id string, deleteFiles bool, meta StackMeta) error {
+func (s *StackService) Remove(ctx context.Context, id string, deleteFiles, eraseFiles bool, meta StackMeta) error {
 	row, err := s.requireRow(id)
 	if err != nil {
 		return err
+	}
+	// Checked before anything is stopped or deleted: the erase path may
+	// only destroy a folder Sett itself made, under its own stacks root.
+	if eraseFiles {
+		if !row.Managed {
+			return &StackInvalid{Message: "Adopt this stack before erasing it."}
+		}
+		root, rootErr := s.root()
+		path, pathErr := filepath.EvalSymlinks(row.Path)
+		if rootErr != nil || pathErr != nil ||
+			!(path == root || strings.HasPrefix(path, root+string(filepath.Separator))) {
+			return &StackInvalid{Message: "Only a stack Sett created can be erased."}
+		}
 	}
 	release, err := s.acquire(row.Name)
 	if err != nil {
@@ -1224,7 +1237,13 @@ func (s *StackService) Remove(ctx context.Context, id string, deleteFiles bool, 
 	if s.onChanged != nil {
 		_ = s.onChanged()
 	}
-	if deleteFiles {
+	if eraseFiles {
+		// The explicit choice behind the toggle: the folder and everything
+		// bind-mounted under it goes.
+		if err := os.RemoveAll(row.Path); err != nil {
+			return err
+		}
+	} else if deleteFiles {
 		scope, err := fsguard.OpenScope(row.Path)
 		if err == nil {
 			for _, file := range []string{composeName, ".env"} {
@@ -1238,7 +1257,9 @@ func (s *StackService) Remove(ctx context.Context, id string, deleteFiles bool, 
 		// folder goes.
 		_ = os.Remove(row.Path)
 	}
-	s.audit("stack.remove", row.Name, meta, map[string]any{"stackId": row.ID, "deleteFiles": deleteFiles})
+	s.audit("stack.remove", row.Name, meta, map[string]any{
+		"stackId": row.ID, "deleteFiles": deleteFiles, "eraseFiles": eraseFiles,
+	})
 	return nil
 }
 

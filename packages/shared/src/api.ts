@@ -366,6 +366,7 @@ export const stackConfirmRequestSchema = z.object({
 export const stackDeleteRequestSchema = z.object({
   confirm: z.literal(true),
   deleteFiles: z.boolean(),
+  eraseFiles: z.boolean().optional(),
 });
 
 export const stackActionResponseSchema = z.object({

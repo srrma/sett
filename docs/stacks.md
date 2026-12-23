@@ -77,7 +77,9 @@ tab to read its own logs and control it as a single app.
 ## Delete a stack
 
 An administrator can delete a stack. Sett stops its services first. Named volumes are
-never deleted, and bind-mounted data folders stay where they are.
+never deleted, and bind-mounted data folders stay where they are - unless the stack was
+made by Sett and you tick **Erase the whole stack folder**, which removes everything under
+it, data included, with no way back.
 
 Tick **Also delete the compose and env files Sett manages** if those files should be removed
 too. The stack folder is removed only when it is empty afterwards; any other file or data

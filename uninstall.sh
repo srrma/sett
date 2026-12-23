@@ -3,6 +3,7 @@
 #
 #   sudo /opt/sett/app/uninstall.sh            # keeps your data (default)
 #   sudo /opt/sett/app/uninstall.sh --remove-data
+#   sudo /opt/sett/app/uninstall.sh --purge    # data and stacks, gone
 #
 # It never touches your containers, images, Compose files or game data.
 set -euo pipefail
@@ -13,19 +14,22 @@ APP_DIR="/opt/sett/app"
 ENV_FILE="/etc/sett/sett.env"
 UNIT_FILE="/etc/systemd/system/sett.service"
 REMOVE_DATA=0
+PURGE=0
 
 say() { printf 'sett uninstaller: %s\n' "$*"; }
 fail() { printf 'sett uninstaller: %s\n' "$*" >&2; exit 1; }
 
 case "${1:-}" in
   --remove-data) REMOVE_DATA=1 ;;
+  --purge) REMOVE_DATA=1; PURGE=1 ;;
   --keep-data|"") ;;
   -h|--help)
-    printf 'Usage: uninstall.sh [--keep-data|--remove-data]\n\n'
-    printf 'Your containers, images, Compose files and game data are never touched.\n'
+    printf 'Usage: uninstall.sh [--keep-data|--remove-data|--purge]\n\n'
+    printf 'Containers and images are never touched. --remove-data takes the database,\n'
+    printf 'settings and secret; --purge also takes the stacks folder and its data.\n'
     exit 0
     ;;
-  *) fail "unknown option \"$1\". Use --keep-data or --remove-data." ;;
+  *) fail "unknown option \"$1\". Use --keep-data, --remove-data or --purge." ;;
 esac
 
 [ "$(id -u)" -eq 0 ] || fail "run this command with sudo."
@@ -47,4 +51,10 @@ if [ "$REMOVE_DATA" -eq 1 ]; then
 else
   say "Kept $DATA_DIR (database, backups and secret key)."
 fi
-say "Kept $STACKS_DIR and every container, image and game world. Nothing else was touched."
+if [ "$PURGE" -eq 1 ]; then
+  # The explicit choice: the stack folders (and the data under them) go too.
+  rm -rf "$STACKS_DIR"
+  say "Removed $STACKS_DIR and everything in it."
+else
+  say "Kept $STACKS_DIR and every container, image and game world. Nothing else was touched."
+fi

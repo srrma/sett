@@ -120,7 +120,7 @@ func Start(ctx context.Context, options Options) (*Hub, error) {
 	apps := core.NewAppService(conn, localAgent, core.LocalHostID, cfg.StacksDir, events)
 	stacks := core.NewStackService(conn, localAgent, core.LocalHostID, cfg.StacksDir,
 		docker.NewComposeRunner(""), jobs, events, func() error { return apps.Sync(runCtx) })
-	games := core.NewGameService(conn, secretKey, templates, stacks, cfg.StacksDir,
+	games := core.NewGameService(conn, secretKey, templates, stacks, cfg.StacksDir, cfg.DataDir,
 		localAgent, core.LocalHostID, events, 0)
 	stackForGame = func(gameID string) (string, bool) {
 		stack := games.StackForGame(gameID)
