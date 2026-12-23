@@ -5,6 +5,7 @@ Notable changes to Sett are listed here, newest first.
 ## 0.2.5 - 2026-12-23
 
 - Opening an app, game or machine page no longer crashes with React error #310. Three pages called a hook after their loading return, so the number of hooks changed between the first and second render; every hook now runs before any return.
+- The game settings editor reads its document again: the agent sent `Lines` and `Kind` while the page expects `lines` and `kind`, which crashed the tab with a flatMap error. The structs carry the browser's names now, with a test.
 
 ## 0.2.4 - 2026-12-23
 

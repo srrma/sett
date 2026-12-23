@@ -1,6 +1,7 @@
 package games
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -200,5 +201,35 @@ func TestExtractRefusesTraversal(t *testing.T) {
 	}
 	if err := ExtractBackup(archive.Path, filepath.Join(base, "out")); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// The browser reads `format`, `lines` and each line's `kind`/`key`/`value`:
+// Go's default field names (Lines, Kind) silently broke the settings editor.
+func TestPropertiesDocumentJSONShape(t *testing.T) {
+	document := ParseProperties("# note\nmotd=hi\n")
+	encoded, err := json.Marshal(document)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var shape struct {
+		Format string           `json:"format"`
+		Lines  []map[string]any `json:"lines"`
+	}
+	if err := json.Unmarshal(encoded, &shape); err != nil {
+		t.Fatal(err)
+	}
+	// The trailing newline is a blank line, and it is kept like every other.
+	if shape.Format != "properties" || len(shape.Lines) != 3 {
+		t.Fatalf("shape = %+v", shape)
+	}
+	if shape.Lines[0]["kind"] != "comment" {
+		t.Fatalf("first line = %+v", shape.Lines[0])
+	}
+	if shape.Lines[1]["kind"] != "entry" || shape.Lines[1]["key"] != "motd" || shape.Lines[1]["value"] != "hi" {
+		t.Fatalf("second line = %+v", shape.Lines[1])
+	}
+	if shape.Lines[2]["kind"] != "blank" {
+		t.Fatalf("last line = %+v", shape.Lines[2])
 	}
 }

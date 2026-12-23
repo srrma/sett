@@ -15,17 +15,19 @@ import (
 // a game that reads its settings back would otherwise lose everything a human
 // put in the file.
 
+// DocumentLine is one line of a properties file, in file order. The JSON tags
+// are the browser contract: the settings editor reads `kind` and `lines`.
 type DocumentLine struct {
-	Kind  string // comment, blank, entry, other
-	Text  string
-	Key   string
-	Value string
-	Raw   string
+	Kind  string `json:"kind"` // comment, blank, entry, other
+	Text  string `json:"text,omitempty"`
+	Key   string `json:"key,omitempty"`
+	Value string `json:"value,omitempty"`
+	Raw   string `json:"raw,omitempty"`
 }
 
 type PropertiesDocument struct {
-	Format string
-	Lines  []DocumentLine
+	Format string         `json:"format"`
+	Lines  []DocumentLine `json:"lines"`
 }
 
 var entryPattern = regexp.MustCompile(`^([^=:#!][^=:]*?)\s*[=:]\s*(.*)$`)
