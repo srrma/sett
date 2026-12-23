@@ -264,7 +264,10 @@ function appendGoModules(lines: string[]): void {
   }
   for (const group of groups.values()) {
     lines.push(`### ${group.licence}`, '', '```text', group.text, '```', '');
-    lines.push(`Used by: ${group.modules.map((module) => `\`${module}\``).join(', ')}`, '');
+    lines.push(
+      `Used by: ${group.modules.map((module) => `\`${module.replace(/@[^@]*$/, '')}\``).join(', ')}`,
+      '',
+    );
   }
 }
 
@@ -303,7 +306,9 @@ function write(entries: PackageEntry[], allowlist: Allowlist): void {
     lines.push('Used by:', '');
     for (const entry of packages) {
       const homepage = entry.homepage ? ` — ${entry.homepage}` : '';
-      lines.push(`- ${entry.name} ${entry.version}${homepage}`);
+      // No version: a patch bump must not invalidate the notice (the lockfile
+      // records versions); the notice is about attribution.
+      lines.push(`- ${entry.name}${homepage}`);
     }
     lines.push('');
   }

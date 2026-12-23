@@ -39,7 +39,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- type-fest 4.41.0 — https://github.com/sindresorhus/type-fest#readme
+- type-fest — https://github.com/sindresorhus/type-fest#readme
 
 ## 0BSD
 
@@ -47,7 +47,7 @@ _The licence text was not found in the installed package._
 
 Used by:
 
-- tslib 2.9.1 — https://www.typescriptlang.org/
+- tslib — https://www.typescriptlang.org/
 
 ## Apache-2.0
 
@@ -257,23 +257,23 @@ Apache License
 
 Used by:
 
-- @eslint/config-array 0.23.7 — https://github.com/eslint/rewrite/tree/main/packages/config-array#readme
-- @eslint/config-helpers 0.7.0 — https://github.com/eslint/rewrite/tree/main/packages/config-helpers#readme
-- @eslint/core 1.2.1 — https://github.com/eslint/rewrite/tree/main/packages/core#readme
-- @eslint/object-schema 3.0.5 — https://github.com/eslint/rewrite/tree/main/packages/object-schema#readme
-- @eslint/plugin-kit 0.7.3 — https://github.com/eslint/rewrite/tree/main/packages/plugin-kit#readme
-- @humanfs/core 0.19.2 — https://github.com/humanwhocodes/humanfs#readme
-- @humanfs/node 0.16.8 — https://github.com/humanwhocodes/humanfs#readme
-- @humanfs/types 0.15.0 — https://github.com/humanwhocodes/humanfs#readme
-- @humanwhocodes/module-importer 1.0.1 — https://github.com/humanwhocodes/module-importer#readme
-- @humanwhocodes/retry 0.4.3 — https://github.com/humanwhocodes/retry#readme
-- @playwright/test 1.66.1 — https://playwright.dev
-- detect-libc 2.1.2 — https://github.com/lovell/detect-libc#readme
-- eslint-visitor-keys 3.4.3 — https://github.com/eslint/js/blob/main/packages/eslint-visitor-keys/README.md
-- expect-type 1.4.0 — https://github.com/mmkal/expect-type#readme
-- playwright 1.66.1 — https://playwright.dev
-- playwright-core 1.66.1 — https://playwright.dev
-- typescript 6.0.3 — https://www.typescriptlang.org/
+- @eslint/config-array — https://github.com/eslint/rewrite/tree/main/packages/config-array#readme
+- @eslint/config-helpers — https://github.com/eslint/rewrite/tree/main/packages/config-helpers#readme
+- @eslint/core — https://github.com/eslint/rewrite/tree/main/packages/core#readme
+- @eslint/object-schema — https://github.com/eslint/rewrite/tree/main/packages/object-schema#readme
+- @eslint/plugin-kit — https://github.com/eslint/rewrite/tree/main/packages/plugin-kit#readme
+- @humanfs/core — https://github.com/humanwhocodes/humanfs#readme
+- @humanfs/node — https://github.com/humanwhocodes/humanfs#readme
+- @humanfs/types — https://github.com/humanwhocodes/humanfs#readme
+- @humanwhocodes/module-importer — https://github.com/humanwhocodes/module-importer#readme
+- @humanwhocodes/retry — https://github.com/humanwhocodes/retry#readme
+- @playwright/test — https://playwright.dev
+- detect-libc — https://github.com/lovell/detect-libc#readme
+- eslint-visitor-keys — https://github.com/eslint/js/blob/main/packages/eslint-visitor-keys/README.md
+- expect-type — https://github.com/mmkal/expect-type#readme
+- playwright — https://playwright.dev
+- playwright-core — https://playwright.dev
+- typescript — https://www.typescriptlang.org/
 
 ## BlueOak-1.0.0
 
@@ -281,8 +281,8 @@ _The licence text was not found in the installed package._
 
 Used by:
 
-- @isaacs/nonrecursive-glob-match 1.1.0
-- minimatch 11.0.13 — https://github.com/isaacs/minimatch#readme
+- @isaacs/nonrecursive-glob-match
+- minimatch — https://github.com/isaacs/minimatch#readme
 
 ## BSD-2-Clause
 
@@ -313,11 +313,11 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used by:
 
-- eslint-scope 9.1.3 — https://github.com/eslint/js/blob/main/packages/eslint-scope/README.md
-- espree 11.2.0 — https://github.com/eslint/js/blob/main/packages/espree/README.md
-- estraverse 5.3.0 — https://github.com/estools/estraverse
-- esutils 2.0.3 — https://github.com/estools/esutils
-- uri-js 4.4.1 — https://github.com/garycourt/uri-js
+- eslint-scope — https://github.com/eslint/js/blob/main/packages/eslint-scope/README.md
+- espree — https://github.com/eslint/js/blob/main/packages/espree/README.md
+- estraverse — https://github.com/estools/estraverse
+- esutils — https://github.com/estools/esutils
+- uri-js — https://github.com/garycourt/uri-js
 
 ## BSD-3-Clause
 
@@ -356,9 +356,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used by:
 
-- esquery 1.7.0 — https://github.com/estools/esquery/
-- react-transition-group 4.4.5 — https://github.com/reactjs/react-transition-group#readme
-- source-map-js 1.3.0 — https://github.com/7rulnik/source-map-js
+- esquery — https://github.com/estools/esquery/
+- react-transition-group — https://github.com/reactjs/react-transition-group#readme
+- source-map-js — https://github.com/7rulnik/source-map-js
 
 ## CC0-1.0
 
@@ -366,7 +366,7 @@ _The licence text was not found in the installed package._
 
 Used by:
 
-- simple-icons 16.41.0 — https://simpleicons.org
+- simple-icons — https://simpleicons.org
 
 ## ISC
 
@@ -390,13 +390,13 @@ PERFORMANCE OF THIS SOFTWARE.
 
 Used by:
 
-- flatted 3.6.1 — https://github.com/WebReflection/flatted#readme
-- glob-parent 6.0.2 — https://github.com/gulpjs/glob-parent#readme
-- isexe 2.0.0 — https://github.com/isaacs/isexe#readme
-- picocolors 1.1.1 — https://github.com/alexeyraspopov/picocolors#readme
-- semver 7.8.6 — https://github.com/npm/node-semver#readme
-- which 2.0.2 — https://github.com/isaacs/node-which#readme
-- yaml 2.9.1 — https://eemeli.org/yaml/
+- flatted — https://github.com/WebReflection/flatted#readme
+- glob-parent — https://github.com/gulpjs/glob-parent#readme
+- isexe — https://github.com/isaacs/isexe#readme
+- picocolors — https://github.com/alexeyraspopov/picocolors#readme
+- semver — https://github.com/npm/node-semver#readme
+- which — https://github.com/isaacs/node-which#readme
+- yaml — https://eemeli.org/yaml/
 
 ## MIT
 
@@ -427,183 +427,183 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- @babel/runtime 7.29.20 — https://babel.dev/docs/en/next/babel-runtime
-- @cacheable/memory 2.2.0 — https://github.com/jaredwray/cacheable#readme
-- @cacheable/utils 2.5.0 — https://github.com/jaredwray/cacheable#readme
-- @codemirror/autocomplete 6.20.4
-- @codemirror/commands 6.11.2
-- @codemirror/lang-yaml 6.1.4
-- @codemirror/language 6.13.1
-- @codemirror/lint 6.9.8
-- @codemirror/search 6.7.3
-- @codemirror/state 6.7.6
-- @codemirror/streamparser 6.0.0
-- @codemirror/theme-one-dark 6.1.3 — https://github.com/codemirror/theme-one-dark#readme
-- @codemirror/view 6.44.3
-- @eslint-community/eslint-utils 4.10.1 — https://github.com/eslint-community/eslint-utils#readme
-- @eslint-community/regexpp 4.12.4 — https://github.com/eslint-community/regexpp#readme
-- @eslint/js 10.0.1 — https://eslint.org
-- @floating-ui/core 1.8.0 — https://floating-ui.com
-- @floating-ui/dom 1.8.0 — https://floating-ui.com
-- @floating-ui/react 0.27.20 — https://floating-ui.com/docs/react
-- @floating-ui/react-dom 2.1.9 — https://floating-ui.com/docs/react-dom
-- @floating-ui/utils 0.2.12 — https://floating-ui.com
-- @jridgewell/resolve-uri 3.1.3 — https://github.com/jridgewell/resolve-uri#readme
-- @jridgewell/sourcemap-codec 1.6.0 — https://github.com/jridgewell/sourcemaps/tree/main/packages/sourcemap-codec
-- @jridgewell/trace-mapping 0.3.31 — https://github.com/jridgewell/sourcemaps/tree/main/packages/trace-mapping
-- @keyv/bigmap 1.3.1 — https://github.com/jaredwray/keyv
-- @keyv/serialize 1.1.1 — https://github.com/jaredwray/keyv
-- @lezer/common 1.5.7
-- @lezer/highlight 1.2.5
-- @lezer/lr 1.4.14
-- @lezer/yaml 1.1.0
-- @mantine/core 8.3.18 — https://mantine.dev/
-- @mantine/hooks 8.3.18 — https://mantine.dev
-- @mantine/notifications 8.3.18 — https://mantine.dev
-- @mantine/store 8.3.18 — https://mantine.dev
-- @marijn/find-cluster-break 1.0.4 — https://code.haverbeke.berlin/marijn/find-cluster-break
-- @oxc-project/types 0.162.0 — https://oxc.rs
-- @rolldown/pluginutils 1.1.2 — https://github.com/rolldown/plugins/tree/main/packages/pluginutils#readme
-- @tabler/icons 3.60.0 — https://tabler.io/icons
-- @tabler/icons-react 3.60.0 — https://tabler.io/icons
-- @tanstack/history 1.162.5 — https://tanstack.com/router
-- @tanstack/query-core 5.108.7 — https://tanstack.com/query
-- @tanstack/react-query 5.108.7 — https://tanstack.com/query
-- @tanstack/react-router 1.171.0 — https://tanstack.com/router
-- @tanstack/react-store 0.11.4 — https://tanstack.com/store
-- @tanstack/router-core 1.172.0 — https://tanstack.com/router
-- @tanstack/store 0.11.3 — https://tanstack.com/store
-- @types/chai 5.2.3 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/chai
-- @types/deep-eql 4.0.2 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/deep-eql
-- @types/estree 1.0.11 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree
-- @types/json-schema 7.0.15 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/json-schema
-- @types/node 26.6.12 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node
-- @types/react 19.3.4 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react
-- @types/react-dom 19.3.0 — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom
-- @typescript-eslint/eslint-plugin 8.76.0 — https://typescript-eslint.io/packages/eslint-plugin/
-- @typescript-eslint/parser 8.76.0 — https://typescript-eslint.io/packages/parser/
-- @typescript-eslint/project-service 8.76.0 — https://typescript-eslint.io
-- @typescript-eslint/scope-manager 8.76.0 — https://typescript-eslint.io/packages/scope-manager/
-- @typescript-eslint/tsconfig-utils 8.76.0 — https://typescript-eslint.io
-- @typescript-eslint/type-utils 8.76.0 — https://typescript-eslint.io
-- @typescript-eslint/types 8.76.0 — https://typescript-eslint.io
-- @typescript-eslint/typescript-estree 8.76.0 — https://typescript-eslint.io/packages/typescript-estree/
-- @typescript-eslint/utils 8.76.0 — https://typescript-eslint.io/packages/utils/
-- @typescript-eslint/visitor-keys 8.76.0 — https://typescript-eslint.io
-- @vitejs/plugin-react 6.3.1 — https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme
-- @vitest/mocker 5.1.2 — https://github.com/vitest-dev/vitest/tree/main/packages/mocker
-- @vitest/spy 5.1.2 — https://vitest.dev/api/mock
-- @xterm/addon-fit 0.11.0 — https://github.com/xtermjs/xterm.js/tree/master#readme
-- @xterm/addon-web-links 0.12.0 — https://github.com/xtermjs/xterm.js/tree/master#readme
-- @xterm/xterm 6.0.0 — https://github.com/xtermjs/xterm.js#readme
-- acorn 8.19.2 — https://github.com/acornjs/acorn
-- acorn-jsx 5.3.2 — https://github.com/acornjs/acorn-jsx
-- ajv 6.15.0 — https://github.com/ajv-validator/ajv
-- assertion-error 2.0.1 — https://github.com/chaijs/assertion-error#readme
-- balanced-match 4.0.4 — https://github.com/juliangruber/balanced-match#readme
-- brace-expansion 5.1.5 — https://github.com/juliangruber/brace-expansion#readme
-- cacheable 2.5.0 — https://github.com/jaredwray/cacheable#readme
-- camelcase-css 2.0.1 — https://github.com/stevenvachon/camelcase-css#readme
-- chai 6.3.0 — http://chaijs.com
-- clsx 2.1.1 — https://github.com/lukeed/clsx#readme
-- codemirror 6.0.2 — https://github.com/codemirror/basic-setup#readme
-- cookie-es 3.1.1 — https://github.com/unjs/cookie-es#readme
-- crelt 1.0.7 — https://code.haverbeke.berlin/marijn/crelt
-- cross-spawn 7.1.2 — https://github.com/moxystudio/node-cross-spawn
-- csstype 3.2.4 — https://github.com/frenic/csstype#readme
-- debug 4.4.3 — https://github.com/debug-js/debug#readme
-- deep-is 0.1.4 — https://github.com/thlorenz/deep-is#readme
-- detect-node-es 1.1.0 — https://github.com/thekashey/detect-node
-- dom-helpers 5.2.1 — https://github.com/react-bootstrap/dom-helpers#readme
-- es-module-lexer 2.3.2 — https://github.com/guybedford/es-module-lexer#readme
-- escape-string-regexp 4.0.0 — https://github.com/sindresorhus/escape-string-regexp#readme
-- eslint 10.17.0 — https://eslint.org
-- eslint-config-prettier 10.2.0 — https://github.com/prettier/eslint-config-prettier#readme
-- estree-walker 3.0.3 — https://github.com/Rich-Harris/estree-walker#readme
-- fast-deep-equal 3.1.3 — https://github.com/epoberezkin/fast-deep-equal#readme
-- fast-json-stable-stringify 2.1.0 — https://github.com/epoberezkin/fast-json-stable-stringify
-- fast-levenshtein 2.0.6 — https://github.com/hiddentao/fast-levenshtein#readme
-- fdir 6.5.0 — https://github.com/thecodrr/fdir#readme
-- file-entry-cache 11.1.5 — https://github.com/jaredwray/cacheable#readme
-- find-up 5.0.0 — https://github.com/sindresorhus/find-up#readme
-- flat-cache 6.1.23 — https://github.com/jaredwray/cacheable#readme
-- get-nonce 1.0.1 — https://github.com/theKashey/get-nonce
-- hashery 1.5.1 — https://github.com/jaredwray/hashery#readme
-- hookified 1.15.1 — https://github.com/jaredwray/hookified#readme
-- ignore 5.3.2 — https://github.com/kaelzhang/node-ignore#readme
-- imurmurhash 0.1.4 — https://github.com/jensyt/imurmurhash-js
-- is-extglob 2.1.1 — https://github.com/jonschlinkert/is-extglob
-- is-glob 4.0.3 — https://github.com/micromatch/is-glob
-- js-tokens 4.0.0 — https://github.com/lydell/js-tokens#readme
-- json-schema-traverse 0.4.1 — https://github.com/epoberezkin/json-schema-traverse#readme
-- json-stable-stringify-without-jsonify 1.0.1 — https://github.com/samn/json-stable-stringify
-- keyv 5.6.0 — https://github.com/jaredwray/keyv
-- levn 0.4.1 — https://github.com/gkz/levn
-- locate-path 6.0.0 — https://github.com/sindresorhus/locate-path#readme
-- loose-envify 1.4.0 — https://github.com/zertosh/loose-envify
-- magic-string 1.5.0 — https://github.com/Rich-Harris/magic-string#readme
-- ms 2.1.3 — https://github.com/vercel/ms#readme
-- nanoid 3.3.20 — https://github.com/ai/nanoid#readme
-- natural-compare 1.4.0 — https://github.com/litejs/natural-compare-lite#readme
-- object-assign 4.1.1 — https://github.com/sindresorhus/object-assign#readme
-- obug 3.0.0 — https://github.com/sxzz/obug#readme
-- optionator 0.9.4 — https://github.com/gkz/optionator
-- p-limit 3.1.0 — https://github.com/sindresorhus/p-limit#readme
-- p-locate 5.0.0 — https://github.com/sindresorhus/p-locate#readme
-- path-exists 4.0.0 — https://github.com/sindresorhus/path-exists#readme
-- path-key 3.1.1 — https://github.com/sindresorhus/path-key#readme
-- picomatch 4.0.7 — https://github.com/micromatch/picomatch
-- postcss 8.5.35 — https://postcss.org/
-- postcss-js 4.1.0 — https://github.com/postcss/postcss-js#readme
-- postcss-mixins 12.1.2 — https://github.com/postcss/postcss-mixins#readme
-- postcss-nested 7.0.2 — https://github.com/postcss/postcss-nested#readme
-- postcss-preset-mantine 1.18.0 — https://github.com/mantinedev/postcss-preset-mantine#readme
-- postcss-selector-parser 7.2.1 — https://github.com/postcss/postcss-selector-parser
-- postcss-simple-vars 7.0.1 — https://github.com/postcss/postcss-simple-vars#readme
-- prelude-ls 1.2.1 — http://preludels.com
-- prettier 3.10.3 — https://prettier.io
-- prop-types 15.8.1 — https://facebook.github.io/react/
-- punycode 2.3.1 — https://mths.be/punycode
-- qified 0.10.1 — https://github.com/jaredwray/qified#readme
-- react 19.3.1 — https://react.dev/
-- react-dom 19.3.1 — https://react.dev/
-- react-is 16.13.1 — https://reactjs.org/
-- react-number-format 5.4.5 — https://s-yadav.github.io/react-number-format/docs/intro
-- react-remove-scroll 2.7.2 — https://github.com/theKashey/react-remove-scroll#readme
-- react-remove-scroll-bar 2.3.9 — https://github.com/theKashey/react-remove-scroll-bar#readme
-- react-style-singleton 2.2.3 — https://github.com/theKashey/react-style-singleton#readme
-- react-textarea-autosize 8.5.9 — https://github.com/Andarist/react-textarea-autosize#readme
-- rolldown 1.5.0 — https://rolldown.rs/
-- scheduler 0.28.0 — https://react.dev/
-- seroval 1.9.4 — https://seroval.pages.dev
-- seroval-plugins 1.9.1 — https://seroval.pages.dev/docs/using-plugins
-- shebang-command 2.0.0 — https://github.com/kevva/shebang-command#readme
-- shebang-regex 3.0.0 — https://github.com/sindresorhus/shebang-regex#readme
-- std-env 4.3.0 — https://github.com/unjs/std-env#readme
-- style-mod 4.1.5 — https://code.haverbeke.berlin/marijn/style-mod
-- sugarss 5.0.2 — https://github.com/postcss/sugarss#readme
-- tabbable 6.5.3 — https://github.com/focus-trap/tabbable#readme
-- tinybench 6.2.5 — https://github.com/tinylibs/tinybench#readme
-- tinyexec 1.5.1 — https://github.com/tinylibs/tinyexec#readme
-- tinyglobby 0.2.17 — https://superchupu.dev/tinyglobby
-- ts-api-utils 2.5.0 — https://github.com/JoshuaKGoldberg/ts-api-utils#readme
-- type-check 0.4.0 — https://github.com/gkz/type-check
-- typescript-eslint 8.76.0 — https://typescript-eslint.io/packages/typescript-eslint/
-- undici-types 8.9.0 — https://undici.nodejs.org
-- use-callback-ref 1.3.3
-- use-composed-ref 1.4.0 — https://github.com/Andarist/use-composed-ref#readme
-- use-isomorphic-layout-effect 1.2.1 — https://github.com/Andarist/use-isomorphic-layout-effect#readme
-- use-latest 1.3.0 — https://github.com/Andarist/use-latest#readme
-- use-sidecar 1.1.3 — https://github.com/theKashey/use-sidecar
-- use-sync-external-store 1.7.0 — https://github.com/react/react#readme
-- util-deprecate 1.0.2 — https://github.com/TooTallNate/util-deprecate
-- vite 8.4.4 — https://vite.dev
-- vitest 5.1.2 — https://vitest.dev
-- w3c-keyname 2.2.8 — https://github.com/marijnh/w3c-keyname#readme
-- why-is-node-running 3.2.1 — https://github.com/mafintosh/why-is-node-running
-- word-wrap 1.2.5 — https://github.com/jonschlinkert/word-wrap
-- yocto-queue 0.1.0 — https://github.com/sindresorhus/yocto-queue#readme
-- zod 4.6.7 — https://zod.dev
+- @babel/runtime — https://babel.dev/docs/en/next/babel-runtime
+- @cacheable/memory — https://github.com/jaredwray/cacheable#readme
+- @cacheable/utils — https://github.com/jaredwray/cacheable#readme
+- @codemirror/autocomplete
+- @codemirror/commands
+- @codemirror/lang-yaml
+- @codemirror/language
+- @codemirror/lint
+- @codemirror/search
+- @codemirror/state
+- @codemirror/streamparser
+- @codemirror/theme-one-dark — https://github.com/codemirror/theme-one-dark#readme
+- @codemirror/view
+- @eslint-community/eslint-utils — https://github.com/eslint-community/eslint-utils#readme
+- @eslint-community/regexpp — https://github.com/eslint-community/regexpp#readme
+- @eslint/js — https://eslint.org
+- @floating-ui/core — https://floating-ui.com
+- @floating-ui/dom — https://floating-ui.com
+- @floating-ui/react — https://floating-ui.com/docs/react
+- @floating-ui/react-dom — https://floating-ui.com/docs/react-dom
+- @floating-ui/utils — https://floating-ui.com
+- @jridgewell/resolve-uri — https://github.com/jridgewell/resolve-uri#readme
+- @jridgewell/sourcemap-codec — https://github.com/jridgewell/sourcemaps/tree/main/packages/sourcemap-codec
+- @jridgewell/trace-mapping — https://github.com/jridgewell/sourcemaps/tree/main/packages/trace-mapping
+- @keyv/bigmap — https://github.com/jaredwray/keyv
+- @keyv/serialize — https://github.com/jaredwray/keyv
+- @lezer/common
+- @lezer/highlight
+- @lezer/lr
+- @lezer/yaml
+- @mantine/core — https://mantine.dev/
+- @mantine/hooks — https://mantine.dev
+- @mantine/notifications — https://mantine.dev
+- @mantine/store — https://mantine.dev
+- @marijn/find-cluster-break — https://code.haverbeke.berlin/marijn/find-cluster-break
+- @oxc-project/types — https://oxc.rs
+- @rolldown/pluginutils — https://github.com/rolldown/plugins/tree/main/packages/pluginutils#readme
+- @tabler/icons — https://tabler.io/icons
+- @tabler/icons-react — https://tabler.io/icons
+- @tanstack/history — https://tanstack.com/router
+- @tanstack/query-core — https://tanstack.com/query
+- @tanstack/react-query — https://tanstack.com/query
+- @tanstack/react-router — https://tanstack.com/router
+- @tanstack/react-store — https://tanstack.com/store
+- @tanstack/router-core — https://tanstack.com/router
+- @tanstack/store — https://tanstack.com/store
+- @types/chai — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/chai
+- @types/deep-eql — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/deep-eql
+- @types/estree — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree
+- @types/json-schema — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/json-schema
+- @types/node — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node
+- @types/react — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react
+- @types/react-dom — https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom
+- @typescript-eslint/eslint-plugin — https://typescript-eslint.io/packages/eslint-plugin/
+- @typescript-eslint/parser — https://typescript-eslint.io/packages/parser/
+- @typescript-eslint/project-service — https://typescript-eslint.io
+- @typescript-eslint/scope-manager — https://typescript-eslint.io/packages/scope-manager/
+- @typescript-eslint/tsconfig-utils — https://typescript-eslint.io
+- @typescript-eslint/type-utils — https://typescript-eslint.io
+- @typescript-eslint/types — https://typescript-eslint.io
+- @typescript-eslint/typescript-estree — https://typescript-eslint.io/packages/typescript-estree/
+- @typescript-eslint/utils — https://typescript-eslint.io/packages/utils/
+- @typescript-eslint/visitor-keys — https://typescript-eslint.io
+- @vitejs/plugin-react — https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme
+- @vitest/mocker — https://github.com/vitest-dev/vitest/tree/main/packages/mocker
+- @vitest/spy — https://vitest.dev/api/mock
+- @xterm/addon-fit — https://github.com/xtermjs/xterm.js/tree/master#readme
+- @xterm/addon-web-links — https://github.com/xtermjs/xterm.js/tree/master#readme
+- @xterm/xterm — https://github.com/xtermjs/xterm.js#readme
+- acorn — https://github.com/acornjs/acorn
+- acorn-jsx — https://github.com/acornjs/acorn-jsx
+- ajv — https://github.com/ajv-validator/ajv
+- assertion-error — https://github.com/chaijs/assertion-error#readme
+- balanced-match — https://github.com/juliangruber/balanced-match#readme
+- brace-expansion — https://github.com/juliangruber/brace-expansion#readme
+- cacheable — https://github.com/jaredwray/cacheable#readme
+- camelcase-css — https://github.com/stevenvachon/camelcase-css#readme
+- chai — http://chaijs.com
+- clsx — https://github.com/lukeed/clsx#readme
+- codemirror — https://github.com/codemirror/basic-setup#readme
+- cookie-es — https://github.com/unjs/cookie-es#readme
+- crelt — https://code.haverbeke.berlin/marijn/crelt
+- cross-spawn — https://github.com/moxystudio/node-cross-spawn
+- csstype — https://github.com/frenic/csstype#readme
+- debug — https://github.com/debug-js/debug#readme
+- deep-is — https://github.com/thlorenz/deep-is#readme
+- detect-node-es — https://github.com/thekashey/detect-node
+- dom-helpers — https://github.com/react-bootstrap/dom-helpers#readme
+- es-module-lexer — https://github.com/guybedford/es-module-lexer#readme
+- escape-string-regexp — https://github.com/sindresorhus/escape-string-regexp#readme
+- eslint — https://eslint.org
+- eslint-config-prettier — https://github.com/prettier/eslint-config-prettier#readme
+- estree-walker — https://github.com/Rich-Harris/estree-walker#readme
+- fast-deep-equal — https://github.com/epoberezkin/fast-deep-equal#readme
+- fast-json-stable-stringify — https://github.com/epoberezkin/fast-json-stable-stringify
+- fast-levenshtein — https://github.com/hiddentao/fast-levenshtein#readme
+- fdir — https://github.com/thecodrr/fdir#readme
+- file-entry-cache — https://github.com/jaredwray/cacheable#readme
+- find-up — https://github.com/sindresorhus/find-up#readme
+- flat-cache — https://github.com/jaredwray/cacheable#readme
+- get-nonce — https://github.com/theKashey/get-nonce
+- hashery — https://github.com/jaredwray/hashery#readme
+- hookified — https://github.com/jaredwray/hookified#readme
+- ignore — https://github.com/kaelzhang/node-ignore#readme
+- imurmurhash — https://github.com/jensyt/imurmurhash-js
+- is-extglob — https://github.com/jonschlinkert/is-extglob
+- is-glob — https://github.com/micromatch/is-glob
+- js-tokens — https://github.com/lydell/js-tokens#readme
+- json-schema-traverse — https://github.com/epoberezkin/json-schema-traverse#readme
+- json-stable-stringify-without-jsonify — https://github.com/samn/json-stable-stringify
+- keyv — https://github.com/jaredwray/keyv
+- levn — https://github.com/gkz/levn
+- locate-path — https://github.com/sindresorhus/locate-path#readme
+- loose-envify — https://github.com/zertosh/loose-envify
+- magic-string — https://github.com/Rich-Harris/magic-string#readme
+- ms — https://github.com/vercel/ms#readme
+- nanoid — https://github.com/ai/nanoid#readme
+- natural-compare — https://github.com/litejs/natural-compare-lite#readme
+- object-assign — https://github.com/sindresorhus/object-assign#readme
+- obug — https://github.com/sxzz/obug#readme
+- optionator — https://github.com/gkz/optionator
+- p-limit — https://github.com/sindresorhus/p-limit#readme
+- p-locate — https://github.com/sindresorhus/p-locate#readme
+- path-exists — https://github.com/sindresorhus/path-exists#readme
+- path-key — https://github.com/sindresorhus/path-key#readme
+- picomatch — https://github.com/micromatch/picomatch
+- postcss — https://postcss.org/
+- postcss-js — https://github.com/postcss/postcss-js#readme
+- postcss-mixins — https://github.com/postcss/postcss-mixins#readme
+- postcss-nested — https://github.com/postcss/postcss-nested#readme
+- postcss-preset-mantine — https://github.com/mantinedev/postcss-preset-mantine#readme
+- postcss-selector-parser — https://github.com/postcss/postcss-selector-parser
+- postcss-simple-vars — https://github.com/postcss/postcss-simple-vars#readme
+- prelude-ls — http://preludels.com
+- prettier — https://prettier.io
+- prop-types — https://facebook.github.io/react/
+- punycode — https://mths.be/punycode
+- qified — https://github.com/jaredwray/qified#readme
+- react — https://react.dev/
+- react-dom — https://react.dev/
+- react-is — https://reactjs.org/
+- react-number-format — https://s-yadav.github.io/react-number-format/docs/intro
+- react-remove-scroll — https://github.com/theKashey/react-remove-scroll#readme
+- react-remove-scroll-bar — https://github.com/theKashey/react-remove-scroll-bar#readme
+- react-style-singleton — https://github.com/theKashey/react-style-singleton#readme
+- react-textarea-autosize — https://github.com/Andarist/react-textarea-autosize#readme
+- rolldown — https://rolldown.rs/
+- scheduler — https://react.dev/
+- seroval — https://seroval.pages.dev
+- seroval-plugins — https://seroval.pages.dev/docs/using-plugins
+- shebang-command — https://github.com/kevva/shebang-command#readme
+- shebang-regex — https://github.com/sindresorhus/shebang-regex#readme
+- std-env — https://github.com/unjs/std-env#readme
+- style-mod — https://code.haverbeke.berlin/marijn/style-mod
+- sugarss — https://github.com/postcss/sugarss#readme
+- tabbable — https://github.com/focus-trap/tabbable#readme
+- tinybench — https://github.com/tinylibs/tinybench#readme
+- tinyexec — https://github.com/tinylibs/tinyexec#readme
+- tinyglobby — https://superchupu.dev/tinyglobby
+- ts-api-utils — https://github.com/JoshuaKGoldberg/ts-api-utils#readme
+- type-check — https://github.com/gkz/type-check
+- typescript-eslint — https://typescript-eslint.io/packages/typescript-eslint/
+- undici-types — https://undici.nodejs.org
+- use-callback-ref
+- use-composed-ref — https://github.com/Andarist/use-composed-ref#readme
+- use-isomorphic-layout-effect — https://github.com/Andarist/use-isomorphic-layout-effect#readme
+- use-latest — https://github.com/Andarist/use-latest#readme
+- use-sidecar — https://github.com/theKashey/use-sidecar
+- use-sync-external-store — https://github.com/react/react#readme
+- util-deprecate — https://github.com/TooTallNate/util-deprecate
+- vite — https://vite.dev
+- vitest — https://vitest.dev
+- w3c-keyname — https://github.com/marijnh/w3c-keyname#readme
+- why-is-node-running — https://github.com/mafintosh/why-is-node-running
+- word-wrap — https://github.com/jonschlinkert/word-wrap
+- yocto-queue — https://github.com/sindresorhus/yocto-queue#readme
+- zod — https://zod.dev
 
 ## MPL-2.0
 
@@ -985,7 +985,7 @@ defined by the Mozilla Public License, v. 2.0.
 
 Used by:
 
-- lightningcss 1.33.0 — https://github.com/parcel-bundler/lightningcss#readme
+- lightningcss — https://github.com/parcel-bundler/lightningcss#readme
 
 ## Unlicense
 
@@ -1020,7 +1020,7 @@ For more information, please refer to <http://unlicense.org/>
 
 Used by:
 
-- isbot 5.2.6 — https://isbot.js.org
+- isbot — https://isbot.js.org
 
 ## Go modules
 
@@ -1053,7 +1053,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-Used by: `github.com/coder/websocket@v1.8.17`
+Used by: `github.com/coder/websocket`
 
 ### MIT
 
@@ -1081,7 +1081,7 @@ SOFTWARE.
 <http://www.opensource.org/licenses/mit-license.php>
 ```
 
-Used by: `github.com/dustin/go-humanize@v1.1.0`
+Used by: `github.com/dustin/go-humanize`
 
 ### BSD-3-Clause
 
@@ -1115,7 +1115,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Used by: `github.com/google/uuid@v1.6.0`
+Used by: `github.com/google/uuid`
 
 ### Apache-2.0 OR MIT
 
@@ -1426,7 +1426,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Used by: `github.com/klauspost/compress@v1.21.0`
+Used by: `github.com/klauspost/compress`
 
 ### BSD-3-Clause
 
@@ -1460,7 +1460,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Used by: `github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec`
+Used by: `github.com/remyoudompheng/bigfft`
 
 ### BSD-3-Clause
 
@@ -1494,7 +1494,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Used by: `golang.org/x/crypto@v0.62.0`, `golang.org/x/sys@v0.51.0`, `golang.org/x/text@v0.45.0`
+Used by: `golang.org/x/crypto`, `golang.org/x/sys`, `golang.org/x/text`
 
 ### Apache-2.0 OR MIT
 
@@ -1550,7 +1550,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-Used by: `gopkg.in/yaml.v3@v3.0.1`
+Used by: `gopkg.in/yaml.v3`
 
 ### BSD-3-Clause
 
@@ -1584,7 +1584,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Used by: `modernc.org/libc@v1.80.1`
+Used by: `modernc.org/libc`
 
 ### BSD-3-Clause
 
@@ -1618,7 +1618,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Used by: `modernc.org/mathutil@v1.7.1`
+Used by: `modernc.org/mathutil`
 
 ### BSD-3-Clause
 
@@ -1652,7 +1652,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Used by: `modernc.org/memory@v1.12.1`
+Used by: `modernc.org/memory`
 
 ### BSD-3-Clause
 
@@ -1685,4 +1685,4 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Used by: `modernc.org/sqlite@v1.64.0`
+Used by: `modernc.org/sqlite`
