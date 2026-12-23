@@ -1209,6 +1209,50 @@ volumes:
     restart: unless-stopped
 `,
   },
+  {
+    id: 'miniflux',
+    label: 'Miniflux',
+    category: 'Files',
+    icon: 'rss',
+    homepage: 'https://miniflux.app',
+    tags: ['rss', 'feeds', 'reader'],
+    description: 'A fast, no-nonsense RSS reader.',
+    about:
+      'One page of unread entries, keyboard-driven and quick, on port 8088. It keeps a PostgreSQL database beside it in this stack, and the first start creates the admin account from the two generated passwords in the .env file. Import your feeds from an OPML export.',
+    requires: 'Nothing extra: the database runs beside it in the same stack.',
+    name: 'miniflux',
+    compose: `services:
+  miniflux:
+    image: miniflux/miniflux:2.3.6
+    ports:
+      - "8088:8080"
+    environment:
+      - DATABASE_URL=postgres://miniflux:\${MINIFLUX_DB_PASSWORD}@db/miniflux?sslmode=disable
+      - RUN_MIGRATIONS=1
+      - CREATE_ADMIN=1
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=\${MINIFLUX_ADMIN_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:16.16-alpine
+    environment:
+      - POSTGRES_USER=miniflux
+      - POSTGRES_PASSWORD=\${MINIFLUX_DB_PASSWORD}
+      - POSTGRES_DB=miniflux
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "miniflux"]
+      interval: 10s
+      retries: 5
+    restart: unless-stopped
+`,
+    env: () =>
+      `MINIFLUX_DB_PASSWORD=${crypto.randomUUID().slice(0, 16)}\nMINIFLUX_ADMIN_PASSWORD=${crypto.randomUUID().slice(0, 16)}\n`,
+  },
 ];
 
 export function templateById(id: string | null): StackTemplate | null {

@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.8 - 2026-12-23
+
+- **Miniflux in the catalogue**, the first app that needs a second container: the reader plus its PostgreSQL database, wired together with a health check, and both passwords made fresh per install.
+
 ## 0.3.7 - 2026-12-23
 
 - **Four more catalogue apps** from the Homarr list, each registry-verified: Bazarr (subtitles), Lidarr (music), Jackett (indexer proxy) and Komga (comics and manga server).
