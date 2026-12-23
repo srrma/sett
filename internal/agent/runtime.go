@@ -68,7 +68,7 @@ func LongRunning() map[string]bool {
 	return map[string]bool{
 		"apps.logs": true, "apps.attach": true, "apps.exec": true,
 		"host.stats": true, "apps.stats": true,
-		"fs.upload": true, "fs.download": true,
+		"fs.upload": true, "fs.download": true, "stack.compose": true,
 	}
 }
 
@@ -708,6 +708,49 @@ func (r *Runtime) buildHandlers() map[string]rpc.Handler {
 		},
 		"backup.restore": func(params json.RawMessage, ctx *rpc.Context) (any, error) {
 			return r.restoreBackup(params)
+		},
+		"stack.compose": func(params json.RawMessage, ctx *rpc.Context) (any, error) {
+			values, err := decodeParams[struct {
+				StackName   string   `json:"stackName"`
+				StackDir    string   `json:"stackDir"`
+				ComposeFile string   `json:"composeFile"`
+				EnvFile     string   `json:"envFile"`
+				Args        []string `json:"args"`
+				TimeoutMs   int      `json:"timeoutMs"`
+			}](params)
+			if err != nil {
+				return nil, err
+			}
+			if values.StackName == "" || values.StackDir == "" || values.ComposeFile == "" || len(values.Args) == 0 {
+				return nil, rpc.Fail(rpc.InvalidParams, "A stack, a folder, a compose file and a command are required.")
+			}
+			// The folder and the files stay inside this agent's stacks root:
+			// a remote caller names a stack, never a path of its choosing.
+			root, err := filepath.Abs(r.stacksDir)
+			if err != nil {
+				return nil, err
+			}
+			dir, err := filepath.Abs(values.StackDir)
+			if err != nil || (dir != root && !strings.HasPrefix(dir, root+string(filepath.Separator))) {
+				return nil, &fsguard.ForbiddenPathError{}
+			}
+			spec := docker.ComposeSpec{
+				StackName: values.StackName, StackDir: dir,
+				ComposeFile: filepath.Join(dir, filepath.Base(values.ComposeFile)),
+			}
+			if values.EnvFile != "" {
+				spec.EnvFile = filepath.Join(dir, filepath.Base(values.EnvFile))
+			}
+			timeout := time.Duration(values.TimeoutMs) * time.Millisecond
+			result := docker.NewComposeRunner("").Run(ctx.Ctx, spec, values.Args, timeout)
+			answer := map[string]any{
+				"ok": result.OK, "output": result.Output, "timedOut": result.TimedOut,
+				"error": result.Error,
+			}
+			if result.ExitCode != nil {
+				answer["exitCode"] = *result.ExitCode
+			}
+			return answer, nil
 		},
 		"net.ports": func(params json.RawMessage, ctx *rpc.Context) (any, error) {
 			used := r.ports()

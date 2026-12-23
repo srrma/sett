@@ -3,6 +3,7 @@ package core
 import (
 	"context"
 	"io"
+	"time"
 
 	"github.com/srrma/sett/internal/agent/collect"
 	"github.com/srrma/sett/internal/agent/docker"
@@ -74,6 +75,9 @@ type AgentClient interface {
 	FsUpload(ctx context.Context, scope ScopeParam, path string, body io.Reader, size int64) error
 	// FsDownload streams a file out of the game's data folder.
 	FsDownload(ctx context.Context, scope ScopeParam, path string, handlers DownloadHandlers) (stop func(), err error)
+	// ComposeRun runs one Compose verb where the stack lives: locally, or on
+	// the remote machine through its agent.
+	ComposeRun(ctx context.Context, stackName, stackDir, composeFile, envFile string, args []string, timeout time.Duration) (docker.ComposeResult, error)
 }
 
 // ScopeParam names where a file operation may run. A request names a scope,

@@ -7,6 +7,7 @@ import (
 	"io"
 	"strconv"
 	"sync"
+	"time"
 
 	"github.com/srrma/sett/internal/agent"
 	"github.com/srrma/sett/internal/agent/collect"
@@ -318,6 +319,13 @@ func (c *LocalClient) FsDownload(ctx context.Context, scope ScopeParam, path str
 		})
 	}
 	return stop, nil
+}
+
+func (c *LocalClient) ComposeRun(ctx context.Context, stackName, stackDir, composeFile, envFile string, args []string, timeout time.Duration) (docker.ComposeResult, error) {
+	spec := docker.ComposeSpec{
+		StackName: stackName, StackDir: stackDir, ComposeFile: composeFile, EnvFile: envFile,
+	}
+	return docker.NewComposeRunner("").Run(ctx, spec, args, timeout), nil
 }
 
 func (c *LocalClient) rpc(ctx context.Context, method string, params any) (any, error) {

@@ -1,10 +1,13 @@
 package agent
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -185,5 +188,38 @@ func TestFileOwnerIsTheCurrentUser(t *testing.T) {
 	}
 	if got, want := containerOwner(info), fmt.Sprintf("%d:%d", os.Getuid(), os.Getgid()); got != want {
 		t.Fatalf("containerOwner = %q, want %q", got, want)
+	}
+}
+
+// The compose RPC runs where the stack lives, and only inside the stacks root.
+func TestStackCompose(t *testing.T) {
+	if _, err := exec.LookPath("docker"); err != nil {
+		t.Skip("docker CLI not installed")
+	}
+	stacksDir := t.TempDir()
+	runtime := NewRuntime(RuntimeOptions{StacksDir: stacksDir, DataDir: t.TempDir()})
+	handler := runtime.Handlers()["stack.compose"]
+	if handler == nil {
+		t.Fatal("no stack.compose handler")
+	}
+	call := func(stackDir string) (any, error) {
+		params, _ := json.Marshal(map[string]any{
+			"stackName": "check", "stackDir": stackDir, "composeFile": "compose.yaml",
+			"args": []string{"version"}, "timeoutMs": 20_000,
+		})
+		return handler(params, &rpc.Context{Ctx: context.Background()})
+	}
+
+	answer, err := call(stacksDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fields := answer.(map[string]any)
+	if fields["ok"] != true || !strings.Contains(fmt.Sprint(fields["output"]), "Compose") {
+		t.Fatalf("compose answer = %+v", fields)
+	}
+
+	if _, err := call("/tmp"); err == nil {
+		t.Fatal("a folder outside the stacks root was accepted")
 	}
 }

@@ -451,6 +451,33 @@ func (c *RemoteClient) FsUpload(ctx context.Context, scope core.ScopeParam, path
 	}
 }
 
+func (c *RemoteClient) ComposeRun(ctx context.Context, stackName, stackDir, composeFile, envFile string, args []string, timeout time.Duration) (docker.ComposeResult, error) {
+	if timeout == 0 {
+		timeout = 10 * time.Minute
+	}
+	raw, err := c.conn.call(ctx, "stack.compose", map[string]any{
+		"stackName": stackName, "stackDir": stackDir, "composeFile": composeFile,
+		"envFile": envFile, "args": args, "timeoutMs": timeout.Milliseconds(),
+	}, timeout+30*time.Second, true)
+	if err != nil {
+		return docker.ComposeResult{}, remoteFailure(err)
+	}
+	var answer struct {
+		OK       bool   `json:"ok"`
+		ExitCode *int   `json:"exitCode"`
+		Output   string `json:"output"`
+		TimedOut bool   `json:"timedOut"`
+		Error    string `json:"error"`
+	}
+	if err := json.Unmarshal(raw, &answer); err != nil {
+		return docker.ComposeResult{}, err
+	}
+	return docker.ComposeResult{
+		OK: answer.OK, ExitCode: answer.ExitCode, Output: answer.Output,
+		TimedOut: answer.TimedOut, Error: answer.Error,
+	}, nil
+}
+
 func (c *RemoteClient) FsDownload(ctx context.Context, scope core.ScopeParam, path string, handlers core.DownloadHandlers) (func(), error) {
 	var once sync.Once
 	finish := func(err error) {
