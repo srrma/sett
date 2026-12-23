@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.9 - 2026-12-23
+
+- **Three more catalogue apps**, each registry-verified: Deluge (lightweight torrent client), NZBGet (Usenet downloader) and Emby (media server).
+
 ## 0.3.8 - 2026-12-23
 
 - **Miniflux in the catalogue**, the first app that needs a second container: the reader plus its PostgreSQL database, wired together with a health check, and both passwords made fresh per install.

@@ -3,7 +3,7 @@
 package wire
 
 // Version is the one release number that covers server, agent and web.
-const Version = "0.3.8"
+const Version = "0.3.9"
 
 // AgentProtocol is the major protocol version the hub and agent compare
 // before they talk.

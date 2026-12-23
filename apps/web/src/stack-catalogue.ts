@@ -1253,6 +1253,89 @@ volumes:
     env: () =>
       `MINIFLUX_DB_PASSWORD=${crypto.randomUUID().slice(0, 16)}\nMINIFLUX_ADMIN_PASSWORD=${crypto.randomUUID().slice(0, 16)}\n`,
   },
+  {
+    id: 'deluge',
+    label: 'Deluge',
+    category: 'Downloads',
+    icon: 'download',
+    homepage: 'https://deluge-torrent.org',
+    tags: ['torrent', 'bittorrent'],
+    description: 'A lightweight BitTorrent client with a web page.',
+    about:
+      'Small and quick, with a plugin-friendly web UI on port 8112. Configuration and downloads live in two folders, so the whole client is one backup away.',
+    requires: 'Port 6881 open (tcp and udp) for peers to reach you.',
+    name: 'deluge',
+    compose: `services:
+  deluge:
+    image: linuxserver/deluge:2.2.0
+    ports:
+      - "8112:8112"
+      - "6881:6881"
+      - "6881:6881/udp"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'nzbget',
+    label: 'NZBGet',
+    category: 'Downloads',
+    icon: 'download',
+    homepage: 'https://nzbget.com',
+    tags: ['usenet', 'nzb', 'downloads'],
+    description: 'A fast Usenet downloader.',
+    about:
+      'Takes NZB files from a watch folder or a URL and pulls them from your Usenet provider, unpacks and repairs them as they arrive. The web page is on 6789 and the settings are one config file.',
+    requires: 'A Usenet provider account, entered on its settings page.',
+    name: 'nzbget',
+    compose: `services:
+  nzbget:
+    image: linuxserver/nzbget:26.3.20261218
+    ports:
+      - "6789:6789"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./downloads:/downloads
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'emby',
+    label: 'Emby',
+    category: 'Media',
+    icon: 'movie',
+    homepage: 'https://emby.media',
+    tags: ['media', 'films', 'music', 'streaming'],
+    description: 'A media server for films, shows, music and photos.',
+    about:
+      'Point it at your media folders and it fetches artwork, subtitles and descriptions, then streams to any browser, TV or phone app. The first page on 8096 is a short setup wizard; some players and features are Emby Premiere only.',
+    name: 'emby',
+    compose: `services:
+  emby:
+    image: emby/embyserver:4.11.0.27
+    ports:
+      - "8096:8096"
+      - "8920:8920"
+    environment:
+      - UID=1000
+      - GID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./config:/config
+      - ./media:/mnt/share1
+    restart: unless-stopped
+`,
+  },
 ];
 
 export function templateById(id: string | null): StackTemplate | null {
