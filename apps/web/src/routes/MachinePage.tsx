@@ -94,6 +94,7 @@ export function MachinePage() {
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [dirty, setDirty] = useState(false);
 
+  const { advanced } = useAdvanced();
   useEffect(() => {
     if (setup.data?.needsAdmin) {
       void navigate({ to: '/setup' });
@@ -154,7 +155,6 @@ export function MachinePage() {
 
   const detail = host.data;
   const canAdmin = me.data?.permissions.canAdmin ?? false;
-  const { advanced } = useAdvanced();
   const sample = live ?? now.data?.sample ?? null;
   const unavailable = sample?.unavailable ?? [];
   // The fullest filesystem is the number a person acts on; the rest stay one

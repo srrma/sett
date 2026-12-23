@@ -49,6 +49,8 @@ export function AppPage() {
   const remove = useRemoveApp();
   const [confirmRemove, setConfirmRemove] = useState(false);
 
+  const { advanced } = useAdvanced();
+  const updateApp = useUpdateApp();
   useEffect(() => {
     if (setup.data?.needsAdmin) {
       void navigate({ to: '/setup' });
@@ -89,8 +91,6 @@ export function AppPage() {
   const status = appStatus(app);
   const canOperate = me.data?.permissions.canOperate ?? false;
   const canAdmin = me.data?.permissions.canAdmin ?? false;
-  const { advanced } = useAdvanced();
-  const updateApp = useUpdateApp();
 
   async function updateImage(): Promise<void> {
     try {

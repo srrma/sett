@@ -7,7 +7,7 @@
 # It never installs a default password; the first page creates the owner.
 set -euo pipefail
 
-SETT_VERSION="${SETT_VERSION:-0.2.4}"
+SETT_VERSION="${SETT_VERSION:-0.2.5}"
 DATA_DIR="/var/lib/sett"
 STACKS_DIR="/opt/sett/stacks"
 APP_DIR="/opt/sett/app"

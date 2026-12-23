@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.5 - 2026-12-23
+
+- Opening an app, game or machine page no longer crashes with React error #310. Three pages called a hook after their loading return, so the number of hooks changed between the first and second render; every hook now runs before any return.
+
 ## 0.2.4 - 2026-12-23
 
 - Opening the game list no longer freezes the whole server. It asked the database for each game's container while still reading its own rows, and with the one SQLite connection that query waited for ever - every page, sign-in included, then waited behind it. It reads the rows first now, and a test hangs without the fix.

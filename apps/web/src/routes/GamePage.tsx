@@ -87,6 +87,7 @@ export function GamePage() {
   const [limitsCpus, setLimitsCpus] = useState<number | null>(null);
   const [confirmLimits, setConfirmLimits] = useState(false);
 
+  const { advanced } = useAdvanced();
   useEffect(() => {
     if (setup.data?.needsAdmin) {
       void navigate({ to: '/setup' });
@@ -142,7 +143,6 @@ export function GamePage() {
 
   const canOperate = me.data?.permissions.canOperate ?? false;
   const canAdmin = me.data?.permissions.canAdmin ?? false;
-  const { advanced } = useAdvanced();
   const running = game.state === 'running';
   const busy = action.isPending || remove.isPending || setLimits.isPending;
 
