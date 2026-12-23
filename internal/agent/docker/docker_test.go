@@ -151,3 +151,18 @@ func TestStatsMemory(t *testing.T) {
 		t.Fatalf("an unlimited container reported a limit: %v", *stat.MemLimit)
 	}
 }
+
+func TestClampTail(t *testing.T) {
+	zero, negative, big, small := 0, -5, 9000, 10
+	cases := []struct {
+		in   *int
+		want int
+	}{
+		{nil, 200}, {&zero, 0}, {&negative, 0}, {&big, 5000}, {&small, 10},
+	}
+	for _, c := range cases {
+		if got := clampTail(c.in); got != c.want {
+			t.Fatalf("clampTail(%v) = %d, want %d", c.in, got, c.want)
+		}
+	}
+}

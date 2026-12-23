@@ -2,6 +2,11 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.6 - 2026-12-23
+
+- The game console no longer replays its whole log tail after a reconnect: once it has connected it asks for no history, so a Sett restart shows what happens next instead of the same 200 lines.
+- A console command returns as soon as the game answers. Servers that send no terminator packet no longer hold the RCON socket for the full five-second timeout, which the two-minute player check did every time.
+
 ## 0.2.5 - 2026-12-23
 
 - Opening an app, game or machine page no longer crashes with React error #310. Three pages called a hook after their loading return, so the number of hooks changed between the first and second render; every hook now runs before any return.

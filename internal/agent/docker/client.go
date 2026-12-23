@@ -277,8 +277,10 @@ func clampTail(tail *int) int {
 		return 200
 	}
 	value := *tail
-	if value < 1 {
-		return 1
+	// 0 is a real request: no history, only what happens next (a reconnecting
+	// console must not replay the log it already showed).
+	if value <= 0 {
+		return 0
 	}
 	if value > 5000 {
 		return 5000

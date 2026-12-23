@@ -91,6 +91,9 @@ func rconSocket(host string, port int, password, command string) (string, error)
 			if body == "" {
 				break
 			}
+			// Some servers send no terminator at all. Wait a moment for any
+			// further packet instead of holding the socket for the full timeout.
+			_ = conn.SetReadDeadline(time.Now().Add(300 * time.Millisecond))
 		}
 	}
 	return reply, nil

@@ -226,12 +226,15 @@ export function GameConsole({
     let disposed = false;
     let retryTimer: number | undefined;
     let delay = 1000;
+    let connectedBefore = false;
     setConsoleState('connecting');
 
     function connect(): void {
       if (disposed) return;
       const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
       const params = new URLSearchParams({ kind: 'gamelog', gameId });
+      // A reconnect shows what happens next, not the same 200 lines again.
+      if (connectedBefore) params.set('tail', '0');
       const socket = new WebSocket(
         `${protocol}://${window.location.host}/api/v1/ws/stream?${params}`,
       );
@@ -240,6 +243,7 @@ export function GameConsole({
       socketRef.current = socket;
       socket.onopen = () => {
         if (disposed) return;
+        connectedBefore = true;
         writeLine('Connected. The server’s own log follows.', 'info');
       };
       socket.onmessage = (event: MessageEvent<string | ArrayBuffer>) => {

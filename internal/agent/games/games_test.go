@@ -1,11 +1,16 @@
 package games
 
 import (
+	"context"
+	"encoding/binary"
 	"encoding/json"
+	"io"
+	"net"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestPropertiesRoundTrip(t *testing.T) {
@@ -231,5 +236,50 @@ func TestPropertiesDocumentJSONShape(t *testing.T) {
 	}
 	if shape.Lines[2]["kind"] != "blank" {
 		t.Fatalf("last line = %+v", shape.Lines[2])
+	}
+}
+
+// A game that answers but sends no empty terminator packet must not hold the
+// console for the whole five-second timeout.
+func TestRconWithoutTerminatorAnswersQuickly(t *testing.T) {
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+	go func() {
+		conn, err := listener.Accept()
+		if err != nil {
+			return
+		}
+		defer conn.Close()
+		for {
+			var size int32
+			if err := binary.Read(conn, binary.LittleEndian, &size); err != nil {
+				return
+			}
+			buf := make([]byte, size)
+			if _, err := io.ReadFull(conn, buf); err != nil {
+				return
+			}
+			id := int32(binary.LittleEndian.Uint32(buf[0:4]))
+			kind := int32(binary.LittleEndian.Uint32(buf[4:8]))
+			if kind == rconTypeAuth {
+				_ = writeRconPacket(conn, id, rconTypeAuth, "")
+				continue
+			}
+			// One reply, then silence: no terminator packet.
+			_ = writeRconPacket(conn, id, rconTypeResponse, "players online: 2")
+		}
+	}()
+	address := listener.Addr().(*net.TCPAddr)
+	target := RconTarget{Transport: "socket", Host: "127.0.0.1", Port: address.Port, Password: "secret"}
+	started := time.Now()
+	reply, err := RconOne(context.Background(), target, "list")
+	if err != nil || reply != "players online: 2" {
+		t.Fatalf("reply = %q err = %v", reply, err)
+	}
+	if elapsed := time.Since(started); elapsed > 2*time.Second {
+		t.Fatalf("took %v without a terminator", elapsed)
 	}
 }
