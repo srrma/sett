@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -640,6 +641,7 @@ func (s *GameService) Create(ctx context.Context, input CreateGameInput, meta Ga
 		cleanup()
 		return wire.CreateGameResponse{}, err
 	}
+	grantDataAccess(dataDir)
 	for _, mount := range template.Mounts {
 		if err := os.MkdirAll(filepath.Join(created.Path, mount.Name), 0o755); err != nil {
 			cleanup()
@@ -1401,4 +1403,21 @@ func (s *GameService) StartBackupSchedule(ctx context.Context) func() {
 	}()
 	var once sync.Once
 	return func() { once.Do(func() { close(stop) }) }
+}
+
+// grantDataAccess keeps the Sett user able to edit a game's files after the
+// game image takes the data folder for its own user (many images chown it on
+// first start). A default ACL is inherited by everything the game writes and
+// survives that chown; without setfacl, or as root, there is nothing to do.
+func grantDataAccess(dir string) {
+	uid := os.Getuid()
+	if uid == 0 {
+		return
+	}
+	if _, err := exec.LookPath("setfacl"); err != nil {
+		return
+	}
+	entry := "u:" + strconv.Itoa(uid) + ":rwx"
+	_ = exec.Command("setfacl", "-R", "-m", entry, dir).Run()
+	_ = exec.Command("setfacl", "-R", "-d", "-m", entry, dir).Run()
 }

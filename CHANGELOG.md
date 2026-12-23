@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.9 - 2026-12-23
+
+- The built-in settings editor works when Sett runs as its own user and the game image owns the data folder. A new game's data folder gets a default ACL for the Sett user (when `setfacl` is available), which survives the image's chown; an existing server can be fixed once with `sudo setfacl -R -m u:sett:rwx <data> && sudo setfacl -R -d -m u:sett:rwx <data>`.
+
 ## 0.2.8 - 2026-12-23
 
 - Stacks and Game servers no longer end in a dead-end error when the machine switcher points at a remote machine. They show the machine Sett runs on, say that the remote one is not managed yet, and offer to switch back. Creating a stack or a game always targets that local machine.
