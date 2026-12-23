@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.2 - 2026-12-23
+
+- **Three more catalogue apps**, each with a registry-verified pinned image: IT-Tools (a page of small developer utilities), Linkding (searchable bookmarks with an archive) and Stirling PDF (merge, split, compress and OCR locally). Linkding generates its admin password per install.
+
 ## 0.3.1 - 2026-12-23
 
 - Editing a game's settings keeps working after the game image takes ownership of its data folder. When the file belongs to another user, Sett writes the content through the game's own running container as that file's owner, instead of renaming the file and locking the game out; the owner stays put and a `.bak.1` is kept. Verified against a live Minecraft container (a file written as uid 1000 came out owned by 1000).

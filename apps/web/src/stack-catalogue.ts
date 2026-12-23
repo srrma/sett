@@ -949,6 +949,71 @@ volumes:
     env: () =>
       `APP_KEY=base64:${btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))}\n`,
   },
+  {
+    id: 'it-tools',
+    label: 'IT-Tools',
+    category: 'Development',
+    icon: 'terminal',
+    homepage: 'https://it-tools.tech',
+    tags: ['tools', 'converters', 'encoders', 'generators'],
+    description: 'A page of small developer tools: encoders, converters, generators.',
+    about:
+      'Dozens of one-job utilities in one page - hash a string, convert a timestamp, format JSON, generate a UUID or a QR code. Everything runs in your browser against this container, so nothing you paste leaves the machine.',
+    name: 'it-tools',
+    compose: `services:
+  it-tools:
+    image: corentinth/it-tools:2024.10.22-7ca5933
+    ports:
+      - "8085:80"
+    restart: unless-stopped
+`,
+  },
+  {
+    id: 'linkding',
+    label: 'Linkding',
+    category: 'Files',
+    icon: 'book',
+    homepage: 'https://linkding.link',
+    tags: ['bookmarks', 'links', 'archive', 'read later'],
+    description: 'Your bookmarks, searchable, with tags and an archive.',
+    about:
+      'Saves a link with one click, keeps a readable copy of the page, and searches titles, tags and text. The admin account is created on first start from the two LD_SUPERUSER variables (the password is made fresh here), and everything lives in one folder you can back up.',
+    name: 'linkding',
+    compose: `services:
+  linkding:
+    image: sissbruecker/linkding:1.47.0
+    ports:
+      - "9090:9090"
+    environment:
+      - LD_SUPERUSER_NAME=admin
+      - LD_SUPERUSER_PASSWORD=\${LINKDING_ADMIN_PASSWORD}
+    volumes:
+      - ./data:/etc/linkding/data
+    restart: unless-stopped
+`,
+    env: () => `LINKDING_ADMIN_PASSWORD=${crypto.randomUUID().slice(0, 16)}\n`,
+  },
+  {
+    id: 'stirling-pdf',
+    label: 'Stirling PDF',
+    category: 'Files',
+    icon: 'book',
+    homepage: 'https://www.stirlingpdf.com',
+    tags: ['pdf', 'ocr', 'merge', 'compress'],
+    description: 'Merge, split, compress and OCR PDFs without uploading them.',
+    about:
+      'A local PDF workbench: combine, split, rotate, compress, sign, OCR and convert documents. The files are processed by this container and handed straight back, so a private document never goes to an online converter.',
+    name: 'stirling-pdf',
+    compose: `services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:3.6.2
+    ports:
+      - "8086:8080"
+    environment:
+      - TZ=Etc/UTC
+    restart: unless-stopped
+`,
+  },
 ];
 
 export function templateById(id: string | null): StackTemplate | null {
