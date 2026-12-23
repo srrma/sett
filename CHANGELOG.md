@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.4 - 2026-12-23
+
+- A tab left open across an upgrade no longer dies on `Failed to fetch dynamically imported module`. The first missing chunk reloads the page once (with a guard against a loop), and the server now marks hashed assets immutable while `index.html` is always revalidated, so a stale page cannot survive.
+
 ## 0.3.3 - 2026-12-23
 
 - **Caddy in the catalogue** (verified `caddy:2.11.9`, official logo): a reverse proxy with automatic HTTPS. It starts with a working Caddyfile on port 80, editable from the Files tab.

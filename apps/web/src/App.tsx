@@ -33,8 +33,26 @@ const theme = createTheme({
  * Each page is its own chunk: the first screen ships Home, the shell and the
  * shared queries, not the terminal or the editor of a page nobody opened.
  */
+const CHUNK_RELOAD_KEY = 'sett.chunk-reload';
+
 function page(load: () => Promise<{ default: ComponentType }>): () => ReactElement {
-  const Component = lazy(load);
+  const Component = lazy(() =>
+    load()
+      .then((module) => {
+        window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+        return module;
+      })
+      .catch((error: unknown) => {
+        // A tab left open across an upgrade asks for a chunk the new build no
+        // longer has. One reload fetches the new index and its chunks; the
+        // stored key stops a loop when the server is really unreachable.
+        if (!window.sessionStorage.getItem(CHUNK_RELOAD_KEY)) {
+          window.sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
+          window.location.reload();
+        }
+        throw error;
+      }),
+  );
   return () => (
     <Suspense
       fallback={

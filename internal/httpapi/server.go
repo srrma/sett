@@ -206,6 +206,10 @@ func (s *Server) serveWeb(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if info, err := os.Stat(full); err == nil && info.Mode().IsRegular() {
+		if strings.HasPrefix(r.URL.Path, "/assets/") {
+			// The names carry a content hash: this exact file never changes.
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		}
 		http.ServeFile(w, r, full)
 		return
 	}
@@ -219,5 +223,7 @@ func (s *Server) serveWeb(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	// Never let a stale index.html point a tab at chunks that are gone.
+	w.Header().Set("Cache-Control", "no-cache")
 	http.ServeFile(w, r, filepath.Join(webRoot, "index.html"))
 }
