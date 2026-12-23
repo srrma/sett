@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.7 - 2026-12-23
+
+- Editing a game setting no longer crashes with a null error: the field read its event after React had already cleared it. The value is read as the field changes, and the saved `server.properties` was checked on disk.
+
 ## 0.2.6 - 2026-12-23
 
 - The game console no longer replays its whole log tail after a reconnect: once it has connected it asks for no history, so a Sett restart shows what happens next instead of the same 200 lines.

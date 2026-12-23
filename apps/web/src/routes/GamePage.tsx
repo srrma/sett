@@ -629,9 +629,12 @@ function GameSettings({ gameId, readOnly }: { gameId: string; readOnly: boolean 
                 label={key}
                 disabled={readOnly}
                 value={draft[key] ?? value}
-                onChange={(event) =>
-                  setDraft((current) => ({ ...current, [key]: event.currentTarget.value }))
-                }
+                onChange={(event) => {
+                  // Read the field now: React nulls currentTarget once the
+                  // handler returns, and the updater below runs later.
+                  const value = event.currentTarget.value;
+                  setDraft((current) => ({ ...current, [key]: value }));
+                }}
               />
             ))
           )}
