@@ -31,6 +31,7 @@ import {
   useSetupStatus,
   useUpdateHost,
 } from '../api/queries';
+import { copyText } from '../clipboard';
 import { Shell } from '../components/Shell';
 import { TimeChart } from '../components/TimeChart';
 import { useAdvanced } from '../advanced';
@@ -437,17 +438,16 @@ export function MachinePage() {
                   size="compact-xs"
                   leftSection={<IconCopy size={14} />}
                   onClick={() => {
-                    void navigator.clipboard.writeText(detail.id).then(
-                      () =>
-                        notifications.show({
-                          color: 'green',
-                          message: 'Machine id copied.',
-                        }),
-                      () =>
-                        notifications.show({
-                          color: 'red',
-                          message: 'The id could not be copied.',
-                        }),
+                    void copyText(detail.id).then((copied) =>
+                      notifications.show(
+                        copied
+                          ? { color: 'green', message: 'Machine id copied.' }
+                          : {
+                              color: 'red',
+                              message:
+                                'This browser refused the clipboard. Select the id and copy it yourself.',
+                            },
+                      ),
                     );
                   }}
                 >

@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.5 - 2026-12-23
+
+- The copy buttons work when Sett is opened over plain HTTP. The clipboard API only exists in a secure context, so the click used to throw before any promise existed; the old copy path is the fallback now, and the button says whether it copied.
+
 ## 0.3.4 - 2026-12-23
 
 - A tab left open across an upgrade no longer dies on `Failed to fetch dynamically imported module`. The first missing chunk reloads the page once (with a guard against a loop), and the server now marks hashed assets immutable while `index.html` is always revalidated, so a stale page cannot survive.

@@ -13,11 +13,13 @@ import {
   TextInput,
   VisuallyHidden,
 } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 
 import { useCreatePairing, useHosts, useMe, useSetupStatus } from '../api/queries';
+import { copyText } from '../clipboard';
 import { Shell } from '../components/Shell';
 import { TableSkeleton } from '../components/TableSkeleton';
 import { StatusDot, type DotState } from '../components/StatusDot';
@@ -260,7 +262,16 @@ function AddMachineModal({
   }
 
   async function copy(): Promise<void> {
-    if (command) await navigator.clipboard.writeText(command).catch(() => undefined);
+    if (!command) return;
+    const copied = await copyText(command);
+    notifications.show(
+      copied
+        ? { color: 'green', message: 'Command copied.' }
+        : {
+            color: 'red',
+            message: 'This browser refused the clipboard. Select the command and copy it yourself.',
+          },
+    );
   }
 
   return (
