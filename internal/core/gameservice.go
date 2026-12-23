@@ -459,16 +459,27 @@ func (s *GameService) List(ctx context.Context) ([]wire.GameSummary, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	out := []wire.GameSummary{}
+	// Read every row first: summaryOf asks the database for the container, and
+	// a second query on the one SQLite connection would wait for this cursor
+	// to close - which happens only after the loop it is waiting in.
+	var all []*gameRow
 	for rows.Next() {
 		game, err := scanGame(rows)
 		if err != nil {
+			rows.Close()
 			return nil, err
 		}
+		all = append(all, game)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	out := []wire.GameSummary{}
+	for _, game := range all {
 		out = append(out, s.summaryOf(game))
 	}
-	return out, rows.Err()
+	return out, nil
 }
 
 func (s *GameService) Find(id string) (wire.GameSummary, error) {

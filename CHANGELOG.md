@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.4 - 2026-12-23
+
+- Opening the game list no longer freezes the whole server. It asked the database for each game's container while still reading its own rows, and with the one SQLite connection that query waited for ever - every page, sign-in included, then waited behind it. It reads the rows first now, and a test hangs without the fix.
+
 ## 0.2.3 - 2026-12-23
 
 - A remote machine keeps reporting after it connects: the sampler for an agent host was created but never started, so its status went to "needs attention" and then offline about a minute after pairing. A registry test now proves the sampler runs and stops with the connection.
