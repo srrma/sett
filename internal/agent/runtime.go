@@ -4,8 +4,10 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -623,7 +625,7 @@ func (r *Runtime) buildHandlers() map[string]rpc.Handler {
 			return r.configRead(params)
 		},
 		"game.config.write": func(params json.RawMessage, ctx *rpc.Context) (any, error) {
-			return r.configWrite(params)
+			return r.configWrite(ctx.Ctx, params)
 		},
 		"backup.create": func(params json.RawMessage, ctx *rpc.Context) (any, error) {
 			values, err := decodeParams[struct {
@@ -1069,13 +1071,14 @@ func (r *Runtime) configRead(params json.RawMessage) (any, error) {
 	})
 }
 
-func (r *Runtime) configWrite(params json.RawMessage) (any, error) {
+func (r *Runtime) configWrite(ctx context.Context, params json.RawMessage) (any, error) {
 	return fileOp(func() (any, error) {
 		values, err := decodeParams[struct {
-			Scope  ScopeParam        `json:"scope"`
-			Path   *string           `json:"path"`
-			Format string            `json:"format"`
-			Values map[string]string `json:"values"`
+			Scope      ScopeParam        `json:"scope"`
+			Path       *string           `json:"path"`
+			Format     string            `json:"format"`
+			Values     map[string]string `json:"values"`
+			DataTarget string            `json:"dataTarget"`
 		}](params)
 		if err != nil {
 			return nil, err
@@ -1105,11 +1108,88 @@ func (r *Runtime) configWrite(params json.RawMessage) (any, error) {
 			return nil, err
 		}
 		defer scope.Close()
-		if _, err := files.Write(scope, rel, games.SerializeProperties(next), true); err != nil {
+
+		serialized := games.SerializeProperties(next)
+		// A game image owns its data folder and its files. Writing those with a
+		// rename would hand them to the Sett user and lock the game out, so when
+		// the file belongs to another user the content goes in through the
+		// game's own container, which keeps the owner.
+		if name, err := scope.Rel(rel); err == nil && values.DataTarget != "" && os.Getuid() != 0 {
+			if info, statErr := scope.OS().Lstat(name); statErr == nil &&
+				info.Mode().IsRegular() && fileOwner(info) != uint32(os.Getuid()) {
+				if containerID, containerErr := r.gameContainer(ctx, values.Scope); containerErr == nil {
+					owner := containerOwner(info)
+					if err := r.writeThroughContainer(ctx, containerID, owner, rel, serialized, values.DataTarget); err != nil {
+						return nil, err
+					}
+					return map[string]any{"ok": true}, nil
+				}
+			}
+		}
+		if _, err := files.Write(scope, rel, serialized, true); err != nil {
 			return nil, err
 		}
 		return map[string]any{"ok": true}, nil
 	})
+}
+
+// fileOwner is the uid that owns a file, whatever the platform.
+func fileOwner(info fs.FileInfo) uint32 {
+	if stat, ok := info.Sys().(*syscall.Stat_t); ok {
+		return stat.Uid
+	}
+	return uint32(os.Getuid())
+}
+
+// gameContainer finds the running container of a game's stack: the one that
+// owns the data folder's files.
+func (r *Runtime) gameContainer(ctx context.Context, scope ScopeParam) (string, error) {
+	name := scope.StackName
+	if scope.Kind == "game" {
+		if known, ok := r.stackForGame(scope.GameID); ok {
+			name = known
+		}
+	}
+	if name == "" {
+		return "", errors.New("no stack for this game")
+	}
+	containers, err := r.docker.List(ctx)
+	if err != nil {
+		return "", err
+	}
+	for _, container := range containers {
+		if container.Labels["com.docker.compose.project"] != name {
+			continue
+		}
+		if container.State != wire.AppStateRunning {
+			continue
+		}
+		return container.ID, nil
+	}
+	return "", errors.New("the game container is not running")
+}
+
+// containerOwner is the uid:gid a write should run as, or "" when the
+// platform does not say.
+func containerOwner(info fs.FileInfo) string {
+	if stat, ok := info.Sys().(*syscall.Stat_t); ok {
+		return fmt.Sprintf("%d:%d", stat.Uid, stat.Gid)
+	}
+	return ""
+}
+
+// writeThroughContainer writes one file as its owner inside the container,
+// keeping that owner and leaving a .bak.1 behind. The path is a positional
+// argument, never part of the shell text.
+func (r *Runtime) writeThroughContainer(ctx context.Context, containerID, user, rel, content, dataTarget string) error {
+	target := strings.TrimSuffix(dataTarget, "/") + "/" + rel
+	argv := []string{
+		"sh", "-c", `cp -p "$1" "$1.bak.1" 2>/dev/null || true; cat > "$1"`, "sh", target,
+	}
+	if _, err := r.docker.ExecInput(ctx, containerID, user, argv, strings.NewReader(content)); err != nil {
+		return rpc.Fail(rpc.UpstreamFailure, "The settings could not be written into the server.")
+	}
+	return nil
 }
 
 func (r *Runtime) restoreBackup(params json.RawMessage) (any, error) {

@@ -367,9 +367,9 @@ func (c *RemoteClient) GameConfigRead(ctx context.Context, scope core.ScopeParam
 		map[string]any{"scope": scope, "path": path, "format": format}, 0)
 }
 
-func (c *RemoteClient) GameConfigWrite(ctx context.Context, scope core.ScopeParam, path, format string, values map[string]string) error {
+func (c *RemoteClient) GameConfigWrite(ctx context.Context, scope core.ScopeParam, path, format string, values map[string]string, dataTarget string) error {
 	_, err := c.conn.call(ctx, "game.config.write",
-		map[string]any{"scope": scope, "path": path, "format": format, "values": values}, 0, false)
+		map[string]any{"scope": scope, "path": path, "format": format, "values": values, "dataTarget": dataTarget}, 0, false)
 	return remoteFailure(err)
 }
 

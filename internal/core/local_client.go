@@ -186,8 +186,8 @@ func (c *LocalClient) GameConfigRead(ctx context.Context, scope ScopeParam, path
 	return rpcAs[GameConfigRead](c, ctx, "game.config.read", map[string]any{"scope": scope, "path": path, "format": format})
 }
 
-func (c *LocalClient) GameConfigWrite(ctx context.Context, scope ScopeParam, path, format string, values map[string]string) error {
-	_, err := c.rpc(ctx, "game.config.write", map[string]any{"scope": scope, "path": path, "format": format, "values": values})
+func (c *LocalClient) GameConfigWrite(ctx context.Context, scope ScopeParam, path, format string, values map[string]string, dataTarget string) error {
+	_, err := c.rpc(ctx, "game.config.write", map[string]any{"scope": scope, "path": path, "format": format, "values": values, "dataTarget": dataTarget})
 	return err
 }
 

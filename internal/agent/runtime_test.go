@@ -2,6 +2,7 @@ package agent
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sync"
@@ -166,4 +167,23 @@ func itoa(value int) string {
 		value /= 10
 	}
 	return digits
+}
+
+// The owner of a file decides whether a write may use the container path.
+func TestFileOwnerIsTheCurrentUser(t *testing.T) {
+	file, err := os.CreateTemp(t.TempDir(), "owned")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	info, err := file.Stat()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := fileOwner(info); got != uint32(os.Getuid()) {
+		t.Fatalf("fileOwner = %d, want %d", got, os.Getuid())
+	}
+	if got, want := containerOwner(info), fmt.Sprintf("%d:%d", os.Getuid(), os.Getgid()); got != want {
+		t.Fatalf("containerOwner = %q, want %q", got, want)
+	}
 }

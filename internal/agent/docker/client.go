@@ -2,6 +2,7 @@ package docker
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -604,4 +605,71 @@ func (c *Client) hijack(ctx context.Context, method, path string, body []byte) (
 		return nil, nil, APIError{Status: resp.StatusCode, Message: strings.TrimSpace(string(raw))}
 	}
 	return conn, reader, nil
+}
+
+// ExecInput runs one command in a container, feeding stdin and returning what
+// it wrote. It is the write path for files a game image owns: the command runs
+// as the container's user, so the file keeps its owner.
+func (c *Client) ExecInput(ctx context.Context, id, user string, argv []string, stdin io.Reader) (string, error) {
+	body := map[string]any{
+		"Cmd":          argv,
+		"AttachStdin":  true,
+		"AttachStdout": true,
+		"AttachStderr": true,
+		"Tty":          false,
+	}
+	if user != "" {
+		body["User"] = user
+	}
+	created, err := c.do(ctx, http.MethodPost, "/containers/"+id+"/exec", nil, body, 0)
+	if err != nil {
+		return "", err
+	}
+	var answer struct {
+		ID string `json:"Id"`
+	}
+	err = json.NewDecoder(created.Body).Decode(&answer)
+	created.Body.Close()
+	if err != nil || answer.ID == "" {
+		return "", errors.New("Docker did not create the command.")
+	}
+
+	payload, _ := json.Marshal(map[string]any{"Detach": false, "Tty": false})
+	conn, reader, err := c.hijack(ctx, http.MethodPost, "/exec/"+answer.ID+"/start", payload)
+	if err != nil {
+		return "", err
+	}
+	defer conn.Close()
+	if deadline, ok := ctx.Deadline(); ok {
+		_ = conn.SetDeadline(deadline)
+	} else {
+		_ = conn.SetDeadline(time.Now().Add(30 * time.Second))
+	}
+
+	go func() {
+		if stdin != nil {
+			_, _ = io.Copy(conn, stdin)
+		}
+		// Half-close, so the command sees the end of its input and exits.
+		if closer, ok := conn.(interface{ CloseWrite() error }); ok {
+			_ = closer.CloseWrite()
+		}
+	}()
+
+	var output bytes.Buffer
+	mux := NewChannelMux(func(channel byte, data []byte) {
+		output.Write(data)
+	})
+	buf := make([]byte, 32*1024)
+	for {
+		n, readErr := reader.Read(buf)
+		if n > 0 {
+			mux.Push(buf[:n])
+		}
+		if readErr != nil {
+			mux.End()
+			break
+		}
+	}
+	return output.String(), nil
 }

@@ -619,7 +619,7 @@ func (s *Server) gameConfigWrite(w http.ResponseWriter, r *http.Request) error {
 	if err := s.allowFileWrite(r.PathValue("id")); err != nil {
 		return err
 	}
-	if err := s.app.Agent.GameConfigWrite(r.Context(), scope, chosen.Path, chosen.Format, body.Values); err != nil {
+	if err := s.app.Agent.GameConfigWrite(r.Context(), scope, chosen.Path, chosen.Format, body.Values, detail.DataTarget); err != nil {
 		return agentFailure(err)
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true})

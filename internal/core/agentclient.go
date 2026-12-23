@@ -64,7 +64,7 @@ type AgentClient interface {
 	FsZip(ctx context.Context, scope ScopeParam, path, to string) error
 	FsUnzip(ctx context.Context, scope ScopeParam, path, to string) error
 	GameConfigRead(ctx context.Context, scope ScopeParam, path, format string) (GameConfigRead, error)
-	GameConfigWrite(ctx context.Context, scope ScopeParam, path, format string, values map[string]string) error
+	GameConfigWrite(ctx context.Context, scope ScopeParam, path, format string, values map[string]string, dataTarget string) error
 	BackupCreate(ctx context.Context, gameID string) (path string, bytes int64, err error)
 	BackupDelete(ctx context.Context, gameID, backupPath string) error
 	BackupPrune(ctx context.Context, gameID string, keep int) ([]string, error)

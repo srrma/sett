@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.3.1 - 2026-12-23
+
+- Editing a game's settings keeps working after the game image takes ownership of its data folder. When the file belongs to another user, Sett writes the content through the game's own running container as that file's owner, instead of renaming the file and locking the game out; the owner stays put and a `.bak.1` is kept. Verified against a live Minecraft container (a file written as uid 1000 came out owned by 1000).
+
 ## 0.3.0 - 2026-12-23
 
 - **Erase on purpose, not by accident.** Deleting a game server can now permanently erase its world and backups instead of moving the world aside, and deleting a stack Sett made can erase the whole stack folder. Both are unchecked by default, red, and state that they cannot be undone. `uninstall.sh --purge` is the third: it removes the stacks folder with the data. Two tests pin the destructive paths, including the guard that an imported stack outside Sett's root is never erased.
