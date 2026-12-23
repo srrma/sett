@@ -17,10 +17,11 @@ import { useEffect, useState, type FormEvent } from 'react';
 
 import type { CreateStackResponse } from '@sett/shared';
 
-import { useCreateStack, useHosts, useMe, useSetupStatus } from '../api/queries';
+import { useCreateStack, useMe, useSetupStatus } from '../api/queries';
 import { Editor } from '../components/Editor';
 import { JobProgress } from '../components/JobProgress';
 import { Shell } from '../components/Shell';
+import { useSelectedHost } from '../host-context';
 import { STACK_TEMPLATES, templateById, type StackTemplate } from '../stack-catalogue';
 import { AppCatalogue } from '../components/AppCatalogue';
 import { AppIcon } from '../components/AppIcon';
@@ -31,8 +32,7 @@ export function NewStack() {
   const navigate = useNavigate();
   const setup = useSetupStatus();
   const me = useMe();
-  const hosts = useHosts();
-  const host = hosts.data?.[0] ?? null;
+  const { localHost: host } = useSelectedHost();
   const create = useCreateStack();
 
   const [source, setSource] = useState<Source>('template');

@@ -12,6 +12,8 @@ import { useHosts } from './api/queries';
 type HostContextValue = {
   hosts: HostSummary[];
   selected: HostSummary | null;
+  /** The machine Sett runs on; stacks and game servers live there. */
+  localHost: HostSummary | null;
   selectedId: string | null;
   select: (hostId: string) => void;
   isLoading: boolean;
@@ -33,6 +35,7 @@ export function HostProvider({ children }: { children: ReactNode }) {
     () => ({
       hosts: list,
       selected,
+      localHost: local,
       selectedId: selected?.id ?? null,
       select: (hostId: string) => {
         setStoredId(hostId);
@@ -40,7 +43,7 @@ export function HostProvider({ children }: { children: ReactNode }) {
       },
       isLoading: hosts.isLoading,
     }),
-    [hosts.data, hosts.isLoading, selected, storedId],
+    [hosts.data, hosts.isLoading, local, selected, storedId],
   );
 
   return <HostContext.Provider value={value}>{children}</HostContext.Provider>;

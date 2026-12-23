@@ -2,6 +2,10 @@
 
 Notable changes to Sett are listed here, newest first.
 
+## 0.2.8 - 2026-12-23
+
+- Stacks and Game servers no longer end in a dead-end error when the machine switcher points at a remote machine. They show the machine Sett runs on, say that the remote one is not managed yet, and offer to switch back. Creating a stack or a game always targets that local machine.
+
 ## 0.2.7 - 2026-12-23
 
 - Editing a game setting no longer crashes with a null error: the field read its event after React had already cleared it. The value is read as the field changes, and the saved `server.properties` was checked on disk.

@@ -29,7 +29,7 @@ export function Games() {
   const queryClient = useQueryClient();
   const setup = useSetupStatus();
   const me = useMe();
-  const { selected: host } = useSelectedHost();
+  const { selected, localHost: host, select } = useSelectedHost();
   const games = useGames(host?.id ?? null);
 
   useEffect(() => {
@@ -77,6 +77,15 @@ export function Games() {
             </Button>
           ) : null}
         </Group>
+
+        {selected && host && selected.id !== host.id ? (
+          <Alert color="gray" title={`Showing ${host.name}`}>
+            <Text size="sm">Game servers on {selected.name} are not managed yet.</Text>
+            <Button size="xs" variant="default" mt="sm" onClick={() => select(host.id)}>
+              Switch back to {host.name}
+            </Button>
+          </Alert>
+        ) : null}
 
         {games.isError ? (
           <Alert color="red" title="The game list could not load">

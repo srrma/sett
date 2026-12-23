@@ -18,9 +18,10 @@ import { useEffect, useState } from 'react';
 
 import type { CreateGameResponse, TemplateSummary } from '@sett/shared';
 
-import { useCreateGame, useGameTemplates, useHosts, useMe, useSetupStatus } from '../api/queries';
+import { useCreateGame, useGameTemplates, useMe, useSetupStatus } from '../api/queries';
 import { JobProgress } from '../components/JobProgress';
 import { Shell } from '../components/Shell';
+import { useSelectedHost } from '../host-context';
 
 type Answers = Record<string, string | number | boolean>;
 
@@ -87,8 +88,7 @@ export function NewGame() {
   const navigate = useNavigate();
   const setup = useSetupStatus();
   const me = useMe();
-  const hosts = useHosts();
-  const host = hosts.data?.[0] ?? null;
+  const { localHost: host } = useSelectedHost();
   const templates = useGameTemplates();
   const create = useCreateGame();
 
